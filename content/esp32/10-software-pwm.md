@@ -55,6 +55,8 @@ PWM 频率 = 1 / 10 ms = 100 Hz
 
 如果希望同时做到 1 kHz PWM 和 256 槽，就要每秒执行 256000 次中断，单槽仅约 3.9 us。中断处理和函数调用很容易占满这段时间，因此本课采用较保守的教学参数，不追求高频、高精度。
 
+上面这些数字在代码里长什么样，尤其是“报警值 500 为什么就等于 500 us”，第 3 节末尾用“闹钟”作了一个不涉及公式的解释。
+
 ## 3. BSP 如何逐槽产生波形
 
 `components/BSP/SOFT_PWM` 独占 GPIO1 和 GPTimer，向应用提供两个接口：
@@ -77,6 +79,67 @@ s_phase = (s_phase + 1) % SOFT_PWM_SLOTS;
 ISR 不等待、不分配内存、不打印日志。这里必须在 ISR 写 GPIO：如果每个槽都先通知任务，再由任务写 GPIO，调度延迟会进一步破坏波形。
 
 ISR 中只保留锁存目标值、输出电平和推进相位三项操作，其他业务仍应放在任务中。
+
+### 把 GPTimer 想成一个闹钟
+
+秒表会数数，闹钟会响。GPTimer 两样都会：它一边数数，一边等着“数到某个数就响铃”。要让它按我们的意思响，得先告诉它三件事，这三件事写在 `timer_config` 里：
+
+```c
+const gptimer_config_t timer_config = {
+    // ① 拿哪个时钟来数数。
+    .clk_src = GPTIMER_CLK_SRC_DEFAULT,
+    // ② 往哪个方向数。
+    .direction = GPTIMER_COUNT_UP,
+    // ③ 数得多快，也就是“一个数字代表多长时间”。
+    .resolution_hz = TIMER_RESOLUTION_HZ,
+};
+```
+
+**① `clk_src`：用哪个节拍器数数。** 芯片里有一个一直跳动的时钟（S3 上是 80 MHz，每秒跳 8000 万下）。`GPTIMER_CLK_SRC_DEFAULT` 的意思是“用芯片默认的那个就行”，不用自己挑。
+
+**② `direction`：往哪个方向数。** `GPTIMER_COUNT_UP` 是从 0 往上数：0、1、2……数到闹钟值就响。反过来 `COUNT_DOWN` 是从大往小数。本课只关心“走满 500”，所以向上数。
+
+**③ `resolution_hz`：数得多快。** 80 MHz 太快了，所以先把它分频成每秒 100 万下（1 MHz），这样一来**一个数字就等于 1 微秒**。
+
+第 ③ 项最容易被误会：它**不是**“多久响一次”，而是“数字的单位”。设成 1 MHz 之后，下面写 `alarm_count = 500` 才正好是 500 微秒；如果把这里改成 2 MHz，同样写 500 就变成 250 微秒了。改这里，报警值的含义跟着变。
+
+接下来设闹钟：
+
+```c
+const gptimer_alarm_config_t alarm_config = {
+    .alarm_count = SLOT_US,             // 数到 500 就响。
+    .flags.auto_reload_on_alarm = true, // 响完自动归零，重新数。
+};
+gptimer_set_alarm_action(s_timer, &alarm_config);
+```
+
+`gptimer_set_alarm_action()` 只干一件事：**把“数到多少响铃”和“响完要不要重新数”这两条规则装进秒表。**
+
+- `alarm_count = 500`：数到 500 就响。
+- `auto_reload_on_alarm = true`：响完以后数字自动归零重新数，于是数到 500 又响一次，一直响下去。如果写成 `false`，它就只响一次，然后停在那里。
+
+铃响了要做什么，由 `gptimer_register_event_callbacks()` 里登记的函数决定：
+
+```c
+const gptimer_event_callbacks_t callbacks = {
+    .on_alarm = on_slot, // 铃响了就执行 on_slot()。
+};
+gptimer_register_event_callbacks(s_timer, &callbacks, NULL);
+```
+
+把整套流程连起来看：
+
+```text
+每 500 us 响一次铃
+  -> on_slot() 看现在是第几格，决定灯亮还是灭
+  -> 格子数加一
+  -> 满 20 格，一个周期结束
+  -> 20 × 500 us = 10 ms，也就是一秒闪 100 次
+```
+
+最后两行是“准备好”和“按下开始”：`gptimer_enable()` 准备资源，`gptimer_start()` 才开始计数。不调用它们，前面配置得再对，秒表也不会走。
+
+一句话记住：**`gptimer_set_alarm_action()` = 定闹钟，数到 500 就响，响完自己重新数。** 没有它，秒表只会傻傻地一直往上数，永远不响，灯就一直不动。
 
 ## 4. 新占空比为什么到下一周期才生效
 
@@ -103,15 +166,20 @@ if (s_phase == 0) {
 ## 5. 亮度演示任务
 
 ```c
-const unsigned levels[] = {0, 5, 10, 15, 20};
+// 五个示范档位，单位是「点亮槽数」；0 全灭，SOFT_PWM_SLOTS 全亮。
+static const unsigned s_levels[] = {0, 5, 10, 15, SOFT_PWM_SLOTS};
+
 while (1) {
-    for (unsigned i = 0; i < sizeof(levels) / sizeof(levels[0]); ++i) {
-        soft_pwm_set(levels[i]);
+    for (unsigned i = 0; i < sizeof(s_levels) / sizeof(s_levels[0]); ++i) {
+        soft_pwm_set(s_levels[i]);
+        ESP_LOGI("soft_pwm", "logical brightness=%u%%", to_percent(s_levels[i]));
         // 停留 1.5 秒便于观察档位，PWM ISR 会继续运行。
-        vTaskDelay(pdMS_TO_TICKS(1500));
+        vTaskDelay(pdMS_TO_TICKS(STEP_HOLD_MS));
     }
 }
 ```
+
+档位表末位写 `SOFT_PWM_SLOTS` 而不是 `20`，是为了以后改槽数时不要多改一处；`to_percent()` 把槽数换算成百分比，只用于日志显示。
 
 `soft_pwm_init()` 在进入展示循环前调用一次。这里没有同时处理按键，所以允许任务等待一个档位的展示时间。如果之后加按键控制，应参考第 09 课的时间戳状态机，避免让同一个业务任务睡满 1.5 秒。
 
