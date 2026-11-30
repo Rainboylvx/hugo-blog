@@ -91,6 +91,9 @@ article_categories:
       - name: Rust 官方教程
         icon : "books/rust官方教程/images/cover.svg"
         link: "books/rust官方教程"
+      - name: 数论入门：从故事到理论
+        icon : "books/数论入门/cover.jpg"
+        link: "books/数论入门"
 ---
 
 <div class="author-profile">
