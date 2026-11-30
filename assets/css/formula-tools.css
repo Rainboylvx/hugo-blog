@@ -1,0 +1,185 @@
+.formula-interactive {
+  position: relative;
+  overflow-x: auto;
+  padding-block: 2px;
+  text-indent: 0;
+}
+
+.formula-interactive > .katex {
+  width: max-content;
+  margin-inline: auto;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+.formula-interactive > .katex:has(> .katex-html > :is(.tag, .katex-tag)) {
+  min-width: 100%;
+}
+
+:is(.formula-interactive, .formula-preview, .formula-export) .katex-html:has(> :is(.tag, .katex-tag)) {
+  padding-inline: 2.5em;
+}
+
+@media (hover: hover) {
+  .formula-interactive > .katex:hover {
+    background: var(--accent-color-light);
+  }
+}
+
+.formula-interactive:has(.formula-trigger:focus-visible) {
+  outline: 2px solid var(--accent-color);
+  outline-offset: -2px;
+}
+
+.formula-trigger {
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.formula-menu,
+.formula-preview,
+.formula-status {
+  color: var(--text);
+  background: var(--background);
+  border: 1px solid var(--border-general);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px var(--shadow-color);
+}
+
+.formula-menu {
+  position: fixed;
+  z-index: 1000;
+  display: grid;
+  width: 10em;
+  max-width: calc(100% - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: 4px;
+}
+
+.formula-menu[hidden] {
+  display: none;
+}
+
+.formula-menu button,
+.formula-preview button {
+  min-height: 44px;
+  min-width: 44px;
+  padding: 4px 10px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.formula-menu button {
+  text-align: start;
+}
+
+.formula-menu button:is(:hover, :focus-visible),
+.formula-preview button:not([aria-disabled="true"]):is(:hover, :focus-visible) {
+  background: var(--accent-color-light);
+}
+
+.formula-preview {
+  width: min(64rem, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100% - 24px);
+  padding: 0;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.formula-preview::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+html:has(.formula-preview[open]) {
+  overflow: hidden;
+}
+
+.formula-preview-toolbar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px;
+  border-bottom: 1px solid var(--border-general);
+}
+
+.formula-preview-toolbar output {
+  min-width: 4ch;
+  text-align: center;
+}
+
+.formula-preview-toolbar [data-close] {
+  margin-inline-start: auto;
+}
+
+.formula-preview-toolbar button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.formula-preview-scroll {
+  max-height: calc(100dvh - 6rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 1rem;
+}
+
+.formula-preview-scroll > .katex-display,
+.formula-export {
+  width: max-content;
+  margin: 0 auto;
+}
+
+.formula-status {
+  position: fixed;
+  z-index: 1001;
+  inset: auto auto 16px 50%;
+  transform: translateX(-50%);
+  padding: 6px 12px;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  pointer-events: none;
+}
+
+.formula-status:empty {
+  opacity: 0;
+}
+
+.formula-export {
+  position: fixed;
+  display: block;
+  inset: 0 auto auto -100000px;
+  padding: 12px;
+  background: white;
+  color: black;
+  font-family: KaTeX_Main, serif;
+  line-height: normal;
+  pointer-events: none;
+}
+
+@media print {
+  .formula-menu,
+  .formula-preview,
+  .formula-status,
+  .formula-export {
+    display: none;
+  }
+
+  html:has(.formula-preview[open]) {
+    overflow: visible;
+  }
+}

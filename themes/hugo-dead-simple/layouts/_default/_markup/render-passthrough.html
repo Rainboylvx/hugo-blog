@@ -5,5 +5,8 @@
   {{- else }}
     {{- .Value }}
     {{- $.Page.Store.Set "hasMath" true }}
+    {{- if eq $.Type "block" }}
+      {{- $.Page.Store.Set "hasDisplayMath" true }}
+    {{- end }}
   {{- end }}
 {{- end -}}

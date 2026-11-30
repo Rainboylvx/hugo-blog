@@ -18,5 +18,8 @@
   });
 </script>
 
+{{ if .Store.Get "hasDisplayMath" }}
+  {{ partial "formula-tools.html" . }}
+{{ end }}
 </body>
 </html>
