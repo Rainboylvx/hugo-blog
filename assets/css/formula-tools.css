@@ -1,7 +1,8 @@
 .formula-interactive {
   position: relative;
   overflow-x: auto;
-  padding-block: 2px;
+  overflow-y: hidden;
+  padding-block: 0.5em;
   text-indent: 0;
 }
 
