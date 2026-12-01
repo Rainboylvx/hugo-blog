@@ -4,6 +4,7 @@ title: "Rainboy's Blog"
 enableGitInfo: false
 theme: ["hugo-admonitions", "hugo-dead-simple"]
 uglyURLs: true
+disablePathToLower: true
 menu:
   main:
     - name: "<u>H</u>ome"
