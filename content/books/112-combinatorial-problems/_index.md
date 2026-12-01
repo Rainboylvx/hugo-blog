@@ -24,7 +24,7 @@ noList: true
 | 第1章 计数的基本知识 | [阅读笔记](./01-计数的基本知识-笔记.md) | [第1章训练题](./前三章训练题.html#chapter-1) | [阅读原文](./01-计数的基本知识.md) | [English](./01-Counting-Basics.md) |
 | 第2章 排列与组合 | [阅读笔记](./02-排列与组合-笔记.md) | [第2章训练题](./前三章训练题.html#chapter-2) | [阅读原文](./02-排列与组合.md) | [English](./02-Permutations-and-Combinations.md) |
 | 第3章 星星、杠杠和多项式 | [阅读笔记](./03-星星、杠杠和多项式-笔记.md) | [第3章训练题](./前三章训练题.html#chapter-3) | [阅读原文](./03-星星、杠杠和多项式.md) | [English](./03-Stars-and-Bars-and-Multinomials.md) |
-| 第4章 容斥原理 | — | — | [阅读原文](./04-容斥原理.md) | [English](./04-Principle-of-Inclusion-Exclusion.md) |
+| 第4章 容斥原理 | [阅读笔记](./04-容斥原理-笔记.md) | [第4章练习题](./04-容斥原理-练习.md) | [阅读原文](./04-容斥原理.md) | [English](./04-Principle-of-Inclusion-Exclusion.md) |
 | 第5章 帕斯卡三角形和二项式定理 | [阅读笔记](./05-帕斯卡三角形和二项式定理-笔记.md) | [第5章练习题](./05-帕斯卡三角形和二项式定理-练习.md) | [阅读原文](./05-帕斯卡三角形和二项式定理.md) | [English](./05-Pascals-Triangle-and-the-Binomial-Theorem.md) |
 | 第6章 用一种以上的方法计数 | — | — | [阅读原文](./06-用一种以上的方法计数.md) | [English](./06-Counting-in-More-Than-One-Way.md) |
 | 第7章 鸽巢原理 | — | — | [阅读原文](./07-鸽巢原理.md) | [English](./07-Pigeonhole-Principle.md) |
