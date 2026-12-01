@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 790" width="1020" height="790">
+  <rect width="1020" height="790" fill="#ffffff" rx="8"/>
+
+  <!-- 根节点到一级分支连线 -->
+  <g fill="none" stroke-width="2.2">
+    <path d="M 184 405 C 215 405, 205 94, 240 94" stroke="#2563eb"/>
+    <path d="M 184 405 C 215 405, 205 252, 240 252" stroke="#0d9488"/>
+    <path d="M 184 405 C 215 405, 205 392, 240 392" stroke="#7c3aed"/>
+    <path d="M 184 405 C 215 405, 205 514, 240 514" stroke="#d97706"/>
+    <path d="M 184 405 C 215 405, 205 636, 240 636" stroke="#e11d48"/>
+    <path d="M 184 405 C 215 405, 205 740, 240 740" stroke="#475569"/>
+  </g>
+
+  <!-- 根节点 -->
+  <rect x="20" y="370" width="164" height="70" rx="10" fill="#1e293b"/>
+  <text x="102" y="400" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">初等数论初步</text>
+  <text x="102" y="422" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#cbd5e1">人教A版 · 选修 4-6</text>
+
+  <!-- ================= 一、整数的整除 ================= -->
+  <g fill="none" stroke="#93c5fd" stroke-width="1.6">
+    <path d="M 410 94 C 435 94, 430 40, 455 40"/>
+    <path d="M 410 94 C 435 94, 430 76, 455 76"/>
+    <path d="M 410 94 C 435 94, 430 112, 455 112"/>
+    <path d="M 410 94 C 435 94, 430 148, 455 148"/>
+  </g>
+  <rect x="240" y="75" width="170" height="38" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="325" y="99" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e40af">一、整数的整除</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="455" y="25" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="45"><tspan font-weight="bold" fill="#1e40af">带余除法：</tspan>a = bq + r（0 ≤ r &lt; |b|），商 q 与余数 r 唯一</text>
+
+    <rect x="455" y="61" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="81"><tspan font-weight="bold" fill="#1e40af">素数与筛法：</tspan>素数无穷多；判素只需试除 ≤ √a；埃拉托斯特尼筛法</text>
+
+    <rect x="455" y="97" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="117"><tspan font-weight="bold" fill="#1e40af">辗转相除法：</tspan>(a, b) = (b, r) → 裴蜀等式 (a, b) = am + bn → 欧几里得引理</text>
+
+    <rect x="455" y="133" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="153"><tspan font-weight="bold" fill="#1e40af">算术基本定理：</tspan>素因数分解唯一；(a, b)[a, b] = |ab|</text>
+  </g>
+
+  <!-- ================= 二、同余与剩余类 ================= -->
+  <g fill="none" stroke="#5eead4" stroke-width="1.6">
+    <path d="M 410 252 C 435 252, 430 198, 455 198"/>
+    <path d="M 410 252 C 435 252, 430 234, 455 234"/>
+    <path d="M 410 252 C 435 252, 430 270, 455 270"/>
+    <path d="M 410 252 C 435 252, 430 306, 455 306"/>
+  </g>
+  <rect x="240" y="233" width="170" height="38" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="325" y="257" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#115e59">二、同余与剩余类</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="455" y="183" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="203"><tspan font-weight="bold" fill="#115e59">同余与消去律：</tspan>a ≡ b (mod n) ⇔ n | (a - b)；(a, n) = 1 时可消去</text>
+
+    <rect x="455" y="219" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="239"><tspan font-weight="bold" fill="#115e59">模 n 剩余类环：</tspan>[a] 可逆 ⇔ (a, n) = 1；合数模存在零因子</text>
+
+    <rect x="455" y="255" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="275"><tspan font-weight="bold" fill="#115e59">剩余系与 φ(n)：</tspan>(m, n) = 1 ⇒ φ(mn) = φ(m)φ(n)；φ(n) = n∏(1 - 1/pᵢ)</text>
+
+    <rect x="455" y="291" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="311"><tspan font-weight="bold" fill="#115e59">欧拉/费马小定理：</tspan>a^φ(m) ≡ 1 (mod m)；素数 p 时 a^(p-1) ≡ 1 (mod p)</text>
+  </g>
+
+  <!-- ================= 三、一次同余方程 ================= -->
+  <g fill="none" stroke="#c4b5fd" stroke-width="1.6">
+    <path d="M 410 392 C 435 392, 430 356, 455 356"/>
+    <path d="M 410 392 C 435 392, 430 392, 455 392"/>
+    <path d="M 410 392 C 435 392, 430 428, 455 428"/>
+  </g>
+  <rect x="240" y="373" width="170" height="38" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="325" y="397" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#5b21b6">三、一次同余方程</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="455" y="341" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="361"><tspan font-weight="bold" fill="#5b21b6">解的结构：</tspan>ax ≡ b (mod n) 有解 ⇔ d = (a, n) | b，恰有 d 个解</text>
+
+    <rect x="455" y="377" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="397"><tspan font-weight="bold" fill="#5b21b6">大衍求一术：</tspan>kᵢ = kᵢ₋₂ - qᵢkᵢ₋₁，保持不变式 rᵢ ≡ akᵢ (mod n) 求逆元</text>
+
+    <rect x="455" y="413" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="433"><tspan font-weight="bold" fill="#5b21b6">孙子定理(CRT)：</tspan>两两互素模方程组，类比拉格朗日插值构造唯一解</text>
+  </g>
+
+  <!-- ================= 四、一次不定方程 ================= -->
+  <g fill="none" stroke="#fcd34d" stroke-width="1.6">
+    <path d="M 410 514 C 435 514, 430 478, 455 478"/>
+    <path d="M 410 514 C 435 514, 430 514, 455 514"/>
+    <path d="M 410 514 C 435 514, 430 550, 455 550"/>
+  </g>
+  <rect x="240" y="495" width="170" height="38" rx="7" fill="#fffbeb" stroke="#d97706" stroke-width="1.8"/>
+  <text x="325" y="519" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#92400e">四、一次不定方程</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="455" y="463" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="483"><tspan font-weight="bold" fill="#92400e">二元通解：</tspan>ax + by = c 有解 ⇔ (a, b) | c；互素时 x = x₀ + bt, y = y₀ - at</text>
+
+    <rect x="455" y="499" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="519"><tspan font-weight="bold" fill="#92400e">特解求法：</tspan>大衍求一术求得 kₙ 后，取 x₀ = kₙc，y₀ = c(1 - akₙ)/b</text>
+
+    <rect x="455" y="535" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="555"><tspan font-weight="bold" fill="#92400e">多元降元：</tspan>引入中间变量 t 拆为多个二元方程，联立消元求通解</text>
+  </g>
+
+  <!-- ================= 五、RSA 公钥密码 ================= -->
+  <g fill="none" stroke="#fda4af" stroke-width="1.6">
+    <path d="M 410 636 C 435 636, 430 600, 455 600"/>
+    <path d="M 410 636 C 435 636, 430 636, 455 636"/>
+    <path d="M 410 636 C 435 636, 430 672, 455 672"/>
+  </g>
+  <rect x="240" y="617" width="170" height="38" rx="7" fill="#fff1f2" stroke="#e11d48" stroke-width="1.8"/>
+  <text x="325" y="641" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#9f1239">五、RSA 公钥密码</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="455" y="585" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="605"><tspan font-weight="bold" fill="#9f1239">密钥构造：</tspan>n = pq，φ(n) = (p-1)(q-1)，解 ed ≡ 1 (mod φ(n))</text>
+
+    <rect x="455" y="621" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="641"><tspan font-weight="bold" fill="#9f1239">加解密互逆：</tspan>E(x) ≡ xᵉ (mod n)，D(y) ≡ yᵈ (mod n)，由费马小定理证 xᵉᵈ ≡ x</text>
+
+    <rect x="455" y="657" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="677"><tspan font-weight="bold" fill="#9f1239">安全与认证：</tspan>大数分解困难保安全；私钥签名 + 公钥验证实现身份认证</text>
+  </g>
+
+  <!-- ================= 六、多项式整除 ================= -->
+  <g fill="none" stroke="#94a3b8" stroke-width="1.6">
+    <path d="M 410 740 C 435 740, 430 722, 455 722"/>
+    <path d="M 410 740 C 435 740, 430 758, 455 758"/>
+  </g>
+  <rect x="240" y="721" width="170" height="38" rx="7" fill="#f1f5f9" stroke="#475569" stroke-width="1.8"/>
+  <text x="325" y="745" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#334155">六、多项式整除</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="455" y="707" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="727"><tspan font-weight="bold" fill="#334155">平行类比：</tspan>次数 deg r &lt; deg f；辗转相除求首一最大公因式 (f, g)</text>
+
+    <rect x="455" y="743" width="540" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="467" y="763"><tspan font-weight="bold" fill="#334155">唯一分解：</tspan>不可约多项式对应素数，典型分解式 f(x) = c∏qᵢ(x)^nᵢ 唯一</text>
+  </g>
+</svg>

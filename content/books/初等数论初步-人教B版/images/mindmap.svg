@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 700" width="1040" height="700">
+  <rect width="1040" height="700" fill="#ffffff" rx="8"/>
+
+  <!-- 根节点到三大章连线 -->
+  <g fill="none" stroke-width="2.4">
+    <path d="M 184 350 C 215 350, 205 112, 240 112" stroke="#2563eb"/>
+    <path d="M 184 350 C 215 350, 205 344, 240 344" stroke="#0d9488"/>
+    <path d="M 184 350 C 215 350, 205 574, 240 574" stroke="#7c3aed"/>
+  </g>
+
+  <!-- 根节点 -->
+  <rect x="20" y="315" width="164" height="70" rx="10" fill="#1e293b"/>
+  <text x="102" y="345" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#ffffff">初等数论初步</text>
+  <text x="102" y="367" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#cbd5e1">人教B版 · 选修 4-6</text>
+
+  <!-- ================= 第一章 整数的整除性 ================= -->
+  <g fill="none" stroke="#93c5fd" stroke-width="1.6">
+    <path d="M 420 112 C 445 112, 440 40, 465 40"/>
+    <path d="M 420 112 C 445 112, 440 76, 465 76"/>
+    <path d="M 420 112 C 445 112, 440 112, 465 112"/>
+    <path d="M 420 112 C 445 112, 440 148, 465 148"/>
+    <path d="M 420 112 C 445 112, 440 184, 465 184"/>
+  </g>
+  <rect x="240" y="93" width="180" height="38" rx="7" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="330" y="117" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e40af">第一章 整数的整除性</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="465" y="25" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="45"><tspan font-weight="bold" fill="#1e40af">整除与素数：</tspan>素数无穷多；厄拉多塞筛法（试除 ≤ √N）</text>
+
+    <rect x="465" y="61" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="81"><tspan font-weight="bold" fill="#1e40af">带余除法与 q 进制：</tspan>a = bq + r (0 ≤ r &lt; b)；任意 q(&gt;1) 进制唯一表示</text>
+
+    <rect x="465" y="97" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="117"><tspan font-weight="bold" fill="#1e40af">辗转相除法与裴蜀：</tspan>Qₖa - Pₖb = (-1)ᵏ⁻¹rₖ；(a, b) = ma + nb；[a, b] = ab/(a, b)</text>
+
+    <rect x="465" y="133" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="153"><tspan font-weight="bold" fill="#1e40af">算术基本定理：</tspan>标准分解式唯一；约数个数 τ(n) = ∏(αᵢ + 1)</text>
+
+    <rect x="465" y="169" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="189"><tspan font-weight="bold" fill="#1e40af">二元一次不定方程：</tspan>ax + by = c 有解 ⇔ (a, b) | c；Pₙ, Qₙ 递推求特解</text>
+  </g>
+
+  <!-- ================= 第二章 同余 ================= -->
+  <g fill="none" stroke="#5eead4" stroke-width="1.6">
+    <path d="M 420 344 C 445 344, 440 254, 465 254"/>
+    <path d="M 420 344 C 445 344, 440 290, 465 290"/>
+    <path d="M 420 344 C 445 344, 440 326, 465 326"/>
+    <path d="M 420 344 C 445 344, 440 362, 465 362"/>
+    <path d="M 420 344 C 445 344, 440 398, 465 398"/>
+    <path d="M 420 344 C 445 344, 440 434, 465 434"/>
+  </g>
+  <rect x="240" y="325" width="180" height="38" rx="7" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="330" y="349" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#115e59">第二章 同余</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="465" y="239" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="259"><tspan font-weight="bold" fill="#115e59">同余与性质：</tspan>a ≡ b (mod m) ⇔ m | (a-b)；消去律 ac ≡ bc ⇒ a ≡ b (mod m/(c,m))</text>
+
+    <rect x="465" y="275" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="295"><tspan font-weight="bold" fill="#115e59">整除特征：</tspan>10 ≡ 1 (mod 3, 9) 看数字和；1000 ≡ -1 (mod 7, 11, 13) 三位分段交替和</text>
+
+    <rect x="465" y="311" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="331"><tspan font-weight="bold" fill="#115e59">剩余类环 Zₘ：</tspan>m 为合数时存在零因子（如 Z₆ 中 2̄·3̄ = 0̄）</text>
+
+    <rect x="465" y="347" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="367"><tspan font-weight="bold" fill="#115e59">剩余系与 φ(n)：</tspan>(m₁, m₂) = 1 ⇒ φ(m₁m₂) = φ(m₁)φ(m₂)；φ(n) = n∏(1 - 1/pᵢ)</text>
+
+    <rect x="465" y="383" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="403"><tspan font-weight="bold" fill="#115e59">欧拉/费马小定理：</tspan>a^φ(m) ≡ 1 (mod m)；素数 p 时 a^(p-1) ≡ 1 (mod p)</text>
+
+    <rect x="465" y="419" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="439"><tspan font-weight="bold" fill="#115e59">同余判无解：</tspan>选恰当模（4, 8, 7, 9 等）导出左右两边余数集合矛盾</text>
+  </g>
+
+  <!-- ================= 第三章 同余方程 ================= -->
+  <g fill="none" stroke="#c4b5fd" stroke-width="1.6">
+    <path d="M 420 574 C 445 574, 440 502, 465 502"/>
+    <path d="M 420 574 C 445 574, 440 538, 465 538"/>
+    <path d="M 420 574 C 445 574, 440 574, 465 574"/>
+    <path d="M 420 574 C 445 574, 440 610, 465 610"/>
+    <path d="M 420 574 C 445 574, 440 646, 465 646"/>
+  </g>
+  <rect x="240" y="555" width="180" height="38" rx="7" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="330" y="579" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#5b21b6">第三章 同余方程</text>
+
+  <g font-family="sans-serif" font-size="13" fill="#1f2937">
+    <rect x="465" y="487" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="507"><tspan font-weight="bold" fill="#5b21b6">解的结构：</tspan>ax ≡ b (mod m) 有解 ⇔ d = (a, m) | b，恰有 d 个解 t₀ + i(m/d)</text>
+
+    <rect x="465" y="523" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="543"><tspan font-weight="bold" fill="#5b21b6">具体解法：</tspan>形式分数法（变换 I/II）；大衍求一术 Qₖ 递推求逆元</text>
+
+    <rect x="465" y="559" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="579"><tspan font-weight="bold" fill="#5b21b6">孙子定理(CRT)：</tspan>两两互素模方程组，x ≡ ∑ bᵢM'ᵢMᵢ (mod m)</text>
+
+    <rect x="465" y="595" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="615"><tspan font-weight="bold" fill="#5b21b6">拉格朗日插值：</tspan>把 CRT 思想迁移到多项式，构造 Lᵢ(xⱼ) = δᵢⱼ 拼出 f(x)</text>
+
+    <rect x="465" y="631" width="550" height="30" rx="5" fill="#f8fafc" stroke="#cbd5e1"/>
+    <text x="477" y="651"><tspan font-weight="bold" fill="#5b21b6">公开密钥码(RSA)：</tspan>N = pq, ed ≡ 1 (mod (p-1)(q-1))；费马+CRT 证 Mᵉᵈ ≡ M</text>
+  </g>
+</svg>

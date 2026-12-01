@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 185" width="680" height="185">
+  <defs>
+    <marker id="arrow-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#e11d48"/>
+    </marker>
+    <marker id="arrow-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0d9488"/>
+    </marker>
+  </defs>
+  <rect width="680" height="185" fill="#ffffff" rx="8"/>
+
+  <text x="340" y="24" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="bold" fill="#1e293b">两把步长尺：辗转相除 = 往返凑最小正步长 (a, b)</text>
+
+  <!-- 数轴 -->
+  <line x1="30" y1="112" x2="650" y2="112" stroke="#475569" stroke-width="1.5"/>
+  <!-- 刻度 (每格 35px 代表 1 个 (a,b) 单位，共 0..16) -->
+  <g stroke="#64748b" stroke-width="1.2">
+    <line x1="60" y1="106" x2="60" y2="118"/>
+    <line x1="120" y1="106" x2="120" y2="118"/>
+    <line x1="180" y1="106" x2="180" y2="118"/>
+    <line x1="240" y1="106" x2="240" y2="118"/>
+    <line x1="300" y1="106" x2="300" y2="118"/>
+    <line x1="360" y1="106" x2="360" y2="118"/>
+    <line x1="420" y1="106" x2="420" y2="118"/>
+    <line x1="480" y1="106" x2="480" y2="118"/>
+    <line x1="540" y1="106" x2="540" y2="118"/>
+    <line x1="600" y1="106" x2="600" y2="118"/>
+  </g>
+  <text x="60" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">0</text>
+  <text x="120" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#0f766e">d=(a,b)</text>
+  <text x="180" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">2d</text>
+  <text x="240" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">3d</text>
+  <text x="300" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">4d</text>
+  <text x="360" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">5d</text>
+  <text x="420" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">6d</text>
+  <text x="480" y="134" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">7d</text>
+
+  <!-- 往前走 +a (例如 5d) -->
+  <path d="M 60 102 Q 210 42 356 102" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#arrow-b)"/>
+  <text x="210" y="64" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#1e40af">+a（前进 m 步）</text>
+
+  <!-- 往后退 -b (例如 4d -> 停在 d) -->
+  <path d="M 360 102 Q 240 66 125 102" fill="none" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,3" marker-end="url(#arrow-r)"/>
+  <text x="255" y="92" text-anchor="middle" font-family="sans-serif" font-size="12" font-weight="bold" fill="#be123c">-b（后退 |n| 步）</text>
+
+  <!-- 最小正步长 d -->
+  <line x1="60" y1="146" x2="116" y2="146" stroke="#0d9488" stroke-width="2.5" marker-end="url(#arrow-g)"/>
+  <text x="340" y="169" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#334155">最小正步长 d = (a, b) = am + bn ⇒ 只有 d 的整数倍 c 才能踩中（(a, b) | c）</text>
+</svg>

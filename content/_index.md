@@ -97,6 +97,9 @@ article_categories:
       - name: 初等数论初步（人教A版）
         icon : "books/初等数论初步-人教A版/cover.jpg"
         link: "books/初等数论初步-人教A版"
+      - name: 初等数论初步（人教B版）
+        icon : "books/初等数论初步-人教B版/cover.jpg"
+        link: "books/初等数论初步-人教B版"
 ---
 
 <div class="author-profile">
