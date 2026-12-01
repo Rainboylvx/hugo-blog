@@ -23,7 +23,26 @@
 
 {{ if .Params.toc }}
 <aside class="hidden lg:block toc " id="tableOfContentContainer">
-  {{ .TableOfContents }}
+  {{ $toc := string .TableOfContents }}
+  {{ range (findRE `<a [^>]+>.*?</a>` $toc | uniq) }}
+    {{ $link := . }}
+    {{ $text := replaceRE `^<a [^>]+>(.*)</a>$` `$1` $link }}
+    {{ $newText := $text }}
+    {{ range (findRE `\$[^$\n]+?\$` $text | uniq) }}
+      {{ $raw := . }}
+      {{ $inner := strings.TrimPrefix "$" (strings.TrimSuffix "$" $raw) | htmlUnescape }}
+      {{ with try (transform.ToMath $inner (dict "output" "htmlAndMathml" "displayMode" false)) }}
+        {{ if not .Err }}
+          {{ $newText = replace $newText $raw .Value }}
+        {{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if ne $newText $text }}
+      {{ $newLink := replace $link $text $newText }}
+      {{ $toc = replace $toc $link $newLink }}
+    {{ end }}
+  {{ end }}
+  {{ $toc | safeHTML }}
 </aside>
 {{ end }}
 
