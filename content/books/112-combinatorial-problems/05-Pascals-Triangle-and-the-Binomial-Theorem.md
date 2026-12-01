@@ -277,7 +277,7 @@ In addition to the interesting properties within Pascal's Triangle and in the bi
 
 Example 40. A triangular array of squares has one square in the first row, two in the second, and in general, k squares in the kth row for $1\leq k\leq11$ With the exception of the bottom row, each square rests on two squares in the row immediately below (illustrated in the given diagram). In each square of the 11th row, a 0 or a 1 is placed. Numbers are then placed into the other squares, with the entry for each square being the sum of the entries in the two squares below it.
 
-![](images/05-Pascal’s Triangle and the Binomial Theorem/page_55_image_11.jpg)
+![](images/05-Pascals-Triangle-and-the-Binomial-Theorem/page_55_image_11.jpg)
 
 For how many initial distributions of $0^{3}s$ and 1's in the bottom row is the number in the top square a multiple of 3?
 

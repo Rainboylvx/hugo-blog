@@ -173,7 +173,7 @@ $$
 a_{2n-1}=0,\quad a_{2n}=\frac{(2+\sqrt{2})^{n-1}-(2-\sqrt{2})^{n-1}}{\sqrt{2}}.
 $$
 
-![](images/09-Recurrence Relations/page_93_image_6.jpg)
+![](images/09-Recurrence-Relations/page_93_image_6.jpg)
 
 (IMO 1979)
 

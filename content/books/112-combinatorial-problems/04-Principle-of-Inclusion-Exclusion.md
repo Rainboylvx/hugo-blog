@@ -25,21 +25,21 @@ That wasn't so bad. But what happens when we have three sets instead of two? Thi
 
 We start with $|A|+|B|+|C|$ since this ensures every student gets counted at least once. What gets overcounted when we compute this sum? We can use a Venn Diagram to help us figure this out. The number in each region tells us how many times students in that region have been counted.
 
-![](images/04-Principle of Inclusion-Exclusion/page_39_image_0.jpg)
+![](images/04-Principle-of-Inclusion-Exclusion/page_39_image_0.jpg)
 
-![](images/04-Principle of Inclusion-Exclusion/page_39_image_1.jpg)
+![](images/04-Principle-of-Inclusion-Exclusion/page_39_image_1.jpg)
 
-![](images/04-Principle of Inclusion-Exclusion/page_39_image_4.jpg)
+![](images/04-Principle-of-Inclusion-Exclusion/page_39_image_4.jpg)
 
 |A|+|B|+|C|
 
 We can see there's definitely some overcounting going on. In particular, students who liked two types of animals have been counted twice, and students who like all three animals have been counting three times! To correct for this overcounting, let's try what we did with two sets and subtract off $|A\cap B|$ We will also subtract off $|A\cap C|$ , then $|B\cap C|$ . These are the Venn Diagrams representing the result after each of those steps:
 
-![](images/04-Principle of Inclusion-Exclusion/page_39_image_7.jpg)
+![](images/04-Principle-of-Inclusion-Exclusion/page_39_image_7.jpg)
 
-![](images/04-Principle of Inclusion-Exclusion/page_39_image_8.jpg)
+![](images/04-Principle-of-Inclusion-Exclusion/page_39_image_8.jpg)
 
-![](images/04-Principle of Inclusion-Exclusion/page_39_image_9.jpg)
+![](images/04-Principle-of-Inclusion-Exclusion/page_39_image_9.jpg)
 
 We're close! Now we just have to make sure our centermost region (i.e., the set of students who like all three animals) is counted. To achieve this, we can add back in the size of the intersection of all three sets and everything will have been counted exactly once. To summarize, we've discovered that
 

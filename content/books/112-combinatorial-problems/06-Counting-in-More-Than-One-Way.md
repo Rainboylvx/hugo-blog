@@ -91,7 +91,7 @@ where by lx] denotes the integral part of the real number x.
 
 Solution. This is a very typical problem for counting lattice point (points with both coordinates integers). We consider the cartesian coordinate plane and we are going to count the number of lattice points inside or on the boundary the triangle with coordinate $(0,0),(p,0)$ and $(p,q)$
 
-![](images/06-Counting in More Than One Way/page_61_chart_2.jpg)
+![](images/06-Counting-in-More-Than-One-Way/page_61_chart_2.jpg)
 
 The two ways we are proceeding to count is doing it by horizontal lines and by vertical lines.
 

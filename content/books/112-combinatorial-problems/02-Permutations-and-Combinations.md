@@ -177,7 +177,7 @@ Example 17. The figure below contains a total of 120 triangles of al sizes (that
 
 (IdeaMath)
 
-![](images/02-Permutations and Combinations/page_24_image_2.jpg)
+![](images/02-Permutations-and-Combinations/page_24_image_2.jpg)
 
 Solution. Note that a triangle in the figure is defined by three vertices, one of which is $P,$ and the other two being different points on the horizontal base. Thus the number of triangles in the figure is exactly the number of pairs of vertices from the horizontal base. There are n such points; the number of ways to choose two of these (without worrying about order, since the order we choose the vertices does not change what triangle we get) is $(n)$ . We also know there are 120 triangles so
 

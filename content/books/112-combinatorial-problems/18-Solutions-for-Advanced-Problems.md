@@ -563,7 +563,7 @@ Solution. We will derive a recurrence relation for the number $t_{n}$ of tilling
 
 Let's see what can happen when we look at the first $2\times3$ rectangle in a tiling of a $(2n+2)\times3$ rectangle. We tile this $2\times3$ rectangle in 3 ways to reduce to a tiling of a $2n\times3$ rectangle, but note that there are two extra possibilities.
 
-![](images/18-Solutions for Advanced Problems/page_223_image_10.jpg)
+![](images/18-Solutions-for-Advanced-Problems/page_223_image_10.jpg)
 
 When this happens what remains is a tiling of a $(2n-1)\times3$ rectangle with one corner missing. Call the number of ways in which this can be done $r_{n}$ . Then we have the recurrence $t_{n+1}=3t_{n}+2r_{n}$
 
@@ -986,11 +986,11 @@ Iteratively applying this claim, we cannot decrease the maximum indefinitely. He
 
 48. A $(2n+1)\times(2n+1)$ board is going to be tiled with pieces of the types as shown
 
-![](images/18-Solutions for Advanced Problems/page_236_image_12.jpg)
+![](images/18-Solutions-for-Advanced-Problems/page_236_image_12.jpg)
 
-![](images/18-Solutions for Advanced Problems/page_236_image_13.jpg)
+![](images/18-Solutions-for-Advanced-Problems/page_236_image_13.jpg)
 
-![](images/18-Solutions for Advanced Problems/page_236_image_14.jpg)
+![](images/18-Solutions-for-Advanced-Problems/page_236_image_14.jpg)
 
 where rotations and reflections of the tiles are allowed.
 

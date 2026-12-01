@@ -191,11 +191,11 @@ Prove that any sequence of such moves will lead to a position in which no furthe
 
 48. A $(2n+1)\times(2n+1)$ board is going to be tiled with pieces of the types as shown
 
-![](images/16-Advanced Problems/page_168_image_7.jpg)
+![](images/16-Advanced-Problems/page_168_image_7.jpg)
 
-![](images/16-Advanced Problems/page_168_image_8.jpg)
+![](images/16-Advanced-Problems/page_168_image_8.jpg)
 
-![](images/16-Advanced Problems/page_168_image_9.jpg)
+![](images/16-Advanced-Problems/page_168_image_9.jpg)
 
 where rotations and reflections of the tiles are allowed.
 

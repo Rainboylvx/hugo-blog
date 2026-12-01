@@ -49,7 +49,7 @@ Solution. Let A and B be vertices of $\mathcal{P}$ such that the distance betwee
 
 Next, let $C$ be a vertex of $\mathcal{P}$ that is farthest above the line $AB$ and D be a vertex of $p$ that is farthest below the line $AB$ (Either $C$ or $D$ may agree with $A$ or $B$ if $\mathcal{P}$ lies entirely on one side of the line $|AB.\rangle$ Drawing the horizontal lines through $C$ and $D$ gives a rectangle MNPQ containing $\mathcal{P}$ (see the figure).
 
-![](images/12-Combinatorial Geometry/page_118_image_3.jpg)
+![](images/12-Combinatorial-Geometry/page_118_image_3.jpg)
 
 Let [·] denote the area of a figure. The heights of the triangle $ABC$ and the rectangle $ABPQ$ are equal (thinking of $AB$ as the base in both cases). Hence $[ABPQ]=2[ABC]$ . Similarly, $[MNBA]=2[ADB]$ . Also note that $A$ $B,C,$ and D are among the vertices of P, so $\mathcal{P}$ contains quadrilateral $ADBC$ Hence $[MNPQ]=2[ADBC]\leq2[\mathcal{P}]=2$ $\square$
 
@@ -77,7 +77,7 @@ It is easy to see that each projection is given by a diameter of the circle para
 
 If we assume that there do not exist four segments that intersect, this means that each point on the side AB is covered by at most three segments, thus $\sum_{i=1}^{n}l(P_{i}Q_{i})\leq3AB=3$ . This would mean that $\frac{10}{\pi}\leq3$ , and this gives us a contradiction.
 
-![](images/12-Combinatorial Geometry/page_120_image_2.jpg)
+![](images/12-Combinatorial-Geometry/page_120_image_2.jpg)
 
 Thus there must be four overlapping segments, and taking the perpendicular line to $AB$ at this intersection point would cut the four circles whose projections are the segments including it. $\square$
 

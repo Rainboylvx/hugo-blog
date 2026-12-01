@@ -25,7 +25,7 @@ Instead we use a method known as “stars and bars” (also sometimes referred t
 
 As an example, suppose we have 3 flavors: coffee, mint chip, and chocolate. If we are interested in a bowl with 5 scoops of ice cream, we could denote the bowl with 2 scoops of coffee, 2 scoops of mint chip, and 1 scoop of chocolate by
 
-![](images/03-Stars and Bars and Multinomials/page_27_image_4.jpg)
+![](images/03-Stars-and-Bars-and-Multinomials/page_27_image_4.jpg)
 
 Note that 2 bars are enough for 3 flavors. We can similarly translate any stars and bars diagram into a corresponding bowl of ice cream with some number of scoops. Consider the following two examples:
 
@@ -33,7 +33,7 @@ $\star\star\star\star\star\star\star\star\star\star\star\star\star\star\star\sta
 
 Labeling these with the appropriate flavors gives us
 
-![](images/03-Stars and Bars and Multinomials/page_27_image_8.jpg)
+![](images/03-Stars-and-Bars-and-Multinomials/page_27_image_8.jpg)
 
 From this we can see that the first diagram represents 4 scoops of coffee, 2 scoops of mint chip, and 3 scoops of chocolate. The second diagram represents 1 scoop of coffee, 0 scoops of mint chip, and 2 scoops of chocolate.
 

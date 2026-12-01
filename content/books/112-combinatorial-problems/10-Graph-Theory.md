@@ -21,7 +21,7 @@ Visually, we use points to represent vertices and represent edges by drawing a l
 
 Both graphs above are $\pi_{4}$ , the complete graph on 4 vertices. In general, the complete graph $K_{n}$ on n vertices is the graph on n vertices with all possible edges.
 
-![](images/10-Graph Theory/page_99_image_2.jpg)
+![](images/10-Graph-Theory/page_99_image_2.jpg)
 
 We say two vertices $u,v\in V$ are adjacent if there is an edge between them (i.e. uv $\in E)$ . The degree of a vertex $v\in V$ (denoted $d(v))$ is the number of edges of which v is an endpoint.
 
@@ -61,7 +61,7 @@ If any edge between the $u_{i}$ is red, those $u_{i}$ and v are the vertices of 
 
 As a final step we show that there exists a coloring of a $K_{5}$ with no red $K_{3}$ or blue $K_{3}$ . If we draw $K_{5}$ in the "usual" way (with the vertices forming the vertices of a regular pentagon), we can color the outer pentagon one color and the inner star the other color.
 
-![](images/10-Graph Theory/page_100_image_7.jpg)
+![](images/10-Graph-Theory/page_100_image_7.jpg)
 
 A walk in a graph is a sequence of adjacent vertices. A path is a walk such that all vertices are distinct; a cycle is a walk such that all vertices are distinct except that the last vertex is the same as the first vertex. We say a graph $G$ is connected if for all pairs of vertices $(u,v)\in V(G)$ , there exists a path from u to v. A component of $G$ is a maximal (i.e., we cannot add anything to it) connected subgraph of $G,$
 
