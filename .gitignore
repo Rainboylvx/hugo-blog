@@ -40,3 +40,6 @@ content/typescript/src/**/.emit/
 
 # pi subagent run logs
 .pi-subagents/
+
+# Source book PDFs (kept locally, not in git)
+/book_pdfs/
