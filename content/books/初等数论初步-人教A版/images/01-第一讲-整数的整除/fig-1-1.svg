@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 110" width="560" height="110">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect width="560" height="110" fill="#ffffff" rx="4"/>
+  <!-- 数轴 -->
+  <line x1="25" y1="52" x2="535" y2="52" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 刻度 -->
+  <line x1="65" y1="46" x2="65" y2="52" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="145" y1="46" x2="145" y2="52" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="225" y1="46" x2="225" y2="52" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="355" y1="46" x2="355" y2="52" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="388" y1="46" x2="388" y2="52" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="435" y1="46" x2="435" y2="52" stroke="#1f2937" stroke-width="1.5"/>
+  <line x1="515" y1="46" x2="515" y2="52" stroke="#1f2937" stroke-width="1.5"/>
+  <!-- 刻度标签 -->
+  <text x="65" y="72" text-anchor="middle" font-family="serif" font-size="16" fill="#1f2937">0</text>
+  <text x="145" y="72" text-anchor="middle" font-family="serif" font-style="italic" font-size="16" fill="#1f2937">b</text>
+  <text x="225" y="72" text-anchor="middle" font-family="serif" font-size="16" fill="#1f2937">2<tspan font-style="italic">b</tspan></text>
+  <text x="355" y="72" text-anchor="middle" font-family="serif" font-style="italic" font-size="16" fill="#1f2937">qb</text>
+  <text x="388" y="72" text-anchor="middle" font-family="serif" font-style="italic" font-size="16" fill="#1f2937">a</text>
+  <text x="435" y="72" text-anchor="middle" font-family="serif" font-size="16" fill="#1f2937">(<tspan font-style="italic">q</tspan>+1)<tspan font-style="italic">b</tspan></text>
+  <!-- 花括号与 r -->
+  <path d="M 355 42 C 355 36, 371.5 38, 371.5 32 C 371.5 38, 388 36, 388 42" fill="none" stroke="#1f2937" stroke-width="1.2"/>
+  <text x="371.5" y="25" text-anchor="middle" font-family="serif" font-style="italic" font-size="15" fill="#1f2937">r</text>
+  <!-- 图题 -->
+  <text x="280" y="98" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4b5563">图 1-1</text>
+</svg>

@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 590" width="640" height="590">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect width="640" height="590" fill="#ffffff" rx="4"/>
+  <!-- 外框 -->
+  <rect x="20" y="12" width="600" height="566" fill="none" stroke="#9ca3af" stroke-width="1"/>
+
+  <!-- 开始 -->
+  <rect x="115" y="26" width="110" height="32" rx="16" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="47" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f2937">开始</text>
+  <line x1="170" y1="58" x2="170" y2="78" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 输入 a, b①, c -->
+  <polygon points="108,78 248,78 232,112 92,112" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="100" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">输入 <tspan font-family="serif" font-style="italic">a, b</tspan><tspan font-size="10" dy="-4">①</tspan><tspan font-family="serif" font-style="italic" dy="4">, c</tspan></text>
+  <line x1="170" y1="112" x2="170" y2="132" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- u=a, v=b / i=0, j=1 -->
+  <rect x="105" y="132" width="130" height="44" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="151" text-anchor="middle" font-family="serif" font-style="italic" font-size="13" fill="#1f2937">u = a, v = b</text>
+  <text x="170" y="168" text-anchor="middle" font-family="serif" font-style="italic" font-size="13" fill="#1f2937">i = 0, j = 1</text>
+  <line x1="170" y1="176" x2="170" y2="198" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- r = MOD(u, v) -->
+  <rect x="105" y="198" width="130" height="34" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="220" text-anchor="middle" font-family="serif" font-size="13" fill="#1f2937"><tspan font-style="italic">r</tspan> = MOD(<tspan font-style="italic">u, v</tspan>)</text>
+  <line x1="170" y1="232" x2="170" y2="270" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- k = j -->
+  <rect x="125" y="270" width="90" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="291" text-anchor="middle" font-family="serif" font-style="italic" font-size="13" fill="#1f2937">k = j</text>
+  <line x1="170" y1="302" x2="170" y2="330" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- r = 1? -->
+  <polygon points="170,330 226,360 170,390 114,360" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="365" text-anchor="middle" font-family="serif" font-size="13" fill="#1f2937"><tspan font-style="italic">r</tspan> = 1?</text>
+
+  <!-- 否分支 -->
+  <line x1="226" y1="360" x2="325" y2="360" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="275" y="353" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">否</text>
+  <line x1="325" y1="360" x2="325" y2="338" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- u=v, v=r -->
+  <rect x="270" y="304" width="110" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="325" y="325" text-anchor="middle" font-family="serif" font-style="italic" font-size="13" fill="#1f2937">u = v, v = r</text>
+  <line x1="325" y1="304" x2="325" y2="282" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- q = DIV②(u, v) / r = MOD(u, v) -->
+  <rect x="255" y="236" width="140" height="44" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="325" y="255" text-anchor="middle" font-family="serif" font-size="13" fill="#1f2937"><tspan font-style="italic">q</tspan> = DIV<tspan font-family="sans-serif" font-size="10" dy="-4">②</tspan><tspan dy="4">(</tspan><tspan font-style="italic">u, v</tspan>)</text>
+  <text x="325" y="272" text-anchor="middle" font-family="serif" font-size="13" fill="#1f2937"><tspan font-style="italic">r</tspan> = MOD(<tspan font-style="italic">u, v</tspan>)</text>
+  <line x1="325" y1="236" x2="325" y2="214" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- j = i - q * j, i = k -->
+  <rect x="260" y="180" width="130" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="325" y="201" text-anchor="middle" font-family="serif" font-style="italic" font-size="13" fill="#1f2937">j = i - q·j, i = k</text>
+  <!-- 回到 k=j 前 -->
+  <polyline points="325,180 325,172 250,172 250,250 170,250" fill="none" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 是分支 -->
+  <line x1="170" y1="390" x2="170" y2="420" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="155" y="408" text-anchor="middle" font-family="sans-serif" font-size="12" fill="#1f2937">是</text>
+
+  <!-- x = c * k③ / y = c * (1 - a * k) / b -->
+  <rect x="85" y="420" width="170" height="46" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="439" text-anchor="middle" font-family="serif" font-size="13" fill="#1f2937"><tspan font-style="italic">x</tspan> = <tspan font-style="italic">c·k</tspan><tspan font-family="sans-serif" font-size="10" dy="-4">③</tspan></text>
+  <text x="170" y="457" text-anchor="middle" font-family="serif" font-style="italic" font-size="13" fill="#1f2937">y = c·(1 - a·k) / b</text>
+  <line x1="170" y1="466" x2="170" y2="488" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 输出 x, y -->
+  <polygon points="118,488 238,488 222,520 102,520" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="509" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">输出 <tspan font-family="serif" font-style="italic">x, y</tspan></text>
+  <line x1="170" y1="520" x2="170" y2="538" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- 结束 -->
+  <rect x="115" y="538" width="110" height="32" rx="16" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="170" y="559" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#1f2937">结束</text>
+
+  <!-- 右侧注释 -->
+  <text x="420" y="96" font-family="sans-serif" font-size="13" fill="#374151">① 这里 <tspan font-family="serif" font-style="italic">b</tspan> 为大于 1 的整数。</text>
+
+  <text x="420" y="252" font-family="sans-serif" font-size="13" fill="#374151">② 一种整数运算符号，</text>
+  <text x="437" y="272" font-family="sans-serif" font-size="13" fill="#374151">表示取 <tspan font-family="serif" font-style="italic">u</tspan> 除以 <tspan font-family="serif" font-style="italic">v</tspan> 的商。</text>
+
+  <text x="420" y="445" font-family="sans-serif" font-size="13" fill="#374151">③ <tspan font-family="serif" font-style="italic">k</tspan> 为所求整数 <tspan font-family="serif" font-style="italic">k<tspan font-size="10" dy="3">n</tspan></tspan><tspan dy="-3">。</tspan></text>
+</svg>

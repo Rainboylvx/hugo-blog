@@ -94,6 +94,9 @@ article_categories:
       - name: 数论入门：从故事到理论
         icon : "books/数论入门/cover.jpg"
         link: "books/数论入门"
+      - name: 初等数论初步（人教A版）
+        icon : "books/初等数论初步-人教A版/cover.jpg"
+        link: "books/初等数论初步-人教A版"
 ---
 
 <div class="author-profile">

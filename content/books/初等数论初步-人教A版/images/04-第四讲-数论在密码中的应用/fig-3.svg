@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 95" width="740" height="95">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#1f2937"/>
+    </marker>
+  </defs>
+  <rect width="740" height="95" fill="#ffffff" rx="4"/>
+  <rect x="10" y="14" width="720" height="60" fill="none" stroke="#9ca3af" stroke-width="1"/>
+  <!-- 传送方 -->
+  <rect x="20" y="26" width="72" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="56" y="47" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">传送方</text>
+  <text x="56" y="69" text-anchor="middle" font-family="serif" font-style="italic" font-size="12" fill="#374151">x</text>
+  <line x1="92" y1="42" x2="122" y2="42" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 数字签名 -->
+  <rect x="122" y="26" width="80" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="162" y="47" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">数字签名</text>
+  <text x="162" y="69" text-anchor="middle" font-family="serif" font-style="italic" font-size="12" fill="#374151">y = D<tspan font-family="sans-serif" font-style="normal" font-size="9" dy="2">甲</tspan><tspan dy="-2">(x)</tspan></text>
+  <line x1="202" y1="42" x2="232" y2="42" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 加密 -->
+  <rect x="232" y="26" width="72" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="268" y="47" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">加密</text>
+  <text x="268" y="69" text-anchor="middle" font-family="serif" font-style="italic" font-size="12" fill="#374151">z = E<tspan font-family="sans-serif" font-style="normal" font-size="9" dy="2">乙</tspan><tspan dy="-2">(y)</tspan></text>
+  <!-- 信道 -->
+  <line x1="304" y1="42" x2="436" y2="42" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="370" y="34" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">信道</text>
+  <!-- 去密 -->
+  <rect x="436" y="26" width="72" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="472" y="47" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">去密</text>
+  <text x="472" y="69" text-anchor="middle" font-family="serif" font-style="italic" font-size="12" fill="#374151">y = D<tspan font-family="sans-serif" font-style="normal" font-size="9" dy="2">乙</tspan><tspan dy="-2">(z)</tspan></text>
+  <line x1="508" y1="42" x2="538" y2="42" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 身份认证 -->
+  <rect x="538" y="26" width="80" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="578" y="47" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">身份认证</text>
+  <text x="578" y="69" text-anchor="middle" font-family="serif" font-style="italic" font-size="12" fill="#374151">x = E<tspan font-family="sans-serif" font-style="normal" font-size="9" dy="2">甲</tspan><tspan dy="-2">(y)</tspan></text>
+  <line x1="618" y1="42" x2="648" y2="42" stroke="#1f2937" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <!-- 接收方 -->
+  <rect x="648" y="26" width="72" height="32" fill="#f9fafb" stroke="#1f2937" stroke-width="1.5"/>
+  <text x="684" y="47" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#1f2937">接收方</text>
+  <text x="684" y="69" text-anchor="middle" font-family="serif" font-style="italic" font-size="12" fill="#374151">x</text>
+  <text x="370" y="90" text-anchor="middle" font-family="sans-serif" font-size="13" fill="#4b5563">图 3</text>
+</svg>
