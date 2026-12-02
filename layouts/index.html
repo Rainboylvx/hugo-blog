@@ -7,7 +7,7 @@
   <div>{{ .Content }}</div>
 
   <div class="category-grid">
-    {{ range .Params.article_categories }}
+    {{ range hugo.Data.home.article_categories }}
     <div class="category-section">
       <h2 class="name">{{ .name }}
         {{ with .desc }}
