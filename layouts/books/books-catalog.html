@@ -1,0 +1,14 @@
+{{ partial "header.html" . }}
+
+<main class="home heti heti--classic">
+  {{ if not .Site.Params.noSearch }}
+    {{ partial "search-form.html" . }}
+  {{ end }}
+  <div class="category-section">
+    <h1 class="name">{{ .Title }}</h1>
+    {{ .Content }}
+    {{ partial "book-cards.html" . }}
+  </div>
+</main>
+
+{{ partial "footer.html" . }}

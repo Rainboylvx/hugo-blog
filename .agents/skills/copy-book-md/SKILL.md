@@ -70,7 +70,7 @@ grep -rn '^|' --include='*.md' <src> | head          # markdown 表
 - 章节文件补 `title` / `date` / `draft: true` / `toc: true`
 - 生成 `_index.md`（`noList: true` + 目录链接）
 - 封面用 `pdftoppm` 从原书 PDF 第 1 页渲染成 `cover.jpg`
-- 首页 `content/_index.md` 的「读书笔记」区块加一条
+- 用户要求登记时，在 `data/books.yaml` 加一条
 
 ## 第三步：本仓库的书籍栏目约定
 
@@ -80,7 +80,7 @@ grep -rn '^|' --include='*.md' <src> | head          # markdown 表
 ls content/books/
 cat content/books/<任一本>/_index.md
 head -12 content/books/<任一本>/<任一章>.md
-sed -n '55,100p' content/_index.md     # 「读书笔记」区块
+cat data/books.yaml
 ```
 
 ### 章节文件 front matter
@@ -127,17 +127,17 @@ noList: true
 
 `noList: true` 关掉主题自动列表，目录手写，链接用相对 `.md` 路径。
 
-### 首页登记
+### 书单登记
 
-`content/_index.md` 里「读书笔记」的 `children` 列表，按现有格式加一条：
+`data/books.yaml` 同时生成首页和 `/books/` 的书籍卡片。按需要的展示顺序添加条目，`title` 可省略：
 
 ```yaml
-      - name: 112个组合问题
-        icon: "books/112-combinatorial-problems/cover.jpg"
-        link: "books/112-combinatorial-problems"
+- page: /books/112-combinatorial-problems
+  cover: books/112-combinatorial-problems/cover.jpg
+  title: 112个组合问题
 ```
 
-**改首页前先确认**——这是全站入口，不属于「搬文件」的默认动作，用户没说就别动。
+用户要求登记时才改书单。
 
 ## 第四步：写搬迁脚本
 
@@ -338,8 +338,8 @@ ls public/books/<书名>/
 grep -o '<img[^>]*>' public/books/<书名>/<某章>.html | head -3
 ls public/books/<书名>/images/<原目录名>/ | head -3
 
-# 3. 首页真的链到了
-grep -o 'books/<书名>[^"]*' public/index.html | head -3
+# 3. 已登记的书出现在首页和书单页（中文路径需先 URL 编码）
+rg -F "/books/<URL 编码后的书籍目录名>/" public/index.html public/books/index.html
 ```
 
 ## 第七步：汇报
@@ -347,7 +347,7 @@ grep -o 'books/<书名>[^"]*' public/index.html | head -3
 给用户的清单要具体：
 
 - 新增目录和文件数（几章、几张图、总体积）
-- 改了哪些已有文件（首页 `_index.md`？某本旧书的目录？）
+- 改了哪些已有文件（`data/books.yaml`？某本旧书的目录？）
 - 搬了什么、**没搬什么、为什么**（锁文件、孤儿图、英文版、原 PDF）
 - 修了哪些 OCR 破损，逐条列出改前改后
 - `hugo` 是否 0 error，`katex-error` 是否清零
@@ -363,7 +363,7 @@ grep -o 'books/<书名>[^"]*' public/index.html | head -3
 - [ ] 图片只搬了被引用的，引用路径与磁盘路径一致
 - [ ] 没有带进 `.convert.lock`、`.extracted/`、`markdown-en/` 之类的中间产物
 - [ ] `_index.md` 的目录链接与磁盘文件名逐一对应
-- [ ] 首页登记已加（且已征得用户同意）
+- [ ] 用户要求登记时，首页和 `/books/` 均显示该书
 - [ ] `hugo -D` 0 error，`katex-error` 计数为 0
 - [ ] `git status` 里没有意外多出的文件
 

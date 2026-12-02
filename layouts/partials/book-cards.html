@@ -1,0 +1,18 @@
+<div class="subcategory-grid">
+  {{ range hugo.Data.books }}
+    {{ $entry := . }}
+    {{ with $.Site.GetPage $entry.page }}
+      {{ $title := $entry.title | default .Title }}
+      <div class="subcategory-card">
+        <a href="{{ .RelPermalink }}">
+          {{ with $entry.cover }}
+            <img src="{{ . | relURL }}" alt="" />
+          {{ end }}
+          <span class="book-title">{{ $title }}</span>
+        </a>
+      </div>
+    {{ else }}
+      {{ errorf "data/books.yaml: book page %q was not found" $entry.page }}
+    {{ end }}
+  {{ end }}
+</div>

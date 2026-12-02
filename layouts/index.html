@@ -37,6 +37,17 @@
 
     {{ end }}
 
+    {{ with .Site.GetPage "/books" }}
+    <div class="category-section">
+      <h2 class="name"><a href="{{ .RelPermalink }}">{{ .Title }}</a>
+        {{ with .Description }}
+        <span class="desc">{{ . }}</span>
+        {{ end }}
+      </h2>
+      {{ partial "book-cards.html" . }}
+    </div>
+    {{ end }}
+
     <div class="category-section">
       <h2 class="name">最近提交文章列表</h2>
       <ul class="post-list">

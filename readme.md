@@ -71,6 +71,10 @@ location / {
 
 ## 使用
 
+### 维护读书笔记目录
+
+首页「读书笔记」和 `/books/` 共用 `data/books.yaml`。按展示顺序添加或调整条目。`page` 填书籍栏目路径（如 `/books/数论入门`），`cover` 填相对于站点根目录的封面路径（如 `books/数论入门/cover.jpg`）。卡片默认显示书籍 `_index.md` 的标题，也可以用 `title` 指定简称。
+
 ### 特点
 
 - 代码高亮: `gruvbox`,如果想局部高亮某些行,参考这里:https://gohugo.io/content-management/syntax-highlighting/
