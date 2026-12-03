@@ -21,5 +21,8 @@
 {{ if .Store.Get "hasDisplayMath" }}
   {{ partial "formula-tools.html" . }}
 {{ end }}
+{{ if .Store.Get "hasMath" }}
+  <div class="formula-status" id="formula-status" role="status"></div>
+{{ end }}
 </body>
 </html>

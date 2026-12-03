@@ -1,10 +1,10 @@
 const menu = document.getElementById('formula-menu');
-const menuItems = [...menu.querySelectorAll('button')];
+const menuItems = menu ? [...menu.querySelectorAll('button')] : [];
 const preview = document.getElementById('formula-preview');
-const previewScroll = preview.querySelector('.formula-preview-scroll');
-const zoomLabel = preview.querySelector('output');
-const zoomOut = preview.querySelector('[data-zoom="out"]');
-const zoomIn = preview.querySelector('[data-zoom="in"]');
+const previewScroll = preview?.querySelector('.formula-preview-scroll');
+const zoomLabel = preview?.querySelector('output');
+const zoomOut = preview?.querySelector('[data-zoom="out"]');
+const zoomIn = preview?.querySelector('[data-zoom="in"]');
 const status = document.getElementById('formula-status');
 
 const minimumZoom = 0.75;
@@ -67,8 +67,7 @@ function openMenu(formula) {
   if (activeFormula) menuItems[0].focus({ preventScroll: true });
 }
 
-async function copyLatex(formula) {
-  const text = `$$\n${formula.latex}\n$$`;
+async function writeClipboardText(text, trigger) {
   if (navigator.clipboard?.writeText) {
     await navigator.clipboard.writeText(text);
     return;
@@ -83,8 +82,43 @@ async function copyLatex(formula) {
     if (!document.execCommand('copy')) throw new Error('Clipboard unavailable');
   } finally {
     field.remove();
-    formula.trigger.focus({ preventScroll: true });
+    trigger.focus({ preventScroll: true });
   }
+}
+
+function copyLatex(text, trigger) {
+  writeClipboardText(text, trigger).then(() => notify('已复制 LaTeX'), () => notify('复制 LaTeX 失败'));
+}
+
+function getLatex(katex) {
+  return katex?.querySelector('annotation[encoding="application/x-tex"]')?.textContent.trim();
+}
+
+function createTrigger(label) {
+  const trigger = document.createElement('button');
+  trigger.className = 'formula-trigger';
+  trigger.type = 'button';
+  trigger.textContent = label;
+  return trigger;
+}
+
+function bindFormulaClick(container, katex, trigger, activate) {
+  let press;
+  container.addEventListener('pointerdown', event => {
+    press = { x: event.clientX, y: event.clientY, selected: window.getSelection()?.isCollapsed === false };
+  });
+  container.addEventListener('click', event => {
+    const currentPress = press;
+    press = null;
+    if (event.target === trigger) {
+      activate();
+      return;
+    }
+    if (!katex.contains(event.target) || event.target.closest('a')) return;
+    if (window.getSelection()?.isCollapsed === false) return;
+    if (currentPress?.selected || (currentPress && Math.hypot(event.clientX - currentPress.x, event.clientY - currentPress.y) > 6)) return;
+    activate();
+  });
 }
 
 function cloneFormula({ display, katex }) {
@@ -219,97 +253,93 @@ async function copyImage(formula) {
   }
 }
 
-menu.addEventListener('click', event => {
-  const action = event.target.closest('[data-action]')?.dataset.action;
-  if (!activeFormula || !action) return;
-  const formula = activeFormula;
-  closeMenu(true);
-  if (action === 'latex') {
-    copyLatex(formula).then(() => notify('已复制 LaTeX'), () => notify('复制 LaTeX 失败'));
-  } else if (action === 'image') {
-    copyImage(formula);
-  } else if (action === 'zoom') {
-    openPreview(formula);
-  }
-});
-
-menu.addEventListener('keydown', event => {
-  if (event.key === 'Tab' || event.key === 'Escape') {
+if (menu && preview) {
+  menu.addEventListener('click', event => {
+    const action = event.target.closest('[data-action]')?.dataset.action;
+    if (!activeFormula || !action) return;
+    const formula = activeFormula;
     closeMenu(true);
-    if (event.key === 'Escape') event.preventDefault();
-    return;
-  }
-  const index = menuItems.indexOf(document.activeElement);
-  const size = menuItems.length;
-  let next;
-  switch (event.key) {
-    case 'ArrowDown': next = (index + 1) % size; break;
-    case 'ArrowUp': next = (index + size - 1) % size; break;
-    case 'Home': next = 0; break;
-    case 'End': next = size - 1; break;
-    default: return;
-  }
-  event.preventDefault();
-  menuItems[next].focus();
-});
-
-document.addEventListener('pointerdown', event => {
-  if (activeFormula && !menu.contains(event.target) && !activeFormula.display.contains(event.target)) closeMenu();
-}, true);
-window.addEventListener('resize', positionMenu);
-document.addEventListener('scroll', positionMenu, true);
-window.visualViewport?.addEventListener('resize', positionMenu);
-window.visualViewport?.addEventListener('scroll', positionMenu);
-
-zoomOut.addEventListener('click', () => setZoom(zoom - zoomStep));
-zoomIn.addEventListener('click', () => setZoom(zoom + zoomStep));
-previewScroll.addEventListener('wheel', event => {
-  if (!event.deltaY || event.ctrlKey || event.shiftKey) return;
-  event.preventDefault();
-  setZoom(zoom - Math.sign(event.deltaY) * zoomStep);
-}, { passive: false });
-
-preview.querySelector('[data-close]').addEventListener('click', () => preview.close());
-preview.addEventListener('click', event => {
-  if (event.target === preview) preview.close();
-});
-preview.addEventListener('close', () => {
-  if (preview.open) return;
-  previewScroll.replaceChildren();
-  previewFormula.trigger.focus({ preventScroll: true });
-  previewFormula = null;
-});
-
-for (const display of document.querySelectorAll('.katex-display')) {
-  const katex = display.querySelector(':scope > .katex');
-  const latex = katex?.querySelector('annotation[encoding="application/x-tex"]')?.textContent.trim();
-  if (!latex) continue;
-
-  const trigger = document.createElement('button');
-  trigger.className = 'formula-trigger';
-  trigger.type = 'button';
-  trigger.textContent = '公式操作';
-  trigger.setAttribute('aria-haspopup', 'menu');
-  trigger.setAttribute('aria-controls', menu.id);
-  trigger.setAttribute('aria-expanded', 'false');
-  display.classList.add('formula-interactive');
-  display.append(trigger);
-
-  const formula = { display, katex, latex, trigger };
-  let press;
-  display.addEventListener('pointerdown', event => {
-    press = { x: event.clientX, y: event.clientY, selected: window.getSelection()?.isCollapsed === false };
+    if (action === 'latex') {
+      copyLatex(`$$\n${formula.latex}\n$$`, formula.trigger);
+    } else if (action === 'image') {
+      copyImage(formula);
+    } else if (action === 'zoom') {
+      openPreview(formula);
+    }
   });
-  display.addEventListener('click', event => {
-    if (event.target === trigger) {
-      openMenu(formula);
+
+  menu.addEventListener('keydown', event => {
+    if (event.key === 'Tab' || event.key === 'Escape') {
+      closeMenu(true);
+      if (event.key === 'Escape') event.preventDefault();
       return;
     }
-    if (!katex.contains(event.target) || event.target.closest('a')) return;
-    const currentPress = press;
-    press = null;
-    if (window.getSelection()?.isCollapsed === false) return;
-    if (currentPress?.selected || (currentPress && Math.hypot(event.clientX - currentPress.x, event.clientY - currentPress.y) > 6)) return;
-    openMenu(formula);
+    const index = menuItems.indexOf(document.activeElement);
+    const size = menuItems.length;
+    let next;
+    switch (event.key) {
+      case 'ArrowDown': next = (index + 1) % size; break;
+      case 'ArrowUp': next = (index + size - 1) % size; break;
+      case 'Home': next = 0; break;
+      case 'End': next = size - 1; break;
+      default: return;
+    }
+    event.preventDefault();
+    menuItems[next].focus();
   });
+
+  document.addEventListener('pointerdown', event => {
+    if (activeFormula && !menu.contains(event.target) && !activeFormula.display.contains(event.target)) closeMenu();
+  }, true);
+  window.addEventListener('resize', positionMenu);
+  document.addEventListener('scroll', positionMenu, true);
+  window.visualViewport?.addEventListener('resize', positionMenu);
+  window.visualViewport?.addEventListener('scroll', positionMenu);
+
+  zoomOut.addEventListener('click', () => setZoom(zoom - zoomStep));
+  zoomIn.addEventListener('click', () => setZoom(zoom + zoomStep));
+  previewScroll.addEventListener('wheel', event => {
+    if (!event.deltaY || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    setZoom(zoom - Math.sign(event.deltaY) * zoomStep);
+  }, { passive: false });
+
+  preview.querySelector('[data-close]').addEventListener('click', () => preview.close());
+  preview.addEventListener('click', event => {
+    if (event.target === preview) preview.close();
+  });
+  preview.addEventListener('close', () => {
+    if (preview.open) return;
+    previewScroll.replaceChildren();
+    previewFormula.trigger.focus({ preventScroll: true });
+    previewFormula = null;
+  });
+
+  for (const display of document.querySelectorAll('.katex-display')) {
+    const katex = display.querySelector(':scope > .katex');
+    const latex = getLatex(katex);
+    if (!latex) continue;
+
+    const trigger = createTrigger('公式操作');
+    trigger.setAttribute('aria-haspopup', 'menu');
+    trigger.setAttribute('aria-controls', menu.id);
+    trigger.setAttribute('aria-expanded', 'false');
+    display.classList.add('formula-interactive');
+    display.append(trigger);
+
+    const formula = { display, katex, latex, trigger };
+    bindFormulaClick(display, katex, trigger, () => openMenu(formula));
+  }
+}
+
+for (const katex of document.querySelectorAll('.katex')) {
+  if (katex.closest('.katex-display, a, button')) continue;
+  const latex = getLatex(katex);
+  if (!latex) continue;
+
+  const trigger = createTrigger('复制 LaTeX');
+  trigger.setAttribute('aria-label', `复制 LaTeX：${latex}`);
+  katex.classList.add('formula-inline');
+  katex.append(trigger);
+  bindFormulaClick(katex, katex, trigger, () => copyLatex(`$${latex}$`, trigger));
 }

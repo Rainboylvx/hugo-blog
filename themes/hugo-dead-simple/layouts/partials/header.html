@@ -85,8 +85,6 @@
         {{ $katexIntegrity = "sha384-u1zONI5gPXUx0UKI62c75/zww972y0v2rSK5ZYlVdS6xEuWDeZWUI66v6t1gvlXJ" }}
       {{ end }}
       <link id="katex-stylesheet" rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/{{ $katexVersion }}/katex.min.css" integrity="{{ $katexIntegrity }}" crossorigin="anonymous" referrerpolicy="no-referrer">
-    {{ end }}
-    {{ if .Store.Get "hasDisplayMath" }}
       {{ $formulaCSS := resources.Get "css/formula-tools.css" | minify | fingerprint }}
       {{ $formulaJS := resources.Get "js/formula-tools.js" | minify | fingerprint }}
       <link rel="stylesheet" href="{{ $formulaCSS.RelPermalink }}">

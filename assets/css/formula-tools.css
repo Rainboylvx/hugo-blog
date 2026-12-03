@@ -6,11 +6,19 @@
   text-indent: 0;
 }
 
+.formula-interactive > .katex,
+.formula-inline {
+  cursor: pointer;
+  border-radius: 4px;
+}
+
 .formula-interactive > .katex {
   width: max-content;
   margin-inline: auto;
-  cursor: pointer;
-  border-radius: 4px;
+}
+
+.formula-inline {
+  position: relative;
 }
 
 .formula-interactive > .katex:has(> .katex-html > :is(.tag, .katex-tag)) {
@@ -22,12 +30,13 @@
 }
 
 @media (hover: hover) {
-  .formula-interactive > .katex:hover {
+  .formula-interactive > .katex:hover,
+  .formula-inline:hover {
     background: var(--accent-color-light);
   }
 }
 
-.formula-interactive:has(.formula-trigger:focus-visible) {
+:is(.formula-interactive, .formula-inline):has(> .formula-trigger:focus-visible) {
   outline: 2px solid var(--accent-color);
   outline-offset: -2px;
 }
