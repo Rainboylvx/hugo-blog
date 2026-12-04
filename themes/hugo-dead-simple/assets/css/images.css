@@ -16,7 +16,11 @@ img {
 
 .imgp {
   margin: auto;
-  text-align: center;
+}
+
+.imgp img {
+  display: block;
+  margin-inline: auto;
 }
 
 figure {
