@@ -1,0 +1,22 @@
+\documentclass[border=0pt]{standalone}
+\input{style.tex}
+
+\begin{document}
+\begin{tikzpicture}
+  \panel{(-1.99,-1.96)}{(6.31,1.96)}
+  \coordinate (start) at (45:1.25);
+  \draw[loop route] (start)
+    .. controls (1.22,1.01) and (1.63,.96) .. (30:1.64)
+    arc[start angle=30, end angle=-301, radius=1.64]
+    .. controls (.96,1.43) and (.93,1.08) .. (start);
+  \residuecircle
+  \draw[track] (1.93,-1.39) -- (1.93,1.39);
+
+  \node[heading, anchor=west] at (2.27,1.17) {共同起点};
+  \node[equation, anchor=west] at (2.27,.78) {$1\equiv9\pmod{8}$};
+  \node[anchor=west, text=teal] at (2.27,.24) {实线：$3$ 步};
+  \node[anchor=west, text=ochre] at (2.27,-.15) {虚线加实线：$8+3$ 步};
+  \node[heading, anchor=west] at (2.27,-.7) {共同终点};
+  \node[equation, anchor=west] at (2.27,-1.09) {$1+3\equiv9+11\equiv4$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,46 @@
+\usepackage{amsmath,fontspec,tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setmainfont{Noto Sans CJK SC}
+
+\definecolor{ink}{HTML}{20363E}
+\definecolor{muted}{HTML}{50676D}
+\definecolor{linegray}{HTML}{A8B6B6}
+\definecolor{paper}{HTML}{FCFAF5}
+\definecolor{teal}{HTML}{106B67}
+\definecolor{tealtint}{HTML}{E5F0EC}
+\definecolor{ochre}{HTML}{905711}
+\definecolor{ochretint}{HTML}{F7EDDD}
+
+\tikzset{
+  every node/.style={text=ink, font=\small, inner sep=2pt},
+  track/.style={draw=linegray, line width=.7pt},
+  motion arrow/.style={-{Stealth[length=2.3mm,width=1.6mm]}, line width=1.1pt, line cap=round},
+  route/.style={motion arrow, draw=teal},
+  loop route/.style={motion arrow, draw=ochre, dash pattern=on 2.6pt off 2pt},
+  point/.style={circle, inner sep=0pt, minimum size=4.7pt, fill=teal, draw=paper, line width=.55pt},
+  tick point/.style={circle, inner sep=0pt, minimum size=3.7pt, fill=paper, draw=linegray, line width=.65pt},
+  residue/.style={font=\scriptsize, text=muted},
+  heading/.style={font=\small\bfseries, text=muted},
+  equation/.style={font=\normalsize, text=ink},
+}
+
+\newcommand{\panel}[2]{
+  \begin{scope}[on background layer]
+    \fill[paper, rounded corners=5pt] #1 rectangle #2;
+  \end{scope}
+}
+
+\newcommand{\residuecircle}{
+  \draw[track] (0,0) circle[radius=1.25];
+  \foreach \remainder in {0,...,7}{
+    \coordinate (r\remainder) at ({90-45*\remainder}:1.25);
+    \node[residue] at ({90-45*\remainder}:1.03) {$\remainder$};
+  }
+  \draw[route] (r1) arc[start angle=45, end angle=-90, radius=1.25];
+  \foreach \remainder in {0,2,3,5,6,7}{
+    \node[tick point] at (r\remainder) {};
+  }
+  \node[point] at (r1) {};
+  \node[point] at (r4) {};
+  \node[heading] at (0,0) {模 $8$};
+}

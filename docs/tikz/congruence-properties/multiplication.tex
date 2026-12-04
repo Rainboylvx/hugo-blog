@@ -1,0 +1,27 @@
+\documentclass[border=0pt]{standalone}
+\input{style.tex}
+
+\begin{document}
+\begin{tikzpicture}[
+  product/.style={rectangle, rounded corners=3pt, minimum width=1.5cm, minimum height=.72cm, font=\large},
+  action/.style={align=center, text=muted, font=\small},
+  change/.style={motion arrow, draw=teal, {Stealth[length=2.3mm,width=1.6mm]}-{Stealth[length=2.3mm,width=1.6mm]}},
+]
+  \panel{(-4.15,-1.52)}{(4.15,1.52)}
+  \node[heading] at (0,1.13) {在模 $n$ 下比较落点};
+  \node[product, fill=tealtint] (original) at (-2.98,.04) {$ac$};
+  \node[product, fill=ochretint] (middle) at (0,.04) {$bc$};
+  \node[product, fill=tealtint] (target) at (2.98,.04) {$bd$};
+
+  \draw[change, shorten <=4pt, shorten >=4pt] (original) --
+    node[above=2pt, text=teal] {换步长}
+    node[below=2pt] {$a\equiv b$} (middle);
+  \draw[change, shorten <=4pt, shorten >=4pt] (middle) --
+    node[above=2pt, text=teal] {换次数}
+    node[below=2pt] {$c\equiv d$} (target);
+
+  \node[action] at (-2.98,-.91) {每次 $a$ 步\\走 $c$ 次};
+  \node[action] at (0,-.91) {每次 $b$ 步\\走 $c$ 次};
+  \node[action] at (2.98,-.91) {每次 $b$ 步\\走 $d$ 次};
+\end{tikzpicture}
+\end{document}

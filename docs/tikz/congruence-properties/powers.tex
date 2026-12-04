@@ -1,0 +1,38 @@
+\documentclass[border=0pt]{standalone}
+\input{style.tex}
+
+\begin{document}
+\begin{tikzpicture}[
+  power/.style={rectangle, rounded corners=3pt, minimum width=.76cm, minimum height=.62cm, font=\normalsize},
+  times a/.style={motion arrow, draw=teal},
+  times b/.style={motion arrow, draw=ochre},
+]
+  \panel{(-.88,-1.58)}{(7.42,1.8)}
+  \node[heading] at (3.27,1.43) {逐次相乘（模 $n$）};
+
+  \node[power, fill=tealtint] (onea) at (0,.65) {$1$};
+  \node[power, fill=tealtint] (a) at (1.58,.65) {$a$};
+  \node[power, fill=tealtint] (aa) at (3.16,.65) {$a^2$};
+  \node[power] (morea) at (4.74,.65) {$\cdots$};
+  \node[power, fill=tealtint] (am) at (6.49,.65) {$a^m$};
+
+  \node[power, fill=ochretint] (oneb) at (0,-.86) {$1$};
+  \node[power, fill=ochretint] (b) at (1.58,-.86) {$b$};
+  \node[power, fill=ochretint] (bb) at (3.16,-.86) {$b^2$};
+  \node[power] (moreb) at (4.74,-.86) {$\cdots$};
+  \node[power, fill=ochretint] (bm) at (6.49,-.86) {$b^m$};
+
+  \draw[times a] (onea) -- node[above=1pt, text=teal] {$\times a$} (a);
+  \draw[times a] (a) -- node[above=1pt, text=teal] {$\times a$} (aa);
+  \draw[times a, dashed] (aa) -- (morea);
+  \draw[times a, dashed] (morea) -- (am);
+  \draw[times b] (oneb) -- node[below=1pt, text=ochre] {$\times b$} (b);
+  \draw[times b] (b) -- node[below=1pt, text=ochre] {$\times b$} (bb);
+  \draw[times b, dashed] (bb) -- (moreb);
+  \draw[times b, dashed] (moreb) -- (bm);
+
+  \foreach \upper/\lower in {onea/oneb,a/b,aa/bb,am/bm}{
+    \path (\upper) -- node[text=muted] {同余} (\lower);
+  }
+\end{tikzpicture}
+\end{document}
