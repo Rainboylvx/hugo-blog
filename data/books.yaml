@@ -36,3 +36,6 @@
 - page: /books/对称与群-人教B版
   cover: books/对称与群-人教B版/cover.jpg
   title: 对称与群（人教B版）
+- page: /books/图论与算法
+  cover: books/图论与算法/cover.jpg
+  title: 图论与算法（程龚）
