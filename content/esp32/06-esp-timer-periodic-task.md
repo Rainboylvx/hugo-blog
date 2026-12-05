@@ -40,6 +40,45 @@ flowchart TB
 
 `handle` 对应 `led_task_handle`。先创建任务，再把句柄放进定时器的 `arg`。默认回调在任务上下文运行，使用普通 `xTaskNotifyGive()`；LED 任务等待通知时不轮询 GPIO。`app_main()` 返回后，这个任务和周期定时器继续运行。
 
+## 代码框架
+
+```cpp
+// 约定：esp_timer 回调运行在公共高优先级定时器任务，只发通知；耗时与硬件操作交给任务
+
+// [esp_timer 公共回调] 禁止阻塞/打日志/碰慢速外设，只发任务通知
+static void periodic_timer_callback(void *arg) {
+    xTaskNotifyGive((TaskHandle_t)arg);
+}
+
+// [Task 上下文] 阻塞等通知，按累计次数推进状态
+static void led_task(void *arg) {
+    while (1) {
+        uint32_t n = ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        // 若 n > 1 说明发生过延迟合并，按 n 次更新状态再写入硬件
+    }
+}
+
+void app_main(void) {
+    led_init();
+
+    // 1. 必须先创建任务并拿到句柄，再把句柄传给定时器 arg
+    TaskHandle_t led_handle = NULL;
+    xTaskCreate(led_task, "led_task", 3072, NULL, 5, &led_handle);
+
+    // 2. 配置并创建软件定时器（默认 ESP_TIMER_TASK 模式，字段见 esp_timer_create_args_t）
+    const esp_timer_create_args_t args = {
+        .callback = periodic_timer_callback,
+        .arg = led_handle,
+        .dispatch_method = ESP_TIMER_TASK,
+    };
+    esp_timer_handle_t timer;
+    esp_timer_create(&args, &timer);
+
+    // 3. 启动周期定时（单位：微秒）
+    esp_timer_start_periodic(timer, 1000000ULL);
+}
+```
+
 ## 1. 硬件目标：仍然控制 GPIO1 红色 LED
 
 ESP Timer 是 ESP32-S3 的片上资源，不需要外接信号线。本实验仍只通过 GPIO1 红色用户 LED 观察结果。

@@ -32,6 +32,54 @@ flowchart TB
 
 `q` 是 `s_events`，`timer` 是 `s_timer`，周期参数 20000 的单位是微秒。发送时 `&event` 是局部变量的来源地址，队列保存事件值副本。两个生产者只发送事件，当前 `app_main()` 任务独占模型和 PWM 输出。这里不等待硬件 fade 完成，呼吸亮度由单调时间计算。
 
+## 代码框架
+
+```cpp
+// 约定：多生产者只向队列投递事件，app_main() 单任务独占状态机与 PWM；解耦输入/定时/输出
+typedef enum { EVENT_TICK, EVENT_KEY } event_t;
+static QueueHandle_t s_events;
+
+// [esp_timer 公共回调] 禁止阻塞，队列满时丢弃本次刷新（等待超时=0）
+static void tick_callback(void *arg) {
+    event_t ev = EVENT_TICK;
+    xQueueSend(s_events, &ev, 0);
+}
+
+// [Task 上下文] 按键任务：关键模式切换不可丢，允许阻塞入队
+static void key_task(void *arg) {
+    while (1) {
+        if (key_poll(esp_timer_get_time())) {
+            event_t ev = EVENT_KEY;
+            xQueueSend(s_events, &ev, portMAX_DELAY);
+        }
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(10));
+    }
+}
+
+void app_main(void) {
+    // 1. 先初始化外设与事件队列，再启动生产者（任务 + 20 ms 周期定时器）
+    pwm_led_init(); key_init();  // pwm_led_init 内部配置 ledc_timer_config + ledc_channel_config
+    s_events = xQueueCreate(16, sizeof(event_t));
+    xTaskCreate(key_task, "key", 3072, NULL, 5, NULL);
+    esp_timer_create(&(esp_timer_create_args_t){ .callback = tick_callback }, &s_timer);
+    esp_timer_start_periodic(s_timer, 20000);  // 20 ms 刷新节拍
+
+    // 2. [Task 上下文] 主循环阻塞等事件，按绝对时间计算亮度并更新 PWM
+    while (1) {
+        event_t ev;
+        xQueueReceive(s_events, &ev, portMAX_DELAY);
+        int64_t now = esp_timer_get_time();
+        if (ev == EVENT_KEY) app_model_next(&model, now);  // 状态转移（纯 C 逻辑）
+        uint32_t duty = app_model_brightness(&model, now); // 按时间算曲线，不阻塞
+        if (duty != last) {
+            ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, duty);
+            ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0);
+            last = duty;
+        }
+    }
+}
+```
+
 ## 1. 先写清可观察的行为
 
 | 操作 | 模式 | LED 表现 |

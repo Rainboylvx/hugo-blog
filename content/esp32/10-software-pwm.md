@@ -22,6 +22,47 @@ tags: ["ESP32-S3", "ESP-IDF", "PWM", "GPTimer", "LED", "BSP"]
 
 任务只更新目标并等待展示时间，逐槽 GPIO 输出由 ISR 持续执行。`soft_pwm_set()` 不立即改当前周期，下一次相位归零才锁存目标。每槽 500 μs、每周期 20 槽，得到 100 Hz PWM；GPTimer 中断频率是 2000 Hz。
 
+## 代码框架
+
+```cpp
+// 约定：任务写 s_pending，ISR 仅在周期起点(s_phase==0)锁存到 s_active；双核必须用自旋锁保护
+static portMUX_TYPE s_lock = portMUX_INITIALIZER_UNLOCKED;
+static unsigned s_pending, s_active, s_phase;
+
+// [ISR 上下文] 每 500 us 触发一次（2000 Hz），逐槽翻转 GPIO
+static bool on_slot(gptimer_handle_t timer,
+                    const gptimer_alarm_event_data_t *data, void *arg) {
+    if (s_phase == 0) {
+        portENTER_CRITICAL_ISR(&s_lock);
+        s_active = s_pending;  // 只在周期边界生效，避免半周期撕裂
+        portEXIT_CRITICAL_ISR(&s_lock);
+    }
+    gpio_set_level(PWM_GPIO, s_phase < s_active ? 0 : 1);  // 低电平有效
+    s_phase = (s_phase + 1) % 20;  // 20 槽 × 500 us = 10 ms (100 Hz)
+    return false;
+}
+
+// [Task 上下文] 供业务随时改占空比，不阻塞
+void soft_pwm_set(unsigned slots_on) {
+    portENTER_CRITICAL(&s_lock);
+    s_pending = slots_on;
+    portEXIT_CRITICAL(&s_lock);
+}
+
+void app_main(void) {
+    // 1. 先配置 GPIO 输出并熄灭，再初始化 GPTimer（500 us 自动重载报警）并启动
+    //    gptimer_new_timer -> gptimer_register_event_callbacks(on_slot)
+    //    -> gptimer_set_alarm_action(500 us, auto_reload) -> gptimer_enable -> gptimer_start
+    soft_pwm_init();
+
+    // 2. [Task 上下文] 业务只负责切档位，PWM 波形由 ISR 持续维持
+    while (1) {
+        soft_pwm_set(10);  // 例如 50% 亮度
+        vTaskDelay(pdMS_TO_TICKS(1500));
+    }
+}
+```
+
 ## 1. GPIO1 的有效电平决定占空比怎么解释
 
 ![GPIO1 红色 LED 电路](./assets/02-led/led-circuit.png)

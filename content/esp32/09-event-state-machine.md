@@ -30,6 +30,42 @@ flowchart TB
 
 所有节点都在同一个 `app_main()` 任务中执行，没有队列或额外任务。`key_poll()` 只更新采样状态并立即返回；真正的等待只发生在每轮末尾的短扫描节拍中，闪烁相位按微秒时间计算。
 
+## 代码框架
+
+```cpp
+// 约定：单任务固定短节拍轮询；不阻塞业务，输出相位完全由 (mode, now - entered_at) 推导
+typedef enum { MODE_OFF, MODE_ON, MODE_BLINK } mode_t;
+
+// [Task 上下文] 非阻塞主循环：每轮只推进一小步
+void app_main(void) {
+    led_init(); key_init();
+
+    mode_t mode = MODE_OFF;
+    int64_t entered_at = esp_timer_get_time();  // 状态进入时刻 (us)
+    bool prev_on = false;
+    TickType_t wake = xTaskGetTickCount();
+
+    while (1) {
+        int64_t now = esp_timer_get_time();
+
+        // 1. 非阻塞采样输入：内部用时间戳消抖，仅在稳定按下时返回 true
+        if (key_poll(now)) {
+            mode = (mode + 1) % 3;
+            entered_at = now;
+        }
+
+        // 2. 根据当前状态与已过时间，计算目标输出（不在此处 delay）
+        bool on = false;
+        if (mode == MODE_ON)         on = true;
+        else if (mode == MODE_BLINK) on = ((now - entered_at) / 500000) % 2 == 0;
+
+        // 3. 仅在输出变化时写硬件，并按固定节拍让出 CPU
+        if (on != prev_on) { led_set(on); prev_on = on; }
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(10));  // 固定 10 ms 节拍
+    }
+}
+```
+
 ## 1. 从“按顺序等完”变成“每次推进一点”
 
 如果主循环先点灯、等 500 ms、熄灯、再等 500 ms，按键可能需要等待接近 1 秒才被扫描。即使 `vTaskDelay()` 已经把 CPU 让给其他任务，本任务内的后续业务仍要等它返回。

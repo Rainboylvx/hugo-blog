@@ -36,6 +36,39 @@ flowchart TB
 
 `NULL` 在 `esp_task_wdt_add()` 中表示当前 worker。正常循环主动阻塞，使 CPU0 的 idle 也有机会运行；故障路径让 worker 和 IDLE0 都无法按时报告。图中的超时是代码配置下的预期流程，不是本次实板测量结果。
 
+## 代码框架
+
+```cpp
+// 约定：谁订阅 TWDT 谁负责喂狗；且任务必须阻塞让出 CPU，同核空闲任务(IDLE)才能喂狗
+
+// [Task 上下文] 固定在 CPU0 运行的工作任务
+static void worker(void *arg) {
+    // 1. 订阅当前任务（NULL = 当前任务）
+    esp_task_wdt_add(NULL);
+
+    while (1) {
+        // 2. 执行一小批可控耗时的业务（禁止长忙循环霸占 CPU）
+        // ...
+
+        // 3. 确认本批业务推进后喂狗，并阻塞让出 CPU 给同核 IDLE 任务
+        esp_task_wdt_reset();
+        vTaskDelay(pdMS_TO_TICKS(100));
+    }
+}
+
+void app_main(void) {
+    // 1. 配置任务看门狗（若 sdkconfig 已开启自动初始化，改用 esp_task_wdt_reconfigure）
+    esp_task_wdt_init(&(esp_task_wdt_config_t){
+        .timeout_ms = 3000,
+        .idle_core_mask = 1U << 0,  // 同时监测 CPU0 空闲任务
+        .trigger_panic = true,      // 超时触发 panic/重启
+    });
+
+    // 2. 创建被监测任务（演示时固定到 CPU0 以便观察同核 IDLE 饥饿）
+    xTaskCreatePinnedToCore(worker, "wdt_worker", 3072, NULL, 5, NULL, 0);
+}
+```
+
 ## 1. 看门狗到底在检查什么
 
 “系统还在运行”与“每项工作都在推进”是两件事。某个任务可能一直占用 CPU，让空闲任务运行不了；也可能每次都睡眠，却永远等不到自己需要的事件。

@@ -32,6 +32,46 @@ flowchart TB
 
 本课直接使用运行 `app_main()` 的任务，不另外创建 LED 任务。`fade_init()` 注册完成回调；`fade_to()` 内部依次调用 `ledc_set_fade_with_time()`、`ledc_fade_start(..., LEDC_FADE_NO_WAIT)`。按键分支与完成通知分支是 `if / else if`，暂停时保留亮度，恢复时从暗端重启。
 
+## 代码框架
+
+```cpp
+// 约定：LEDC 硬件自动完成渐变，任务只在完成回调/按键时决策；stop 后才允许重新设 duty
+
+// [ISR 上下文] 硬件渐变完成回调：禁止阻塞，只发任务通知
+static bool IRAM_ATTR fade_done(const ledc_cb_param_t *ev, void *arg) {
+    BaseType_t woken = pdFALSE;
+    vTaskNotifyGiveFromISR((TaskHandle_t)arg, &woken);
+    return woken == pdTRUE;
+}
+
+void app_main(void) {
+    // 1. 配置 LEDC 定时器（频率与分辨率）和通道（引脚绑定定时器）
+    ledc_timer_config(&(ledc_timer_config_t){ .speed_mode = LEDC_LOW_SPEED_MODE, /* 见文档 */ });
+    ledc_channel_config(&(ledc_channel_config_t){ .speed_mode = LEDC_LOW_SPEED_MODE, /* 见文档 */ });
+
+    // 2. 安装硬件渐变服务，再注册完成回调（必须先 install 再 register）
+    ledc_fade_func_install(0);
+    ledc_cb_register(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0,
+                     &(ledc_cbs_t){ .fade_cb = fade_done }, xTaskGetCurrentTaskHandle());
+
+    // 3. 发起首段非阻塞渐变
+    ledc_set_fade_with_time(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, 1023, 1000);
+    ledc_fade_start(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0, LEDC_FADE_NO_WAIT);
+
+    // 4. [Task 上下文] 10 ms 短节拍同时响应按键与渐变完成
+    while (1) {
+        if (key_poll(esp_timer_get_time())) {
+            ledc_fade_stop(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0);  // 先停硬件
+            ulTaskNotifyTake(pdTRUE, 0);                          // 再清残留通知
+            // 切换 running，恢复时重置 duty 并重启 fade_start(..., LEDC_FADE_NO_WAIT)
+        } else if (ulTaskNotifyTake(pdTRUE, 0) && running) {
+            // 翻转目标 (0 <-> 1023)，发起下一段 NO_WAIT 渐变
+        }
+        vTaskDelayUntil(&wake, pdMS_TO_TICKS(10));
+    }
+}
+```
+
 ## 1. 两种频率分别控制什么
 
 ![GPIO1 红色 LED 电路](./assets/02-led/led-circuit.png)

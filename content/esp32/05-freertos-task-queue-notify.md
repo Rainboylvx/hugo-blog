@@ -43,6 +43,55 @@ flowchart TB
 
 `key_task`、`led_task`、`status_task` 是三个长期运行的任务，消息箭头不是直接函数调用。`q` 是 `s_event_queue`，`status_handle` 是 `s_status_task_handle`；任务创建时先取得状态任务句柄，再启动会发送通知的 LED 任务。按键任务在确认按下时产生事件，不必等松手；通知返回多少次，就累加多少次。
 
+## 代码框架
+
+```cpp
+// 约定：队列按值传递事件结构体，任务通知只计数不传数据；不共享可变全局变量
+static QueueHandle_t s_event_queue;
+static TaskHandle_t s_status_handle;
+
+// [Task 上下文] 生产者：定期扫描输入，有事件才阻塞入队
+static void key_task(void *arg) {
+    while (1) {
+        if (key_scan() == KEY_EVENT_BOOT_PRESS) {
+            app_event_t ev = { .type = APP_EVENT_BOOT_PRESSED };
+            xQueueSend(s_event_queue, &ev, portMAX_DELAY);
+        }
+        vTaskDelay(pdMS_TO_TICKS(10));  // 让出 CPU
+    }
+}
+
+// [Task 上下文] 消费者：独占 LED 状态，处理完通知状态任务
+static void led_task(void *arg) {
+    app_event_t ev;
+    while (1) {
+        if (xQueueReceive(s_event_queue, &ev, portMAX_DELAY) == pdTRUE) {
+            // 更新 LED 状态...
+            xTaskNotifyGive(s_status_handle);  // 轻量通知：计数 +1
+        }
+    }
+}
+
+// [Task 上下文] 统计：阻塞等通知，一次取走累计次数
+static void status_task(void *arg) {
+    while (1) {
+        uint32_t n = ulTaskNotifyTake(pdTRUE, portMAX_DELAY);  // pdTRUE: 读取后清零
+        // 累加 n...
+    }
+}
+
+void app_main(void) {
+    // 1. 先建硬件与队列，确保任务启动前通信通道已就绪
+    led_init(); key_init();
+    s_event_queue = xQueueCreate(8, sizeof(app_event_t));
+
+    // 2. 先建被通知方（拿句柄），再建发送方
+    xTaskCreate(status_task, "status", 3072, NULL, 5, &s_status_handle);
+    xTaskCreate(led_task,    "led",    3072, NULL, 5, NULL);
+    xTaskCreate(key_task,    "key",    3072, NULL, 5, NULL);
+}
+```
+
 ## 1. `app_main` 本来就在 FreeRTOS 里
 
 ESP-IDF 启动应用时，FreeRTOS 调度器已经运行，`app_main()` 本身就在一个任务里执行。因此不需要也不应该在应用中再次调用 `vTaskStartScheduler()`。

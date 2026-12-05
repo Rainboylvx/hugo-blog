@@ -33,6 +33,54 @@ flowchart TB
 
 本课没有调用 `xTaskCreate()`。`tick_start()` 只配置硬件，之后由原本运行 `app_main()` 的任务循环接收通知，因此它不能在初始化后直接返回。图中省略了配置结构体细节；1 MHz 计数分辨率下，报警值 1000000、重载值 0 对应 1 秒。
 
+## 代码框架
+
+```cpp
+// 约定：GPTimer 回调运行在硬件 ISR 中；app_main() 本身也是任务，初始化后直接循环等通知
+
+// [ISR 上下文] 禁止阻塞/打印，只能用 FromISR 发送通知
+static bool on_alarm(gptimer_handle_t timer,
+                     const gptimer_alarm_event_data_t *event, void *arg) {
+    BaseType_t woken = pdFALSE;
+    vTaskNotifyGiveFromISR((TaskHandle_t)arg, &woken);
+    return woken == pdTRUE;  // 返回 true 由驱动请求上下文切换
+}
+
+void app_main(void) {
+    led_init();
+
+    // 1. 先创建定时器，设定计数方向与分辨率（字段见 gptimer_config_t）
+    gptimer_handle_t timer;
+    gptimer_new_timer(&(gptimer_config_t){
+        .clk_src = GPTIMER_CLK_SRC_DEFAULT,
+        .direction = GPTIMER_COUNT_UP,
+        .resolution_hz = 1000000,  // 1 MHz -> 1 tick = 1 us
+    }, &timer);
+
+    // 2. 在 enable 前注册报警回调，并传入当前任务句柄作为 arg
+    TaskHandle_t self = xTaskGetCurrentTaskHandle();
+    gptimer_register_event_callbacks(timer, &(gptimer_event_callbacks_t){
+        .on_alarm = on_alarm,
+    }, self);
+
+    // 3. 设置报警值与自动重载（1000000 us = 1 s）
+    gptimer_set_alarm_action(timer, &(gptimer_alarm_config_t){
+        .alarm_count = 1000000,
+        .flags.auto_reload_on_alarm = true,
+    });
+
+    // 4. 使能并启动计数（使能后才开始响应）
+    gptimer_enable(timer);
+    gptimer_start(timer);
+
+    // 5. [Task 上下文] 阻塞等中断通知；不可从 app_main() 返回，否则句柄失效
+    while (1) {
+        uint32_t count = ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
+        // 按 count 奇偶更新 LED 状态...
+    }
+}
+```
+
 ## 1. 硬件连接与实验现象
 
 GPTimer 是片上资源，无需外接定时器。输出仍使用 DNESP32S3 V1.2 的 GPIO1 红色 LED。
