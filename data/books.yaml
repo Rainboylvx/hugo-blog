@@ -7,8 +7,6 @@
 - page: /books/112-combinatorial-problems
   cover: books/112-combinatorial-problems/cover.jpg
   title: 112个组合问题
-- page: /books/group_theory
-  cover: "logo/Rubik's_cube_v2.svg"
 - page: /books/learn_you_haskell
   cover: books/learn_you_haskell/images/cover.jpg
   title: learn you haskell
