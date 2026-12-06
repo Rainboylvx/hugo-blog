@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 172" role="img" aria-labelledby="title">
+<title id="title">习题 11.1.1 的两个网络</title>
+<rect width="680" height="172" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#263343"/></marker></defs>
+<g fill="none" stroke="#263343" stroke-width="1.5">
+<path d="M28,85 L72.00,54.75 L108,30" marker-mid="url(#arrow)"/>
+<path d="M28,85 L72.00,116.90 L108,143" marker-mid="url(#arrow)"/>
+<path d="M108,30 L108.00,92.15 L108,143" marker-mid="url(#arrow)"/>
+<path d="M108,30 L171.80,30.00 L224,30" marker-mid="url(#arrow)"/>
+<path d="M224,143 L224.00,80.85 L224,30" marker-mid="url(#arrow)"/>
+<path d="M224,30 L271.30,60.25 L310,85" marker-mid="url(#arrow)"/>
+<path d="M224,143 L271.30,111.10 L310,85" marker-mid="url(#arrow)"/>
+<path d="M108,143 L171.80,143.00 L224,143" marker-mid="url(#arrow)"/>
+<path d="M224,143 L160.20,80.85 L108,30" marker-mid="url(#arrow)"/>
+<path d="M368,85 L412.00,54.75 L448,30" marker-mid="url(#arrow)"/>
+<path d="M368,85 L412.00,116.90 L448,143" marker-mid="url(#arrow)"/>
+<path d="M448,30 L448.00,92.15 L448,143" marker-mid="url(#arrow)"/>
+<path d="M448,30 L511.80,30.00 L564,30" marker-mid="url(#arrow)"/>
+<path d="M564,143 L564.00,80.85 L564,30" marker-mid="url(#arrow)"/>
+<path d="M564,30 L611.30,60.25 L650,85" marker-mid="url(#arrow)"/>
+<path d="M564,143 L611.30,111.10 L650,85" marker-mid="url(#arrow)"/>
+<path d="M564,143 L500.20,143.00 L448,143" marker-mid="url(#arrow)"/>
+<path d="M448,143 L511.80,80.85 L564,30" marker-mid="url(#arrow)"/>
+<circle cx="28" cy="85" r="3.4" fill="white"/>
+<circle cx="108" cy="30" r="3.4" fill="white"/>
+<circle cx="108" cy="143" r="3.4" fill="white"/>
+<circle cx="224" cy="30" r="3.4" fill="white"/>
+<circle cx="224" cy="143" r="3.4" fill="white"/>
+<circle cx="310" cy="85" r="3.4" fill="white"/>
+<circle cx="368" cy="85" r="3.4" fill="white"/>
+<circle cx="448" cy="30" r="3.4" fill="white"/>
+<circle cx="448" cy="143" r="3.4" fill="white"/>
+<circle cx="564" cy="30" r="3.4" fill="white"/>
+<circle cx="564" cy="143" r="3.4" fill="white"/>
+<circle cx="650" cy="85" r="3.4" fill="white"/>
+</g>
+<g text-anchor="middle" dominant-baseline="central" font-family="system-ui, sans-serif" font-size="14" fill="#263343" stroke="white" stroke-width="3" paint-order="stroke">
+<text x="55.93" y="53.66">3</text>
+<text x="55.73" y="117.46">3</text>
+<text x="96.00" y="77.46">2</text>
+<text x="156.72" y="20.00">1</text>
+<text x="236.00" y="95.54">2</text>
+<text x="265.51" y="44.68">3</text>
+<text x="265.71" y="126.93">3</text>
+<text x="156.72" y="155.00">1</text>
+<text x="182.96" y="87.66">4</text>
+<text x="395.93" y="53.66">3</text>
+<text x="395.73" y="117.46">3</text>
+<text x="436.00" y="77.46">2</text>
+<text x="496.72" y="20.00">1</text>
+<text x="576.00" y="95.54">2</text>
+<text x="605.51" y="44.68">3</text>
+<text x="605.71" y="126.93">3</text>
+<text x="515.28" y="155.00">1</text>
+<text x="504.40" y="103.42">4</text>
+<text x="13" y="85" font-family="serif" font-style="italic" font-size="18">x</text>
+<text x="100" y="17" font-family="serif" font-style="italic" font-size="18">a</text>
+<text x="100" y="157" font-family="serif" font-style="italic" font-size="18">b</text>
+<text x="232" y="17" font-family="serif" font-style="italic" font-size="18">c</text>
+<text x="232" y="157" font-family="serif" font-style="italic" font-size="18">d</text>
+<text x="325" y="85" font-family="serif" font-style="italic" font-size="18">y</text>
+<text x="353" y="85" font-family="serif" font-style="italic" font-size="18">x</text>
+<text x="440" y="17" font-family="serif" font-style="italic" font-size="18">a</text>
+<text x="440" y="157" font-family="serif" font-style="italic" font-size="18">b</text>
+<text x="572" y="17" font-family="serif" font-style="italic" font-size="18">c</text>
+<text x="572" y="157" font-family="serif" font-style="italic" font-size="18">d</text>
+<text x="665" y="85" font-family="serif" font-style="italic" font-size="18">y</text>
+</g>
+</svg>

@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 265" role="img" aria-labelledby="title">
+<title id="title">图 11.3 加入统一发点 x 和统一收点 y 后的网络</title>
+<rect width="640" height="265" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#263343"/></marker></defs>
+<g fill="none" stroke="#263343" stroke-width="1.5">
+<path d="M155,40 L226.50,55.40 L285,68" marker-mid="url(#arrow)"/>
+<path d="M155,40 L187.45,92.25 L214,135" marker-mid="url(#arrow)"/>
+<path d="M155,224 L187.45,175.05 L214,135" marker-mid="url(#arrow)"/>
+<path d="M155,224 L226.50,209.70 L285,198" marker-mid="url(#arrow)"/>
+<path d="M285,68 L245.95,104.85 L214,135" marker-mid="url(#arrow)"/>
+<path d="M285,198 L285.00,107.00 L285,68" marker-mid="url(#arrow)"/>
+<path d="M360,135 L318.75,98.15 L285,68" marker-mid="url(#arrow)"/>
+<path d="M360,135 L279.70,135.00 L214,135" marker-mid="url(#arrow)"/>
+<path d="M214,135 L253.05,169.65 L285,198" marker-mid="url(#arrow)"/>
+<path d="M285,198 L326.25,163.35 L360,135" marker-mid="url(#arrow)"/>
+<path d="M285,68 L362.00,53.70 L425,42" marker-mid="url(#arrow)"/>
+<path d="M360,135 L395.75,83.85 L425,42" marker-mid="url(#arrow)"/>
+<path d="M360,135 L395.75,183.95 L425,224" marker-mid="url(#arrow)"/>
+<path d="M285,198 L362.00,212.30 L425,224" marker-mid="url(#arrow)"/>
+<path d="M425,42 L458.55,93.15 L486,135" marker-mid="url(#arrow)"/>
+<path d="M425,224 L458.55,175.05 L486,135" marker-mid="url(#arrow)"/>
+<path d="M35,135 L101.00,82.75 L155,40" marker-mid="url(#arrow)"/>
+<path d="M35,135 L101.00,183.95 L155,224" marker-mid="url(#arrow)"/>
+<path d="M425,42 L524.00,93.15 L605,135" marker-mid="url(#arrow)"/>
+<path d="M486,135 L551.45,135.00 L605,135" marker-mid="url(#arrow)"/>
+<path d="M425,224 L524.00,175.05 L605,135" marker-mid="url(#arrow)"/>
+<circle cx="155" cy="40" r="3.4" fill="white"/>
+<circle cx="155" cy="224" r="3.4" fill="white"/>
+<circle cx="285" cy="68" r="3.4" fill="white"/>
+<circle cx="360" cy="135" r="3.4" fill="white"/>
+<circle cx="285" cy="198" r="3.4" fill="white"/>
+<circle cx="214" cy="135" r="3.4" fill="white"/>
+<circle cx="425" cy="42" r="3.4" fill="white"/>
+<circle cx="486" cy="135" r="3.4" fill="white"/>
+<circle cx="425" cy="224" r="3.4" fill="white"/>
+<circle cx="35" cy="135" r="3.4" fill="white"/>
+<circle cx="605" cy="135" r="3.4" fill="white"/>
+</g>
+<g text-anchor="middle" dominant-baseline="central" font-family="system-ui, sans-serif" font-size="14" fill="#263343" stroke="white" stroke-width="3" paint-order="stroke">
+<text x="212.13" y="40.03">6</text>
+<text x="169.59" y="86.23">1</text>
+<text x="169.78" y="179.99">2</text>
+<text x="211.95" y="224.85">3</text>
+<text x="246.94" y="87.41">3</text>
+<text x="274.00" y="143.40">4</text>
+<text x="336.49" y="97.91">1</text>
+<text x="298.68" y="147.00">1</text>
+<text x="235.86" y="170.44">5</text>
+<text x="324.22" y="180.73">3</text>
+<text x="341.61" y="45.28">5</text>
+<text x="397.14" y="102.81">2</text>
+<text x="396.99" y="165.30">6</text>
+<text x="341.61" y="220.72">4</text>
+<text x="459.82" y="75.03">2</text>
+<text x="460.52" y="193.40">4</text>
+<text x="77.95" y="85.69">∞</text>
+<text x="78.25" y="182.02">∞</text>
+<text x="506.11" y="70.40">∞</text>
+<text x="535.98" y="123.00">∞</text>
+<text x="505.92" y="197.38">∞</text>
+<text x="140" y="40" font-family="serif" font-style="italic" font-size="18">x₁</text>
+<text x="140" y="224" font-family="serif" font-style="italic" font-size="18">x₂</text>
+<text x="285" y="53" font-family="serif" font-style="italic" font-size="18">v₁</text>
+<text x="378" y="135" font-family="serif" font-style="italic" font-size="18">v₂</text>
+<text x="285" y="213" font-family="serif" font-style="italic" font-size="18">v₃</text>
+<text x="196" y="135" font-family="serif" font-style="italic" font-size="18">v₄</text>
+<text x="439" y="36" font-family="serif" font-style="italic" font-size="18">y₁</text>
+<text x="502" y="135" font-family="serif" font-style="italic" font-size="18">y₂</text>
+<text x="439" y="231" font-family="serif" font-style="italic" font-size="18">y₃</text>
+<text x="20" y="135" font-family="serif" font-style="italic" font-size="18">x</text>
+<text x="620" y="135" font-family="serif" font-style="italic" font-size="18">y</text>
+</g>
+</svg>
