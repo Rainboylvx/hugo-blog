@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 522 180" role="img" aria-labelledby="title">
+  <title id="title">两个各缺一边的五点完全图由三条边连接</title>
+  <g fill="none" stroke="#222" stroke-width="2">
+    <path d="M18 90L74 17"/>
+    <path d="M18 90L74 163"/>
+    <path d="M18 90L159 45"/>
+    <path d="M18 90L159 135"/>
+    <path d="M74 17L74 163"/>
+    <path d="M74 17L159 45"/>
+    <path d="M74 17L159 135"/>
+    <path d="M74 163L159 45"/>
+    <path d="M74 163L159 135"/>
+    <path d="M504 90L448 17"/>
+    <path d="M504 90L448 163"/>
+    <path d="M504 90L363 45"/>
+    <path d="M504 90L363 135"/>
+    <path d="M448 17L448 163"/>
+    <path d="M448 17L363 45"/>
+    <path d="M448 17L363 135"/>
+    <path d="M448 163L363 45"/>
+    <path d="M448 163L363 135"/>
+    <path d="M159 45L363 45"/>
+    <path d="M159 135L363 45"/>
+    <path d="M159 135L363 135"/>
+  </g>
+  <g fill="white" stroke="#222" stroke-width="1.8">
+    <circle cx="18" cy="90" r="3.2"/>
+    <circle cx="74" cy="17" r="3.2"/>
+    <circle cx="74" cy="163" r="3.2"/>
+    <circle cx="159" cy="45" r="3.2"/>
+    <circle cx="159" cy="135" r="3.2"/>
+    <circle cx="504" cy="90" r="3.2"/>
+    <circle cx="448" cy="17" r="3.2"/>
+    <circle cx="448" cy="163" r="3.2"/>
+    <circle cx="363" cy="45" r="3.2"/>
+    <circle cx="363" cy="135" r="3.2"/>
+  </g>
+</svg>
