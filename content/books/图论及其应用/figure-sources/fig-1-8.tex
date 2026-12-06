@@ -1,0 +1,36 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (0,1.12);
+\coordinate (v1) at (-1.38,0.33);
+\coordinate (v2) at (1.38,0.33);
+\coordinate (v3) at (-1.38,-1);
+\coordinate (v4) at (1.38,-1);
+\draw (v0) -- node[weight,pos=.35] {$a$} (v2);
+\draw (v2) -- node[weight,pos=.35] {$b$} (v4);
+\draw (v3) -- node[weight,pos=.35] {$c$} (v4);
+\draw (v1) -- node[weight,pos=.35] {$d$} (v3);
+\draw (v0) -- node[weight,pos=.35] {$e$} (v1);
+\draw (v1) to[bend left=14] node[weight,pos=.35] {$f$} (v2);
+\draw (v1) to[bend left=-14] node[weight,pos=.35] {$g$} (v2);
+\draw (v1) -- node[weight,pos=.35] {$h$} (v4);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[above] at (v0) {$u$};
+\node[left] at (v1) {$y$};
+\node[right] at (v2) {$v$};
+\node[below left] at (v3) {$x$};
+\node[below right] at (v4) {$w$};
+\end{scope}
+\node[anchor=west] at (1.79,.55) {$u\,a\,v\,f\,y\,f\,v\,g\,y\,h\,w\,b\,v$};
+\node[anchor=west] at (1.79,0) {$w\,c\,x\,d\,y\,h\,w\,b\,v\,g\,y$};
+\node[anchor=west] at (1.79,-.55) {$x\,c\,w\,h\,y\,e\,u\,a\,v$};
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,98 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (-1,1);
+\coordinate (v1) at (1,1);
+\coordinate (v2) at (1,-1);
+\coordinate (v3) at (-1,-1);
+\draw (v0) to[bend left=20] node[weight,pos=.35] {$e_1$} (v1);
+\draw (v0) to[bend left=-20] node[weight,pos=.35] {$e_2$} (v1);
+\draw (v1) -- node[weight,pos=.35] {$e_3$} (v2);
+\draw (v2) -- node[weight,pos=.35] {$e_4$} (v3);
+\draw (v3) -- node[weight,pos=.2] {$e_5$} (v0);
+\draw (v3) .. controls +(-.34,.67) and +(.39,.66) .. (v3);
+\draw (v0) -- node[weight,pos=.35] {$e_7$} (v2);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[above left] at (v0) {$v_1$};
+\node[above right] at (v1) {$v_2$};
+\node[below right] at (v2) {$v_3$};
+\node[below left] at (v3) {$v_4$};
+\end{scope}
+\node at (3.1,1) {$e_1$};
+\node at (3.45,1) {$e_2$};
+\node at (3.8,1) {$e_3$};
+\node at (4.15,1) {$e_4$};
+\node at (4.5,1) {$e_5$};
+\node at (4.85,1) {$e_6$};
+\node at (5.199999999999999,1) {$e_7$};
+\node at (2.69,0.38) {$v_1$};
+\node at (3.1,0.38) {$1$};
+\node at (3.45,0.38) {$1$};
+\node at (3.8,0.38) {$0$};
+\node at (4.15,0.38) {$0$};
+\node at (4.5,0.38) {$1$};
+\node at (4.85,0.38) {$0$};
+\node at (5.199999999999999,0.38) {$1$};
+\node at (2.69,-0.17000000000000004) {$v_2$};
+\node at (3.1,-0.17000000000000004) {$1$};
+\node at (3.45,-0.17000000000000004) {$1$};
+\node at (3.8,-0.17000000000000004) {$1$};
+\node at (4.15,-0.17000000000000004) {$0$};
+\node at (4.5,-0.17000000000000004) {$0$};
+\node at (4.85,-0.17000000000000004) {$0$};
+\node at (5.199999999999999,-0.17000000000000004) {$0$};
+\node at (2.69,-0.7200000000000001) {$v_3$};
+\node at (3.1,-0.7200000000000001) {$0$};
+\node at (3.45,-0.7200000000000001) {$0$};
+\node at (3.8,-0.7200000000000001) {$1$};
+\node at (4.15,-0.7200000000000001) {$1$};
+\node at (4.5,-0.7200000000000001) {$0$};
+\node at (4.85,-0.7200000000000001) {$0$};
+\node at (5.199999999999999,-0.7200000000000001) {$1$};
+\node at (2.69,-1.27) {$v_4$};
+\node at (3.1,-1.27) {$0$};
+\node at (3.45,-1.27) {$0$};
+\node at (3.8,-1.27) {$0$};
+\node at (4.15,-1.27) {$1$};
+\node at (4.5,-1.27) {$1$};
+\node at (4.85,-1.27) {$2$};
+\node at (5.199999999999999,-1.27) {$0$};
+\draw (2.89,.75)--(5.3999999999999995,.75) (2.89,.75)--(2.89,-1.39);
+\node at (4.15,-1.78) {$M(G)$};
+\node at (6.75,1) {$v_1$};
+\node at (7.1,1) {$v_2$};
+\node at (7.45,1) {$v_3$};
+\node at (7.8,1) {$v_4$};
+\node at (6.34,0.38) {$v_1$};
+\node at (6.75,0.38) {$0$};
+\node at (7.1,0.38) {$2$};
+\node at (7.45,0.38) {$1$};
+\node at (7.8,0.38) {$1$};
+\node at (6.34,-0.17000000000000004) {$v_2$};
+\node at (6.75,-0.17000000000000004) {$2$};
+\node at (7.1,-0.17000000000000004) {$0$};
+\node at (7.45,-0.17000000000000004) {$1$};
+\node at (7.8,-0.17000000000000004) {$0$};
+\node at (6.34,-0.7200000000000001) {$v_3$};
+\node at (6.75,-0.7200000000000001) {$1$};
+\node at (7.1,-0.7200000000000001) {$1$};
+\node at (7.45,-0.7200000000000001) {$0$};
+\node at (7.8,-0.7200000000000001) {$1$};
+\node at (6.34,-1.27) {$v_4$};
+\node at (6.75,-1.27) {$1$};
+\node at (7.1,-1.27) {$0$};
+\node at (7.45,-1.27) {$1$};
+\node at (7.8,-1.27) {$1$};
+\draw (6.54,.75)--(8.0,.75) (6.54,.75)--(6.54,-1.39);
+\node at (7.275,-1.78) {$A(G)$};
+
+\node at (-1.42,-.66) {$e_6$};
+\end{tikzpicture}
+\end{document}

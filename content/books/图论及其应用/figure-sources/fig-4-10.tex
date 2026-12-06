@@ -1,0 +1,11 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\draw (0,0) ellipse(.94 and 1.27) (2.65,0) ellipse(.94 and 1.27);
+\draw (-.37,.62) node[vertex] {} -- node[above right] {$e$} (.24,0) node[vertex,label=below:$v_m$] {} -- node[above] {$e_{m+1}$} (2.04,0) node[vertex,label=below:$v_{m+1}$] {};
+\node[vertex,label=above:$v_n$] at (2.79,.61) {}; \node at (0,-.76) {$S$}; \node at (2.65,-.76) {$\overline S$};
+\end{tikzpicture}
+\end{document}

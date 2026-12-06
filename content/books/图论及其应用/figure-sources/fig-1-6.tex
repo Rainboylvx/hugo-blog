@@ -1,0 +1,31 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (-1,-0.7);
+\coordinate (v1) at (-0.4,0.35);
+\coordinate (v2) at (1,-0.7);
+\coordinate (v3) at (0.45,0.35);
+\coordinate (v4) at (1.2,1.2);
+\draw (v0) -- (v1);
+\draw (v0) to[bend left=16] (v1);
+\draw (v0) to[bend left=-16] (v1);
+\draw (v0) -- (v2);
+\draw (v1) -- (v2);
+\draw (v1) to[bend left=12] (v2);
+\draw (v1) -- (v3);
+\draw (v2) -- (v3);
+\draw (v3) -- (v4);
+\draw (v4) .. controls +(-.34,.67) and +(.39,.66) .. (v4);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

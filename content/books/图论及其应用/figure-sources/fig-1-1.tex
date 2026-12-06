@@ -1,0 +1,70 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (-0.54,-0.85);
+\coordinate (v1) at (-0.54,1.02);
+\coordinate (v2) at (1.05,0.26);
+\coordinate (v3) at (-2,-0.2);
+\coordinate (v4) at (1.05,-0.49);
+\draw (v1) to[bend left=-42] (v0);
+\draw (v1) -- (v2);
+\draw (v2) .. controls +(-.34,.67) and +(.39,.66) .. (v2);
+\draw (v3) to[bend left=-40] (v2);
+\draw (v1) to[bend left=28] (v3);
+\draw (v3) -- (v4);
+\draw (v1) to[bend left=19] (v4);
+\draw (v1) to[bend left=-52] (v4);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[below] at (v0) {$v_1$};
+\node[above] at (v1) {$v_2$};
+\node[right] at (v2) {$v_3$};
+\node[left] at (v3) {$v_4$};
+\node[below right] at (v4) {$v_5$};
+\end{scope}
+\node at (-1.14,0.39) {$e_1$};
+\node at (0.48,0.78) {$e_2$};
+\node at (1.32,0.69) {$e_3$};
+\node at (-0.75,-0.57) {$e_4$};
+\node at (-1.41,0.78) {$e_5$};
+\node at (-1.5,-0.39) {$e_6$};
+\node at (-0.07,0.33) {$e_7$};
+\node at (0.69,1.21) {$e_8$};
+\begin{scope}[shift={(4.2,0)}]
+\coordinate (v0) at (0,1);
+\coordinate (v1) at (-1.05,0);
+\coordinate (v2) at (0,-1);
+\coordinate (v3) at (1.05,0);
+\coordinate (v4) at (2.25,0);
+\draw (v0) -- node[weight,pos=.35] {$a$} (v1);
+\draw (v0) .. controls +(-.34,.67) and +(.39,.66) .. (v0);
+\draw (v1) -- node[weight,pos=.35] {$c$} (v2);
+\draw (v2) to[bend left=15] node[weight,pos=.35] {$d$} (v3);
+\draw (v1) -- node[weight,pos=.35] {$e$} (v3);
+\draw (v2) to[bend left=-23] node[weight,pos=.35] {$f$} (v3);
+\draw (v0) -- node[weight,pos=.35] {$g$} (v3);
+\draw (v3) -- node[weight,pos=.35] {$h$} (v4);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[above left] at (v0) {$u$};
+\node[left] at (v1) {$v$};
+\node[below] at (v2) {$w$};
+\node[above right] at (v3) {$x$};
+\node[right] at (v4) {$y$};
+\end{scope}
+\node at (4.77,1.42) {$b$};
+\node at (-0.35,-1.37) {$G$};
+\node at (4.65,-1.37) {$H$};
+
+\end{tikzpicture}
+\end{document}

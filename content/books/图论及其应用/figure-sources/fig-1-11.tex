@@ -1,0 +1,57 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (0.0,0.0);
+\coordinate (v1) at (1.55,1.42);
+\coordinate (v2) at (1.55,0.0);
+\coordinate (v3) at (1.55,-1.42);
+\coordinate (v4) at (3.1,1.42);
+\coordinate (v5) at (3.1,0.0);
+\coordinate (v6) at (3.1,-1.42);
+\coordinate (v7) at (4.65,1.42);
+\coordinate (v8) at (4.65,0.0);
+\coordinate (v9) at (4.65,-1.42);
+\coordinate (v10) at (6.2,0.0);
+\draw[very thick] (v0) -- node[weight,pos=.35] {2} (v1);
+\draw (v0) -- node[weight,pos=.35] {8} (v2);
+\draw (v0) -- node[weight,pos=.35] {1} (v3);
+\draw (v1) -- node[weight,pos=.35] {6} (v2);
+\draw (v2) -- node[weight,pos=.35] {7} (v3);
+\draw[very thick] (v1) -- node[weight,pos=.35] {1} (v4);
+\draw (v2) -- node[weight,pos=.35] {5} (v4);
+\draw[very thick] (v2) -- node[weight,pos=.35] {1} (v5);
+\draw[very thick] (v2) -- node[weight,pos=.35] {2} (v6);
+\draw (v3) -- node[weight,pos=.35] {9} (v6);
+\draw[very thick] (v4) -- node[weight,pos=.35] {3} (v5);
+\draw (v5) -- node[weight,pos=.35] {4} (v6);
+\draw (v4) -- node[weight,pos=.35] {2} (v7);
+\draw (v4) -- node[weight,pos=.35] {9} (v8);
+\draw (v5) -- node[weight,pos=.35] {6} (v8);
+\draw (v6) -- node[weight,pos=.35] {3} (v8);
+\draw[very thick] (v6) -- node[weight,pos=.35] {1} (v9);
+\draw (v7) -- node[weight,pos=.35] {7} (v8);
+\draw[very thick] (v8) -- node[weight,pos=.35] {1} (v9);
+\draw (v7) -- node[weight,pos=.35] {9} (v10);
+\draw[very thick] (v8) -- node[weight,pos=.35] {2} (v10);
+\draw (v9) -- node[weight,pos=.35] {4} (v10);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\node[vertex] at (v7) {};
+\node[vertex] at (v8) {};
+\node[vertex] at (v9) {};
+\node[vertex] at (v10) {};
+\node[left] at (v0) {$u_0$};
+\node[right] at (v10) {$v_0$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

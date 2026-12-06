@@ -1,0 +1,126 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=15mm,y=15mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (-1.4,-1);
+\coordinate (v1) at (1.4,-1);
+\coordinate (v2) at (0,1.4);
+\coordinate (v3) at (-0.85,-0.05);
+\coordinate (v4) at (0.85,-0.05);
+\coordinate (v5) at (0,-0.05);
+\coordinate (v6) at (-0.64,-0.51);
+\coordinate (v7) at (0.29,-0.45);
+\coordinate (v8) at (-0.22,-1);
+\coordinate (v9) at (0.56,-1);
+\coordinate (v10) at (1,-0.31);
+\draw (v0) -- (v3);
+\draw (v3) -- (v2);
+\draw (v2) -- (v4);
+\draw (v4) -- (v10);
+\draw (v10) -- (v1);
+\draw (v1) -- (v9);
+\draw (v9) -- (v8);
+\draw (v8) -- (v0);
+\draw (v2) -- (v5);
+\draw (v3) -- (v5);
+\draw (v5) -- (v4);
+\draw (v3) -- (v6);
+\draw (v6) -- (v8);
+\draw (v5) -- (v6);
+\draw (v5) -- (v7);
+\draw (v4) -- (v7);
+\draw (v7) -- (v8);
+\draw (v7) -- (v9);
+\draw (v7) -- (v1);
+\draw (v7) -- (v10);
+\draw (v0) -- (v6);
+\draw (v6) -- (v7);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\node[vertex] at (v7) {};
+\node[vertex] at (v8) {};
+\node[vertex] at (v9) {};
+\node[vertex] at (v10) {};
+\node[below left] at (v0) {$2$};
+\node[below right] at (v1) {$1$};
+\node[above] at (v2) {$0$};
+\node[above left] at (v3) {$0$};
+\node[above right] at (v4) {$1$};
+\node[above right] at (v5) {$2$};
+\node[left] at (v6) {$0$};
+\node[above left] at (v7) {$1$};
+\node[below] at (v8) {$1$};
+\node[below] at (v9) {$2$};
+\node[right] at (v10) {$0$};
+\end{scope}
+\node at (-0.2833333333333333,0.4333333333333333) {$T_{1}$};
+\node at (0.2833333333333333,0.4333333333333333) {$T_{2}$};
+\node at (0.37999999999999995,-0.18333333333333335) {$T_{3}$};
+\node at (0.7133333333333334,-0.27) {$T_{4}$};
+\node at (0.8966666666666666,-0.5866666666666667) {$T_{5}$};
+\node at (0.75,-0.8166666666666668) {$T_{6}$};
+\node at (0.21,-0.8166666666666668) {$T_{7}$};
+\node at (-0.19000000000000003,-0.6533333333333333) {$T_{8}$};
+\node at (-0.7533333333333333,-0.8366666666666666) {$T_{9}$};
+\node at (-0.9633333333333333,-0.52) {$T_{10}$};
+\node at (-0.49666666666666665,-0.20333333333333334) {$T_{11}$};
+\node at (-0.11666666666666668,-0.33666666666666667) {$T_{12}$};
+\node at (1.28,0.0) {$T_0$};
+\begin{scope}[shift={(4.0,0)}]
+\coordinate (v0) at (-0.2833333333333333,0.4333333333333333);
+\coordinate (v1) at (0.2833333333333333,0.4333333333333333);
+\coordinate (v2) at (0.37999999999999995,-0.18333333333333335);
+\coordinate (v3) at (0.7133333333333334,-0.27);
+\coordinate (v4) at (0.8966666666666666,-0.5866666666666667);
+\coordinate (v5) at (0.75,-0.8166666666666668);
+\coordinate (v6) at (0.21,-0.8166666666666668);
+\coordinate (v7) at (-0.19000000000000003,-0.6533333333333333);
+\coordinate (v8) at (-0.7533333333333333,-0.8366666666666666);
+\coordinate (v9) at (-0.9633333333333333,-0.52);
+\coordinate (v10) at (-0.49666666666666665,-0.20333333333333334);
+\coordinate (v11) at (-0.11666666666666668,-0.33666666666666667);
+\coordinate (v12) at (1.65,0.05);
+\draw (v3) -- (v4);
+\draw (v7) -- (v8);
+\draw (v7) -- (v11);
+\draw (v1) -- (v12);
+\draw (v3) -- (v12);
+\draw (v4) -- (v12);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\node[vertex] at (v7) {};
+\node[vertex] at (v8) {};
+\node[vertex] at (v9) {};
+\node[vertex] at (v10) {};
+\node[vertex] at (v11) {};
+\node[vertex] at (v12) {};
+\node[above] at (v0) {$v_{1}$};
+\node[above] at (v1) {$v_{2}$};
+\node[above] at (v2) {$v_{3}$};
+\node[above] at (v3) {$v_{4}$};
+\node[above] at (v4) {$v_{5}$};
+\node[above] at (v5) {$v_{6}$};
+\node[above] at (v6) {$v_{7}$};
+\node[above] at (v7) {$v_{8}$};
+\node[above] at (v8) {$v_{9}$};
+\node[above] at (v9) {$v_{10}$};
+\node[above] at (v10) {$v_{11}$};
+\node[above] at (v11) {$v_{12}$};
+\node[right] at (v12) {$v_0$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

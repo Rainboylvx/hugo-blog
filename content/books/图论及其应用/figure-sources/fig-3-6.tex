@@ -1,0 +1,11 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\foreach \x in {0,3.2} {\begin{scope}[shift={(\x,0)}] \draw[gray] (0,0) circle(1.35); \draw[dashed] (-.78,.28) .. controls (-.38,1.04) and (.55,1.03) .. (.81,.35) (.52,-.54) .. controls (.76,-1.04) and (-.08,-1.17) .. (-.38,-.68); \draw[very thick] (-.78,.28)--(-.38,-.68) (.81,.35)--(.52,-.54); \end{scope}}
+\foreach \p in {(-.78,.28),(-.38,-.68),(.81,.35),(.52,-.54),(-.58,-.2),(.66,-.1),(2.42,.28),(2.82,-.68),(4.01,.35),(3.72,-.54)} \node[vertex] at \p {};
+\node[left] at (-.58,-.2) {$v_1$}; \node[right] at (.66,-.1) {$v_2$}; \node[left] at (2.64,-.2) {$e_1$}; \node[right] at (3.89,-.1) {$e_2$}; \node at (0,-1.65) {$(a)\ G\prime$}; \node at (3.2,-1.65) {$(b)\ G$};
+\end{tikzpicture}
+\end{document}

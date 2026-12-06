@@ -1,0 +1,88 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (0,1);
+\coordinate (v1) at (0,-1);
+\coordinate (v2) at (-1.25,0);
+\coordinate (v3) at (-0.75,0);
+\coordinate (v4) at (-0.25,0);
+\coordinate (v5) at (0.25,0);
+\coordinate (v6) at (0.75,0);
+\coordinate (v7) at (1.25,0);
+\draw (v0) -- (v2);
+\draw (v0) -- (v3);
+\draw (v0) -- (v4);
+\draw (v0) -- (v5);
+\draw (v0) -- (v6);
+\draw (v0) -- (v7);
+\draw (v1) -- (v2);
+\draw (v1) -- (v3);
+\draw (v1) -- (v4);
+\draw (v1) -- (v5);
+\draw (v1) -- (v6);
+\draw (v1) -- (v7);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\node[vertex] at (v7) {};
+\end{scope}
+\begin{scope}[shift={(3.4,0)}]
+\coordinate (v0) at (0.0,1.05);
+\coordinate (v1) at (0.9986,0.3245);
+\coordinate (v2) at (0.6172,-0.8495);
+\coordinate (v3) at (-0.6172,-0.8495);
+\coordinate (v4) at (-0.9986,0.3245);
+\coordinate (v5) at (-0.27,1.47);
+\coordinate (v6) at (1.4386,0.6745);
+\coordinate (v7) at (1.0572,-0.49950000000000006);
+\coordinate (v8) at (-1.0572,-0.49950000000000006);
+\coordinate (v9) at (-1.4386,0.6745);
+\coordinate (v10) at (0.27,1.5);
+\coordinate (v11) at (1.4786000000000001,0.17450000000000002);
+\coordinate (v12) at (1.0972,-0.9995);
+\coordinate (v13) at (-1.0972,-0.9995);
+\coordinate (v14) at (-1.4786000000000001,0.17450000000000002);
+\draw (v0) -- (v1);
+\draw (v1) -- (v2);
+\draw (v2) -- (v3);
+\draw (v3) -- (v4);
+\draw (v4) -- (v0);
+\draw (v1) -- (v3);
+\draw (v2) -- (v4);
+\draw (v0) -- (v5);
+\draw (v1) -- (v6);
+\draw (v2) -- (v7);
+\draw (v3) -- (v8);
+\draw (v4) -- (v9);
+\draw (v0) -- (v10);
+\draw (v1) -- (v11);
+\draw (v2) -- (v12);
+\draw (v3) -- (v13);
+\draw (v4) -- (v14);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\node[vertex] at (v7) {};
+\node[vertex] at (v8) {};
+\node[vertex] at (v9) {};
+\node[vertex] at (v10) {};
+\node[vertex] at (v11) {};
+\node[vertex] at (v12) {};
+\node[vertex] at (v13) {};
+\node[vertex] at (v14) {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\tikzset{boxnode/.style={draw,rounded corners=2pt,align=center,inner sep=5pt}, test/.style={draw,diamond,aspect=2.1,inner sep=1.5pt}}
+\node[boxnode] (start) at (0,0) {$i=0,\quad S=\{u_0\}$\\$\ell(u_0)=0,\quad \ell(v)=\infty\quad(v\ne u_0)$};
+\node[boxnode] (relax) at (0,-1.2) {$\ell(v)\gets\min\{\ell(v),\ell(u_i)+w(u_i,v)\}$\\$(v\notin S)$};
+\node[boxnode] (select) at (0,-2.5) {$u_{i+1}\in\mathop{\rm arg\,min}
+olimits_{v\notin S}\ell(v)$\\$S\gets S\cup\{u_{i+1}\},\quad i\gets i+1$};
+\node[test] (check) at (0,-3.74) {$i=n-1$?}; \node[boxnode] (done) at (0,-4.86) {$d(u_0,v)=\ell(v)$};
+\draw[->] (start)--(relax); \draw[->] (relax)--(select); \draw[->] (select)--(check); \draw[->] (check)--node[right] {Yes}(done);
+\draw[->] (check.east)--node[above] {No}(3.2,-3.74)|-(relax.east);
+\end{tikzpicture}
+\end{document}

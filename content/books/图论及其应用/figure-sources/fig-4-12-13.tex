@@ -1,0 +1,56 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\draw (0,0) circle(1.26);
+\draw[very thick] (-.36,1.207)--(.36,-1.207) (.36,1.207)--(-.36,-1.207);
+\node[above] at (-.42,1.21) {$v_i$}; \node[above] at (.42,1.21) {$v_{i+1}$}; \node[below] at (-.42,-1.21) {$v_{j+1}$}; \node[below] at (.42,-1.21) {$v_j$};
+\begin{scope}[shift={(4.1,0)}]
+\coordinate (v0) at (0.0,1.45);
+\coordinate (v1) at (1.2557,0.725);
+\coordinate (v2) at (1.2557,-0.725);
+\coordinate (v3) at (0.0,-1.45);
+\coordinate (v4) at (-1.2557,-0.725);
+\coordinate (v5) at (-1.2557,0.725);
+\draw (v0) -- (v1);
+\draw (v0) -- (v2);
+\draw (v0) -- (v3);
+\draw (v0) -- (v4);
+\draw (v0) -- (v5);
+\draw (v1) -- (v2);
+\draw (v1) -- (v3);
+\draw (v1) -- (v4);
+\draw (v1) -- (v5);
+\draw (v2) -- (v3);
+\draw (v2) -- (v4);
+\draw (v2) -- (v5);
+\draw (v3) -- (v4);
+\draw (v3) -- (v5);
+\draw (v4) -- (v5);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[above] at (v0) {L};
+\node[right] at (v1) {MC};
+\node[right] at (v2) {NY};
+\node[below] at (v3) {Pa};
+\node[left] at (v4) {Pe};
+\node[left] at (v5) {T};
+\end{scope}
+
+\node[anchor=west,font=\scriptsize\sffamily] at (6.3,0) {\begin{tabular}{@{}lrrrrrr@{}}
+ & L & MC & NY & Pa & Pe & T \\
+L & -- & 56 & 35 & 2 & 51 & 60 \\
+MC &  & -- & 21 & 57 & 78 & 70 \\
+NY &  &  & -- & 36 & 68 & 68 \\
+Pa &  &  &  & -- & 51 & 61 \\
+Pe &  &  &  &  & -- & 13 \\
+T &  &  &  &  &  & -- \\
+\end{tabular}};
+\end{tikzpicture}
+\end{document}

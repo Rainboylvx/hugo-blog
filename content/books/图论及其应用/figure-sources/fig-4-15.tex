@@ -1,0 +1,12 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\coordinate (l) at (0,1.4); \coordinate(m)at(1.45,.5); \coordinate(n)at(1.45,-.95); \coordinate(a)at(0,-1.4); \coordinate(p)at(-1.4,-.6); \coordinate(t)at(-1.4,.55);
+\draw[very thick] (l)--node[above] {56}(m) (l)--node[left] {2}(a) (l)--node[above left] {51}(p) (p)--node[left] {13}(t);
+\draw[dashed] (l)--node[above right] {35}(n) (m)--node[right] {21}(n);
+\foreach \v/\lab/\side in {l/L/above,m/MC/right,n/NY/right,a/Pa/below,p/Pe/below left,t/T/above left} {\node[vertex] at (\v) {}; \node[\side] at (\v) {\lab};}
+\end{tikzpicture}
+\end{document}

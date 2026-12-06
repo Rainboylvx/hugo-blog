@@ -1,0 +1,11 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\draw (0,0) circle(.95) (2.75,0) circle(.72);
+\draw (1.08,.09)--(1.91,.09) (1.08,-.09)--(1.91,-.09);
+\node at (0,0) {$G$}; \node at (2.75,0) {$H$};
+\end{tikzpicture}
+\end{document}

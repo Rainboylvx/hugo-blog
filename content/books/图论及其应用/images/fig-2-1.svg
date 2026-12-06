@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="259.95" height="73.35" viewBox="0 0 259.95 73.35">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="259.95" height="73.35" viewBox="0 0 259.95 73.35" role="img" aria-labelledby="figure-title">
+<title id="figure-title">图 2.1 六个顶点的六种非同构树</title>
 <rect width="100%" height="100%" fill="white"/>
+
 <path transform="matrix(1,0,0,-1,8.4679989,64.881999)" stroke-width=".74721" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#202936" d="M0 0V10.77191"/>
 <path transform="matrix(1,0,0,-1,8.4679989,64.881999)" stroke-width=".74721" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#202936" d="M0 10.77191V21.5434"/>
 <path transform="matrix(1,0,0,-1,8.4679989,64.881999)" stroke-width=".74721" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#202936" d="M0 21.5434V32.31532"/>

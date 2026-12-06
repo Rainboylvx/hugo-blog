@@ -1,0 +1,37 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (-2,0);
+\coordinate (v1) at (-1,1.55);
+\coordinate (v2) at (1,1.55);
+\coordinate (v3) at (2,0);
+\coordinate (v4) at (1,-1.55);
+\coordinate (v5) at (-1,-1.55);
+\coordinate (v6) at (0,0);
+\draw[very thick] (v0) -- node[weight,pos=.35] {6} (v1);
+\draw (v1) -- node[weight,pos=.35] {6} (v2);
+\draw[very thick] (v2) -- node[weight,pos=.35] {2} (v3);
+\draw (v3) -- node[weight,pos=.35] {3} (v4);
+\draw[very thick] (v4) -- node[weight,pos=.35] {1} (v5);
+\draw (v5) -- node[weight,pos=.35] {8} (v0);
+\draw (v0) -- node[weight,pos=.35] {7} (v6);
+\draw[very thick] (v1) -- node[weight,pos=.35] {6} (v6);
+\draw (v2) -- node[weight,pos=.35] {3} (v6);
+\draw[very thick] (v3) -- node[weight,pos=.35] {2} (v6);
+\draw (v4) -- node[weight,pos=.35] {4} (v6);
+\draw[very thick] (v5) -- node[weight,pos=.35] {3} (v6);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

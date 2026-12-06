@@ -1,0 +1,14 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\draw (0,0) .. controls (1.15,.82) and (2.8,.88) .. (4,0);
+\draw (0,0) .. controls (1.2,-.68) and (2.8,-.8) .. (4,0) -- (4.75,0);
+\draw[dashed] (0,0) .. controls (1.12,.24) and (1.1,-.9) .. (2,-.82) .. controls (2.82,-.69) and (2.68,1.02) .. (3.75,.99) .. controls (4.2,.97) and (4.6,.4) .. (4.75,0);
+\foreach \p in {(0,0),(4,0),(4.75,0),(3.07,.52)} \node[vertex] at \p {};
+\node[left] at (0,0) {$u$}; \node[below] at (4,0) {$w$}; \node[right] at (4.75,0) {$v$};
+\node[above left] at (3.07,.52) {$x$}; \node[above] at (1.6,.59) {$P$}; \node[below] at (1.5,-.4) {$Q$}; \node[above] at (3.84,.99) {$P\prime$};
+\end{tikzpicture}
+\end{document}

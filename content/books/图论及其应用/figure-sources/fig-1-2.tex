@@ -1,0 +1,35 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (-1.34,0);
+\coordinate (v1) at (0,1.05);
+\coordinate (v2) at (1.34,0);
+\coordinate (v3) at (2.83,0);
+\coordinate (v4) at (0,-1.05);
+\draw (v1) -- node[weight,pos=.35] {$e_4$} (v0);
+\draw (v1) -- node[weight,pos=.35] {$e_2$} (v2);
+\draw (v1) .. controls +(-.34,.67) and +(.39,.66) .. (v1);
+\draw (v0) -- node[weight,pos=.35] {$e_5$} (v2);
+\draw (v0) -- node[weight,pos=.35] {$e_6$} (v4);
+\draw (v2) to[bend left=30] node[weight,pos=.35] {$e_7$} (v4);
+\draw (v2) to[bend left=-30] node[weight,pos=.35] {$e_8$} (v4);
+\draw (v2) -- node[weight,pos=.58] {$e_1$} (v3);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[left] at (v0) {$v_4$};
+\node[below] at (v1) {$v_3$};
+\node[above right] at (v2) {$v_2$};
+\node[right] at (v3) {$v_1$};
+\node[below] at (v4) {$v_5$};
+\end{scope}
+\node at (0,1.75) {$e_3$};
+
+\end{tikzpicture}
+\end{document}

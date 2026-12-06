@@ -1,5 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="163.49" height="91.22" viewBox="0 0 163.49 91.22">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" version="1.1" width="163.49" height="91.22" viewBox="0 0 163.49 91.22" role="img" aria-labelledby="figure-title">
+<title id="figure-title">图 2.2 图的割边</title>
 <rect width="100%" height="100%" fill="white"/>
+
 <path transform="matrix(1,0,0,-1,8.4679989,75.949008)" stroke-width=".74721" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#202936" d="M0 7.08669 20.40973 31.74828"/>
 <path transform="matrix(1,0,0,-1,8.4679989,75.949008)" stroke-width=".74721" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#202936" d="M20.40973 31.74828 30.6146 0"/>
 <path transform="matrix(1,0,0,-1,8.4679989,75.949008)" stroke-width=".74721" stroke-linecap="round" stroke-linejoin="round" fill="none" stroke="#202936" d="M30.6146 0 0 7.08669"/>

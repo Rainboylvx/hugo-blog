@@ -1,0 +1,49 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (-1.4,-0.6);
+\coordinate (v1) at (-0.9,0.35);
+\coordinate (v2) at (-0.55,-0.13);
+\coordinate (v3) at (0.18,-0.68);
+\coordinate (v4) at (0.44,0.22);
+\coordinate (v5) at (-0.1,0.65);
+\coordinate (v6) at (0.06,1.45);
+\coordinate (v7) at (1.15,0.86);
+\coordinate (v8) at (1.47,0.27);
+\coordinate (v9) at (1.72,-0.45);
+\draw[very thick] (v0) -- (v1);
+\draw (v0) to[bend left=15] (v1);
+\draw (v0) to[bend left=-15] (v1);
+\draw[very thick] (v1) -- (v2);
+\draw (v0) -- (v2);
+\draw (v2) -- (v4);
+\draw (v0) -- (v3);
+\draw (v1) -- (v3);
+\draw[very thick] (v1) -- (v4);
+\draw (v3) -- (v4);
+\draw[very thick] (v4) -- (v5);
+\draw[very thick] (v5) -- (v6);
+\draw[very thick] (v6) -- (v7);
+\draw (v7) -- (v5);
+\draw[very thick] (v4) -- (v8);
+\draw[very thick] (v3) -- (v8);
+\draw (v8) .. controls +(-.34,.67) and +(.39,.66) .. (v8);
+\draw[very thick] (v8) -- (v9);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\node[vertex] at (v7) {};
+\node[vertex] at (v8) {};
+\node[vertex] at (v9) {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

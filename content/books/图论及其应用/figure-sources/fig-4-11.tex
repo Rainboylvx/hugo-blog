@@ -1,0 +1,77 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (0,1.4);
+\coordinate (v1) at (-1.45,0);
+\coordinate (v2) at (0,0.44);
+\coordinate (v3) at (0,-0.46);
+\coordinate (v4) at (0,-1.4);
+\coordinate (v5) at (1.45,0);
+\draw (v0) -- node[weight,pos=.35] {1} (v1);
+\draw (v0) -- node[weight,pos=.35] {4} (v2);
+\draw (v0) -- node[weight,pos=.35] {5} (v5);
+\draw (v1) -- node[weight,pos=.35] {2} (v2);
+\draw (v2) -- node[weight,pos=.35] {1} (v5);
+\draw (v2) -- node[weight,pos=.35] {2} (v3);
+\draw (v1) -- node[weight,pos=.35] {3} (v3);
+\draw (v3) -- node[weight,pos=.35] {2} (v5);
+\draw (v1) -- node[weight,pos=.35] {6} (v4);
+\draw (v3) -- node[weight,pos=.35] {3} (v4);
+\draw (v4) -- node[weight,pos=.35] {2} (v5);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[above] at (v0) {$u$};
+\node[left] at (v1) {$x$};
+\node[above left] at (v2) {$y$};
+\node[below left] at (v3) {$z$};
+\node[below] at (v4) {$v$};
+\node[right] at (v5) {$w$};
+\end{scope}
+\begin{scope}[shift={(4,0)}]
+\coordinate (v0) at (0,1.4);
+\coordinate (v1) at (-1.45,0);
+\coordinate (v2) at (0,0.44);
+\coordinate (v3) at (0,-0.46);
+\coordinate (v4) at (0,-1.4);
+\coordinate (v5) at (1.45,0);
+\draw (v0) -- node[weight,pos=.35] {1} (v1);
+\draw (v0) -- node[weight,pos=.35] {4} (v2);
+\draw (v0) -- node[weight,pos=.35] {5} (v5);
+\draw (v1) -- node[weight,pos=.35] {2} (v2);
+\draw (v2) -- node[weight,pos=.35] {1} (v5);
+\draw (v2) -- node[weight,pos=.35] {2} (v3);
+\draw (v1) -- node[weight,pos=.35] {3} (v3);
+\draw (v3) -- node[weight,pos=.35] {2} (v5);
+\draw (v1) -- node[weight,pos=.35] {6} (v4);
+\draw (v3) -- node[weight,pos=.35] {3} (v4);
+\draw (v4) -- node[weight,pos=.35] {2} (v5);
+\draw (v0) to[bend left=-19] (v1);
+\draw (v1) to[bend left=22] (v2);
+\draw (v2) to[bend left=22] (v5);
+\draw (v4) to[bend left=-19] (v5);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[above] at (v0) {$u$};
+\node[left] at (v1) {$x$};
+\node[above left] at (v2) {$y$};
+\node[below left] at (v3) {$z$};
+\node[below] at (v4) {$v$};
+\node[right] at (v5) {$w$};
+\end{scope}
+\node at (0,-1.95) {(a)};
+\node at (4,-1.95) {(b)};
+
+\end{tikzpicture}
+\end{document}

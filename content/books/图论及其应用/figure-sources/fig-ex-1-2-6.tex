@@ -1,0 +1,83 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (0.0,1.2);
+\coordinate (v1) at (1.1413,0.3708);
+\coordinate (v2) at (0.7053,-0.9708);
+\coordinate (v3) at (-0.7053,-0.9708);
+\coordinate (v4) at (-1.1413,0.3708);
+\coordinate (v5) at (0.0,0.61);
+\coordinate (v6) at (0.5801,0.1885);
+\coordinate (v7) at (0.3585,-0.4935);
+\coordinate (v8) at (-0.3585,-0.4935);
+\coordinate (v9) at (-0.5801,0.1885);
+\draw (v0) -- (v1);
+\draw (v1) -- (v2);
+\draw (v2) -- (v3);
+\draw (v3) -- (v4);
+\draw (v4) -- (v0);
+\draw (v0) -- (v5);
+\draw (v1) -- (v6);
+\draw (v2) -- (v7);
+\draw (v3) -- (v8);
+\draw (v4) -- (v9);
+\draw (v5) -- (v7);
+\draw (v6) -- (v8);
+\draw (v7) -- (v9);
+\draw (v8) -- (v5);
+\draw (v9) -- (v6);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\node[vertex] at (v7) {};
+\node[vertex] at (v8) {};
+\node[vertex] at (v9) {};
+\end{scope}
+\begin{scope}[shift={(3.45,0)}]
+\coordinate (v0) at (0,1.05);
+\coordinate (v1) at (-1.1,-0.85);
+\coordinate (v2) at (1.1,-0.85);
+\coordinate (v3) at (-0.55,0.1);
+\coordinate (v4) at (0.55,0.1);
+\coordinate (v5) at (0,-0.85);
+\coordinate (v6) at (0,0.56);
+\coordinate (v7) at (-0.55,-0.54);
+\coordinate (v8) at (0.55,-0.54);
+\coordinate (v9) at (0,-0.21);
+\draw (v0) -- (v3);
+\draw (v3) -- (v1);
+\draw (v0) -- (v4);
+\draw (v4) -- (v2);
+\draw (v1) -- (v5);
+\draw (v5) -- (v2);
+\draw (v0) -- (v6);
+\draw (v1) -- (v7);
+\draw (v2) -- (v8);
+\draw (v6) -- (v9);
+\draw (v7) -- (v9);
+\draw (v8) -- (v9);
+\draw (v3) to[bend left=36] (v8);
+\draw (v4) to[bend left=-36] (v7);
+\draw (v5) to[bend left=39] (v6);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\node[vertex] at (v5) {};
+\node[vertex] at (v6) {};
+\node[vertex] at (v7) {};
+\node[vertex] at (v8) {};
+\node[vertex] at (v9) {};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

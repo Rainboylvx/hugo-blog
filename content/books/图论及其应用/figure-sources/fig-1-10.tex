@@ -1,0 +1,31 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\begin{scope}[shift={(0,0)}]
+\coordinate (v0) at (-1,1);
+\coordinate (v1) at (1,1);
+\coordinate (v2) at (1,-1);
+\coordinate (v3) at (-1,-1);
+\draw (v0) -- node[weight,pos=.35] {$a$} (v1);
+\draw (v1) -- node[weight,pos=.35] {$b$} (v2);
+\draw (v1) to[bend left=29] node[weight,pos=.35] {$c$} (v2);
+\draw (v2) -- node[weight,pos=.35] {$d$} (v3);
+\draw (v3) -- node[weight,pos=.35] {$g$} (v0);
+\draw (v0) -- node[weight,pos=.35] {$h$} (v2);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[above left] at (v0) {$x$};
+\node[above right] at (v1) {$u$};
+\node[below right] at (v2) {$v$};
+\node[below left] at (v3) {$w$};
+\end{scope}
+\draw (-1,-1) .. controls (-2.1,-1.04) and (-1.67,.08) .. (-1,-1);
+\draw (-1,-1) .. controls (-.8,.06) and (-.1,-.64) .. (-1,-1);
+\node at (-1.62,-.62) {$e$}; \node at (-.55,-.6) {$f$};
+\end{tikzpicture}
+\end{document}

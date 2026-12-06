@@ -1,0 +1,16 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes.geometric}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\tikzset{boxnode/.style={draw,rounded corners=2pt,align=center,inner sep=5pt}, test/.style={draw,diamond,aspect=2.1,inner sep=1pt}}
+\node[boxnode] (start) at (0,0) {$w(e_1)\le\cdots\le w(e_m)$\\$F=\emptyset,\quad i=1$};
+\node[test] (done) at (0,-1.29) {$|F|=n-1$?}; \node[boxnode] (out) at (3.4,-1.29) {Return $F$};
+\node[test] (cycle) at (0,-2.85) {Same component?};
+\node[boxnode] (take) at (0,-4.47) {$F\gets F\cup\{e_i\}$}; \node[boxnode] (next) at (0,-5.57) {$i\gets i+1$};
+\draw[->] (start)--(done); \draw[->] (done)--node[above]{Yes}(out); \draw[->] (done)--node[right]{No}(cycle);
+\draw[->] (cycle)--node[right]{No}(take); \draw[->] (take)--(next); \draw[->] (cycle.east)--node[above]{Yes}(3.4,-2.85)|-(next.east);
+\draw[->] (next.west)--(-3.3,-5.57)|-(done.west);
+\end{tikzpicture}
+\end{document}

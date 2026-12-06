@@ -1,0 +1,53 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[x=9mm,y=9mm,line width=.65pt,line cap=round,line join=round,>=Stealth,font=\small,
+ vertex/.style={circle,draw,fill=white,inner sep=1.05pt}, weight/.style={fill=white,inner sep=1pt,font=\scriptsize}]
+\draw (0,-1.03) rectangle (.48,1.03) (1.42,-.35) rectangle (2.13,.35) (3.02,-.35) rectangle (4.18,.35);
+\draw (.59,.075)--(1.31,.075) (.59,-.075)--(1.31,-.075) (2.24,.075)--(2.91,.075) (2.24,-.075)--(2.91,-.075);
+\node at (.24,0) {$K_i$}; \node at (1.775,0) {$\overline K_i$}; \node at (3.6,0) {$K_{n-2i}$};
+\begin{scope}[shift={(5.98,0.75)}]
+\coordinate (v0) at (-1.35,0);
+\coordinate (v1) at (-0.58,0);
+\coordinate (v2) at (0,0);
+\coordinate (v3) at (0.82,0.48);
+\coordinate (v4) at (0.82,-0.48);
+\draw (v0) -- (v1);
+\draw (v1) -- (v2);
+\draw (v1) -- (v3);
+\draw (v1) -- (v4);
+\draw (v2) -- (v3);
+\draw (v2) -- (v4);
+\draw (v3) -- (v4);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\end{scope}
+\begin{scope}[shift={(6,-0.77)}]
+\coordinate (v0) at (-0.95,0.42);
+\coordinate (v1) at (-0.95,-0.42);
+\coordinate (v2) at (-0.26,0.42);
+\coordinate (v3) at (-0.26,-0.42);
+\coordinate (v4) at (0.62,0);
+\draw (v2) -- (v3);
+\draw (v0) -- (v2);
+\draw (v0) -- (v3);
+\draw (v1) -- (v2);
+\draw (v1) -- (v3);
+\draw (v2) -- (v4);
+\draw (v3) -- (v4);
+\node[vertex] at (v0) {};
+\node[vertex] at (v1) {};
+\node[vertex] at (v2) {};
+\node[vertex] at (v3) {};
+\node[vertex] at (v4) {};
+\end{scope}
+\node at (2,-1.42) {(a)};
+\node at (6.17,0.12) {(b)};
+\node at (6.17,-1.42) {(c)};
+
+\end{tikzpicture}
+\end{document}
