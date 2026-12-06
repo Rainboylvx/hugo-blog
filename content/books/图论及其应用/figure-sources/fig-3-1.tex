@@ -1,0 +1,92 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\definecolor{muted}{HTML}{66768A}
+\begin{document}
+\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
+  emphasis/.style={draw=accent,line width=1.5pt},
+  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
+\begin{scope}[xshift=0cm]
+\coordinate (v0) at (0.000,0.000);
+\coordinate (v1) at (0.000,0.950);
+\coordinate (v2) at (1.550,1.500);
+\coordinate (v3) at (1.550,0.000);
+\coordinate (v4) at (0.775,0.750);
+\draw[] (v0) to[] (v1);
+\draw[] (v0) to[] (v4);
+\draw[] (v4) to[] (v2);
+\draw[] (v4) to[] (v3);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\end{scope}
+\begin{scope}[xshift=2.15cm]
+\coordinate (v0) at (0.000,0.000);
+\coordinate (v1) at (0.000,1.500);
+\coordinate (v2) at (1.550,1.500);
+\coordinate (v3) at (1.550,0.000);
+\coordinate (v4) at (0.775,0.750);
+\draw[] (v0) to[] (v1);
+\draw[] (v2) to[] (v3);
+\draw[] (v0) to[] (v4);
+\draw[] (v1) to[] (v4);
+\draw[] (v2) to[] (v4);
+\draw[] (v3) to[] (v4);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\end{scope}
+\begin{scope}[xshift=4.3cm]
+\coordinate (v0) at (0.000,0.000);
+\coordinate (v1) at (0.000,1.500);
+\coordinate (v2) at (1.550,1.500);
+\coordinate (v3) at (1.550,0.000);
+\coordinate (v4) at (0.775,0.750);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v0);
+\draw[] (v0) to[] (v4);
+\draw[] (v1) to[] (v4);
+\draw[] (v2) to[] (v4);
+\draw[] (v3) to[] (v4);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\end{scope}
+\begin{scope}[xshift=6.5cm]
+\coordinate (v0) at (0.850,1.710);
+\coordinate (v1) at (-0.063,1.047);
+\coordinate (v2) at (0.286,-0.027);
+\coordinate (v3) at (1.414,-0.027);
+\coordinate (v4) at (1.763,1.047);
+\draw[] (v0) to[] (v1);
+\draw[] (v0) to[] (v2);
+\draw[] (v0) to[] (v3);
+\draw[] (v0) to[] (v4);
+\draw[] (v1) to[] (v2);
+\draw[] (v1) to[] (v3);
+\draw[] (v1) to[] (v4);
+\draw[] (v2) to[] (v3);
+\draw[] (v2) to[] (v4);
+\draw[] (v3) to[] (v4);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\end{scope}
+\node at (0.775,-0.52) {$G_1$};
+\node at (2.925,-0.52) {$G_2$};
+\node at (5.075,-0.52) {$G_3$};
+\node at (7.35,-0.52) {$G_4$};
+\end{tikzpicture}
+\end{document}

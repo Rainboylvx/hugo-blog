@@ -1,0 +1,45 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\definecolor{muted}{HTML}{66768A}
+\begin{document}
+\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
+  emphasis/.style={draw=accent,line width=1.5pt},
+  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
+\begin{scope}[xshift=0cm]
+\coordinate (v0) at (2.000,1.250);
+\coordinate (v1) at (0.000,0.000);
+\coordinate (v2) at (1.000,0.000);
+\coordinate (v3) at (2.000,0.400);
+\coordinate (v4) at (3.000,0.000);
+\coordinate (v5) at (4.000,0.000);
+\coordinate (v6) at (1.000,-1.000);
+\coordinate (v7) at (3.000,-1.000);
+\draw[] (v0) to[] (v3);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v5);
+\draw[] (v2) to[] (v6);
+\draw[] (v4) to[] (v7);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\fill (v5) circle[radius=1.5pt];
+\fill (v6) circle[radius=1.5pt];
+\fill (v7) circle[radius=1.5pt];
+\node[above] at (v0) {$1$};
+\node[left] at (v1) {$2$};
+\node[above] at (v2) {$3$};
+\node[below] at (v3) {$4$};
+\node[above] at (v4) {$5$};
+\node[right] at (v5) {$6$};
+\node[below] at (v6) {$7$};
+\node[below] at (v7) {$8$};
+\end{scope}\draw[Stealth-Stealth] (4.65,0)--(5.55,0);\node[anchor=west] at (5.75,0) {$(4,3,5,3,4,5)$};
+\end{tikzpicture}
+\end{document}

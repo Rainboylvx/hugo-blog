@@ -1,0 +1,139 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\definecolor{muted}{HTML}{66768A}
+\begin{document}
+\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
+  emphasis/.style={draw=accent,line width=1.5pt},
+  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
+
+\begin{scope}[xshift=0cm]
+\coordinate (v0) at (0.000,1.100);
+\coordinate (v1) at (-0.778,0.778);
+\coordinate (v2) at (-1.100,0.000);
+\coordinate (v3) at (-0.778,-0.778);
+\coordinate (v4) at (-0.000,-1.100);
+\coordinate (v5) at (0.778,-0.778);
+\coordinate (v6) at (1.100,-0.000);
+\coordinate (v7) at (0.778,0.778);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v5);
+\draw[] (v5) to[] (v6);
+\draw[] (v6) to[] (v7);
+\draw[] (v7) to[] (v0);
+\draw[] (v0) to[] (v2);
+\draw[] (v1) to[] (v3);
+\draw[] (v2) to[] (v4);
+\draw[] (v3) to[] (v5);
+\draw[] (v4) to[] (v6);
+\draw[] (v5) to[] (v7);
+\draw[] (v6) to[] (v0);
+\draw[] (v7) to[] (v1);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\fill (v5) circle[radius=1.5pt];
+\fill (v6) circle[radius=1.5pt];
+\fill (v7) circle[radius=1.5pt];
+\node[above] at (v0) {$0$};
+\node[above] at (v1) {$1$};
+\node[left] at (v2) {$2$};
+\node[below] at (v3) {$3$};
+\node[below] at (v4) {$4$};
+\node[below] at (v5) {$5$};
+\node[right] at (v6) {$6$};
+\node[above] at (v7) {$7$};
+\end{scope}
+\node at (0,-1.65) {$H_{4,8}$};
+\begin{scope}[xshift=3.3cm]
+\coordinate (v0) at (0.000,1.100);
+\coordinate (v1) at (-0.778,0.778);
+\coordinate (v2) at (-1.100,0.000);
+\coordinate (v3) at (-0.778,-0.778);
+\coordinate (v4) at (-0.000,-1.100);
+\coordinate (v5) at (0.778,-0.778);
+\coordinate (v6) at (1.100,-0.000);
+\coordinate (v7) at (0.778,0.778);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v5);
+\draw[] (v5) to[] (v6);
+\draw[] (v6) to[] (v7);
+\draw[] (v7) to[] (v0);
+\draw[] (v0) to[] (v4);
+\draw[] (v1) to[] (v5);
+\draw[] (v2) to[] (v6);
+\draw[] (v3) to[] (v7);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\fill (v5) circle[radius=1.5pt];
+\fill (v6) circle[radius=1.5pt];
+\fill (v7) circle[radius=1.5pt];
+\node[above] at (v0) {$0$};
+\node[above] at (v1) {$1$};
+\node[left] at (v2) {$2$};
+\node[below] at (v3) {$3$};
+\node[below] at (v4) {$4$};
+\node[below] at (v5) {$5$};
+\node[right] at (v6) {$6$};
+\node[above] at (v7) {$7$};
+\end{scope}
+\node at (3.3,-1.65) {$H_{3,8}$};
+\begin{scope}[xshift=6.6cm]
+\coordinate (v0) at (0.000,1.100);
+\coordinate (v1) at (-0.707,0.843);
+\coordinate (v2) at (-1.083,0.191);
+\coordinate (v3) at (-0.953,-0.550);
+\coordinate (v4) at (-0.376,-1.034);
+\coordinate (v5) at (0.376,-1.034);
+\coordinate (v6) at (0.953,-0.550);
+\coordinate (v7) at (1.083,0.191);
+\coordinate (v8) at (0.707,0.843);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v5);
+\draw[] (v5) to[] (v6);
+\draw[] (v6) to[] (v7);
+\draw[] (v7) to[] (v8);
+\draw[] (v8) to[] (v0);
+\draw[] (v0) to[] (v4);
+\draw[] (v0) to[] (v5);
+\draw[] (v1) to[] (v6);
+\draw[] (v2) to[] (v7);
+\draw[] (v3) to[] (v8);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\fill (v5) circle[radius=1.5pt];
+\fill (v6) circle[radius=1.5pt];
+\fill (v7) circle[radius=1.5pt];
+\fill (v8) circle[radius=1.5pt];
+\node[above] at (v0) {$0$};
+\node[above] at (v1) {$1$};
+\node[left] at (v2) {$2$};
+\node[left] at (v3) {$3$};
+\node[below] at (v4) {$4$};
+\node[below] at (v5) {$5$};
+\node[below] at (v6) {$6$};
+\node[right] at (v7) {$7$};
+\node[above] at (v8) {$8$};
+\end{scope}
+\node at (6.6,-1.65) {$H_{3,9}$};
+\end{tikzpicture}
+\end{document}

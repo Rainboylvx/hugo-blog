@@ -1,0 +1,57 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\definecolor{muted}{HTML}{66768A}
+\begin{document}
+\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
+  emphasis/.style={draw=accent,line width=1.5pt},
+  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
+\begin{scope}[xshift=0cm]
+\coordinate (v0) at (0.000,1.700);
+\coordinate (v1) at (1.700,1.700);
+\coordinate (v2) at (1.700,0.000);
+\coordinate (v3) at (0.000,0.000);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v0);
+\draw[emphasis] (v0) to[] (v2);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\node[above left] at (v0) {$v_1$};
+\node[above right] at (v1) {$v_2$};
+\node[below right] at (v2) {$v_3$};
+\node[below left] at (v3) {$v_4$};
+\end{scope}
+\draw[-Stealth] (2.25,.85)--(3.15,.85);
+\begin{scope}[xshift=3.7cm]
+\coordinate (v0) at (0.000,0.000);
+\coordinate (v1) at (0.650,0.850);
+\coordinate (v2) at (1.300,1.700);
+\draw[] (v0) to[bend left=23] (v1);
+\draw[] (v0) to[bend right=23] (v1);
+\draw[] (v1) to[bend left=23] (v2);
+\draw[] (v1) to[bend right=23] (v2);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\node[below] at (v0) {$v_4$};
+\node[below right] at (v1) {$\{v_1,v_3\}$};
+\node[above] at (v2) {$v_2$};
+\end{scope}
+\node[above] at (.85,1.7) {$e_1$};
+\node[right] at (1.7,.85) {$e_2$};
+\node[below] at (.85,0) {$e_3$};
+\node[left] at (0,.85) {$e_4$};
+\node[above right] at (.72,.98) {$e$};
+\node[above left] at (4.48,1.37) {$e_1$};
+\node[below right] at (4.88,1.13) {$e_2$};
+\node[below right] at (4.16,.31) {$e_3$};
+\node[above left] at (3.95,.59) {$e_4$};
+
+\end{tikzpicture}
+\end{document}

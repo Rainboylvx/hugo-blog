@@ -1,0 +1,66 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\definecolor{muted}{HTML}{66768A}
+\begin{document}
+\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
+  emphasis/.style={draw=accent,line width=1.5pt},
+  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
+\begin{scope}[xshift=0cm]
+\coordinate (v0) at (0.000,0.000);
+\coordinate (v1) at (0.750,0.740);
+\coordinate (v2) at (1.500,0.000);
+\coordinate (v3) at (0.750,-0.740);
+\coordinate (v4) at (2.230,0.000);
+\coordinate (v5) at (2.980,0.740);
+\coordinate (v6) at (2.980,-0.740);
+\draw[directed] (v0) to[bend left=22] (v1);
+\draw[directed] (v0) to[bend right=22] (v1);
+\draw[directed] (v1) .. controls +(0.52,0.62) and +(-0.52,0.62) .. (v1);
+\draw[directed] (v1) to[] (v2);
+\draw[directed] (v2) to[] (v3);
+\draw[directed] (v0) to[] (v3);
+\draw[directed] (v4) to[] (v2);
+\draw[directed] (v4) to[] (v5);
+\draw[directed] (v4) to[bend left=24] (v6);
+\draw[directed] (v6) to[bend left=24] (v4);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\fill (v5) circle[radius=1.5pt];
+\fill (v6) circle[radius=1.5pt];
+\end{scope}
+\begin{scope}[xshift=3.8cm]
+\coordinate (v0) at (0.000,0.000);
+\coordinate (v1) at (0.750,0.740);
+\coordinate (v2) at (1.500,0.000);
+\coordinate (v3) at (0.750,-0.740);
+\coordinate (v4) at (2.230,0.000);
+\coordinate (v5) at (2.980,0.740);
+\coordinate (v6) at (2.980,-0.740);
+\draw[] (v0) to[bend left=22] (v1);
+\draw[] (v0) to[bend right=22] (v1);
+\draw[] (v1) .. controls +(0.52,0.62) and +(-0.52,0.62) .. (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v0) to[] (v3);
+\draw[] (v4) to[] (v2);
+\draw[] (v4) to[] (v5);
+\draw[] (v4) to[bend left=24] (v6);
+\draw[] (v6) to[bend left=24] (v4);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\fill (v5) circle[radius=1.5pt];
+\fill (v6) circle[radius=1.5pt];
+\end{scope}
+\node at (1.49,-1.15) {(a) $D$};
+\node at (5.29,-1.15) {(b)};
+\end{tikzpicture}
+\end{document}

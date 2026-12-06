@@ -1,0 +1,71 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.markings}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\definecolor{muted}{HTML}{66768A}
+\begin{document}
+\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
+  emphasis/.style={draw=accent,line width=1.5pt},
+  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
+\begin{scope}[xshift=0cm]
+\coordinate (v0) at (0.000,1.000);
+\coordinate (v1) at (-0.951,0.309);
+\coordinate (v2) at (-0.588,-0.809);
+\coordinate (v3) at (0.588,-0.809);
+\coordinate (v4) at (0.951,0.309);
+\coordinate (v5) at (-0.294,0.095);
+\coordinate (v6) at (0.000,0.309);
+\draw[] (v0) to[] (v1);
+\draw[] (v0) to[] (v3);
+\draw[] (v0) to[] (v4);
+\draw[] (v1) to[] (v2);
+\draw[] (v1) to[] (v3);
+\draw[] (v2) to[] (v3);
+\draw[] (v2) to[] (v4);
+\draw[] (v3) to[] (v4);
+\draw[] (v0) to[] (v5);
+\draw[] (v5) to[] (v2);
+\draw[] (v1) to[] (v6);
+\draw[] (v6) to[] (v4);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\fill (v5) circle[radius=1.5pt];
+\fill (v6) circle[radius=1.5pt];
+\end{scope}
+\begin{scope}[xshift=3.25cm]
+\coordinate (v0) at (-0.860,-1.000);
+\coordinate (v1) at (-0.860,0.000);
+\coordinate (v2) at (-0.860,1.000);
+\coordinate (v3) at (0.860,-1.000);
+\coordinate (v4) at (0.860,0.000);
+\coordinate (v5) at (0.860,1.000);
+\coordinate (v6) at (0.000,1.000);
+\coordinate (v7) at (0.000,-1.000);
+\draw[] (v0) to[] (v4);
+\draw[] (v0) to[] (v5);
+\draw[] (v1) to[] (v3);
+\draw[] (v1) to[] (v4);
+\draw[] (v1) to[] (v5);
+\draw[] (v2) to[] (v3);
+\draw[] (v2) to[] (v4);
+\draw[] (v0) to[] (v7);
+\draw[] (v7) to[] (v3);
+\draw[] (v2) to[] (v6);
+\draw[] (v6) to[] (v5);
+\fill (v0) circle[radius=1.5pt];
+\fill (v1) circle[radius=1.5pt];
+\fill (v2) circle[radius=1.5pt];
+\fill (v3) circle[radius=1.5pt];
+\fill (v4) circle[radius=1.5pt];
+\fill (v5) circle[radius=1.5pt];
+\fill (v6) circle[radius=1.5pt];
+\fill (v7) circle[radius=1.5pt];
+\end{scope}
+\node at (0,-1.48) {(a) $K_5$};
+\node at (3.25,-1.48) {(b) $K_{3,3}$};
+\end{tikzpicture}
+\end{document}

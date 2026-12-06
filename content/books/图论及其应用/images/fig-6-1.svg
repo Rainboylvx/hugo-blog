@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-30 -30 366 251" role="img" aria-labelledby="title">
+<title id="title">七条边的四色边着色示例图</title>
+<rect x="-30" y="-30" width="100%" height="100%" fill="white"/>
+<g stroke="#202936" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+<path d="M 13,95 L 153,20 L 293,95 L 153,172 Z M 153,20 V 172 M 153,95 H 293"/>
+<g fill="white">
+<circle cx="13" cy="95" r="3.4"/><circle cx="153" cy="20" r="3.4"/><circle cx="293" cy="95" r="3.4"/>
+<circle cx="153" cy="95" r="3.4"/><circle cx="153" cy="172" r="3.4"/>
+</g>
+<g stroke="none" fill="#202936" font-family="serif" font-size="18" font-style="italic" text-anchor="middle">
+<text x="227" y="50">a</text><text x="227" y="148">b</text><text x="79" y="148">c</text><text x="79" y="50">d</text>
+<text x="140" y="62">e</text><text x="223" y="84">f</text><text x="140" y="136">g</text>
+</g>
+</g>
+</svg>
