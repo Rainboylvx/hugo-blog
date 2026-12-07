@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 270" role="img" aria-labelledby="title">
+<title id="title">图 12.3 一个势差</title>
+<rect width="430" height="270" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#263343"/></marker><marker id="arrow-thin" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#263343"/></marker></defs>
+<g fill="none" stroke="#263343">
+<path d="M45.0,135.0 L91.8,86.6 L135.0,42.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M45.0,135.0 L91.8,183.4 L135.0,228.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,228.0 L135.0,131.3 L135.0,42.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,42.0 L218.2,42.0 L295.0,42.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,42.0 L176.6,90.4 L215.0,135.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,228.0 L176.6,179.6 L215.0,135.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M215.0,135.0 L256.6,86.6 L295.0,42.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M295.0,228.0 L253.4,179.6 L215.0,135.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M295.0,42.0 L295.0,138.7 L295.0,228.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M295.0,228.0 L211.8,228.0 L135.0,228.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M295.0,42.0 L341.8,90.4 L385.0,135.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M385.0,135.0 L338.2,183.4 L295.0,228.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<circle cx="45" cy="135" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="135" cy="42" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="135" cy="228" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="215" cy="135" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="295" cy="42" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="295" cy="228" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="385" cy="135" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+</g>
+<g text-anchor="middle" dominant-baseline="central" font-family="system-ui, sans-serif" fill="#263343" stroke="white" stroke-width="3.5" paint-order="stroke">
+<text x="73.5" y="86.9" font-size="13">3</text>
+<text x="72.7" y="183.8" font-size="13">−2</text>
+<text x="122.0" y="135.0" font-size="13">5</text>
+<text x="215.0" y="28.0" font-size="13">−3</text>
+<text x="153.2" y="84.6" font-size="13">−4</text>
+<text x="176.9" y="199.3" font-size="13">1</text>
+<text x="254.7" y="68.9" font-size="13">1</text>
+<text x="254.7" y="201.1" font-size="13">−2</text>
+<text x="308.0" y="135.0" font-size="13">1</text>
+<text x="215.0" y="242.0" font-size="13">−3</text>
+<text x="357.3" y="86.2" font-size="13">3/4</text>
+<text x="357.3" y="183.8" font-size="13">1/4</text>
+<text x="30" y="135" font-size="13" font-weight="600" fill="#315f91">2</text>
+<text x="135" y="27" font-size="13" font-weight="600" fill="#315f91">−1</text>
+<text x="135" y="244" font-size="13" font-weight="600" fill="#315f91">4</text>
+<text x="215" y="152" font-size="13" font-weight="600" fill="#315f91">3</text>
+<text x="295" y="27" font-size="13" font-weight="600" fill="#315f91">2</text>
+<text x="295" y="244" font-size="13" font-weight="600" fill="#315f91">1</text>
+<text x="403" y="135" font-size="13" font-weight="600" fill="#315f91">5/4</text>
+</g>
+</svg>

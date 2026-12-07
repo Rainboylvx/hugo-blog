@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" role="img" aria-labelledby="title">
+<title id="title">习题 12.1.1 生成树上的势差初值与补图上的环流初值</title>
+<rect width="560" height="260" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#263343"/></marker><marker id="arrow-thin" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#263343"/></marker></defs>
+<g fill="none" stroke="#263343">
+<path d="M55.3,72.0 L96.8,48.1 L135.0,26.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M135.0,26.0 L176.4,49.9 L214.7,72.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M214.7,164.0 L214.7,116.2 L214.7,72.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M214.7,164.0 L173.2,187.9 L135.0,210.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M55.3,164.0 L96.8,187.9 L135.0,210.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M55.3,164.0 L55.3,116.2 L55.3,72.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,118.0 L135.0,70.2 L135.0,26.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M135.0,118.0 L176.4,94.1 L214.7,72.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,118.0 L176.4,141.9 L214.7,164.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,118.0 L135.0,165.8 L135.0,210.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M55.3,164.0 L96.8,140.1 L135.0,118.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M55.3,72.0 L96.8,95.9 L135.0,118.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M345.3,72.0 L386.8,48.1 L425.0,26.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M425.0,26.0 L466.4,49.9 L504.7,72.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M504.7,164.0 L504.7,116.2 L504.7,72.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M425.0,210.0 L466.4,186.1 L504.7,164.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M345.3,164.0 L386.8,187.9 L425.0,210.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M345.3,164.0 L345.3,116.2 L345.3,72.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M425.0,118.0 L425.0,70.2 L425.0,26.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M425.0,118.0 L466.4,94.1 L504.7,72.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M425.0,118.0 L466.4,141.9 L504.7,164.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<path d="M425.0,118.0 L425.0,165.8 L425.0,210.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M345.3,164.0 L386.8,140.1 L425.0,118.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M345.3,72.0 L386.8,95.9 L425.0,118.0" stroke-width="2.8" marker-mid="url(#arrow-thin)"/>
+<circle cx="135.0" cy="118.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="135.0" cy="26.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="214.7" cy="72.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="214.7" cy="164.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="135.0" cy="210.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="55.3" cy="164.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="55.3" cy="72.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="425.0" cy="118.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="425.0" cy="26.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="504.7" cy="72.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="504.7" cy="164.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="425.0" cy="210.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="345.3" cy="164.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="345.3" cy="72.0" r="3.4" fill="white" stroke="#263343" stroke-width="1.6"/>
+</g>
+<g text-anchor="middle" dominant-baseline="central" font-family="system-ui, sans-serif" fill="#263343" stroke="white" stroke-width="3.5" paint-order="stroke">
+<text x="84.2" y="39.2" font-size="13">4</text>
+<text x="185.8" y="39.2" font-size="13">−3</text>
+<text x="171.8" y="172.6" font-size="13">−2</text>
+<text x="122.0" y="61.0" font-size="13">2</text>
+<text x="148.0" y="173.2" font-size="13">1</text>
+<text x="82.3" y="133.4" font-size="13">1</text>
+<text x="517.7" y="118.0" font-size="13">6</text>
+<text x="378.2" y="199.1" font-size="13">4</text>
+<text x="332.3" y="118.0" font-size="13">8</text>
+<text x="466.3" y="79.1" font-size="13">1</text>
+<text x="465.8" y="157.7" font-size="13">−5</text>
+<text x="383.7" y="79.1" font-size="13">4</text>
+<text x="135" y="242" font-size="14">(i)</text>
+<text x="425" y="242" font-size="14">(ii)</text>
+</g>
+</svg>

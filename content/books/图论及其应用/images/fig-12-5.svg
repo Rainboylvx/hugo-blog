@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 235" role="img" aria-labelledby="title">
+<title id="title">图 12.5 有向图 D 及其关联矩阵</title>
+<rect width="480" height="235" fill="white"/>
+<defs><marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#263343"/></marker><marker id="arrow-thin" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#263343"/></marker></defs>
+<g fill="none" stroke="#263343">
+<path d="M55.0,110.0 L96.6,70.5 L135.0,34.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,34.0 L176.6,73.5 L215.0,110.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M55.0,110.0 L96.6,149.5 L135.0,186.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,186.0 L135.0,107.0 L135.0,34.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<path d="M135.0,186.0 L176.6,146.5 L215.0,110.0" stroke-width="1.5" marker-mid="url(#arrow)"/>
+<circle cx="55" cy="110" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="135" cy="34" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="135" cy="186" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+<circle cx="215" cy="110" r="3.6" fill="white" stroke="#263343" stroke-width="1.6"/>
+</g>
+<g text-anchor="middle" dominant-baseline="central" fill="#263343" stroke="white" stroke-width="3" paint-order="stroke">
+<text x="84.4" y="64.1" font-family="serif" font-style="italic" font-size="16">a</text>
+<text x="185.6" y="64.1" font-family="serif" font-style="italic" font-size="16">b</text>
+<text x="84.4" y="155.9" font-family="serif" font-style="italic" font-size="16">c</text>
+<text x="123.0" y="110.0" font-family="serif" font-style="italic" font-size="16">d</text>
+<text x="185.6" y="155.9" font-family="serif" font-style="italic" font-size="16">e</text>
+<text x="41" y="110" font-family="serif" font-style="italic" font-size="16">x</text>
+<text x="135" y="19" font-family="serif" font-style="italic" font-size="16">u</text>
+<text x="135" y="202" font-family="serif" font-style="italic" font-size="16">v</text>
+<text x="229" y="110" font-family="serif" font-style="italic" font-size="16">y</text>
+<text x="135" y="218" font-family="system-ui, sans-serif" font-size="14">(a)</text>
+</g>
+<path d="M293,72 L441,72 M293,72 L293,190" fill="none" stroke="#263343" stroke-width="1.3"/>
+<g text-anchor="middle" dominant-baseline="central" fill="#263343">
+<text x="309" y="58" font-family="serif" font-style="italic" font-size="15">a</text>
+<text x="337" y="58" font-family="serif" font-style="italic" font-size="15">b</text>
+<text x="365" y="58" font-family="serif" font-style="italic" font-size="15">c</text>
+<text x="393" y="58" font-family="serif" font-style="italic" font-size="15">d</text>
+<text x="421" y="58" font-family="serif" font-style="italic" font-size="15">e</text>
+<text x="281" y="86" font-family="serif" font-style="italic" font-size="15">x</text>
+<text x="309" y="86" font-family="system-ui, sans-serif" font-size="14">1</text>
+<text x="337" y="86" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="365" y="86" font-family="system-ui, sans-serif" font-size="14">1</text>
+<text x="393" y="86" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="421" y="86" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="281" y="114" font-family="serif" font-style="italic" font-size="15">u</text>
+<text x="309" y="114" font-family="system-ui, sans-serif" font-size="14">−1</text>
+<text x="337" y="114" font-family="system-ui, sans-serif" font-size="14">1</text>
+<text x="365" y="114" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="393" y="114" font-family="system-ui, sans-serif" font-size="14">−1</text>
+<text x="421" y="114" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="281" y="142" font-family="serif" font-style="italic" font-size="15">v</text>
+<text x="309" y="142" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="337" y="142" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="365" y="142" font-family="system-ui, sans-serif" font-size="14">−1</text>
+<text x="393" y="142" font-family="system-ui, sans-serif" font-size="14">1</text>
+<text x="421" y="142" font-family="system-ui, sans-serif" font-size="14">1</text>
+<text x="281" y="170" font-family="serif" font-style="italic" font-size="15">y</text>
+<text x="309" y="170" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="337" y="170" font-family="system-ui, sans-serif" font-size="14">−1</text>
+<text x="365" y="170" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="393" y="170" font-family="system-ui, sans-serif" font-size="14">0</text>
+<text x="421" y="170" font-family="system-ui, sans-serif" font-size="14">−1</text>
+<text x="365" y="218" font-family="system-ui, sans-serif" font-size="14">(b)</text>
+</g>
+</svg>
