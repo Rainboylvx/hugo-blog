@@ -1,0 +1,4 @@
+{{- $isGraphTheoryFigure := and (hasPrefix .Page.Path "/books/图论及其应用/") (hasPrefix .Destination "./images/fig-") -}}
+<p class="imgp"{{ if $isGraphTheoryFigure }} style="display: flex; justify-content: center"{{ end }}>
+  <img loading="lazy" src="{{ .Destination | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isGraphTheoryFigure }} style="flex: none; width: 700px; max-width: min(100% + 28px, 100vw - 2rem); height: auto; max-height: none"{{ end }} />
+</p>
