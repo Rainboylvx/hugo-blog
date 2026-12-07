@@ -1,0 +1,218 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (v0) at (0.0000,1.3000);
+\coordinate (v1) at (1.1258,-0.6500);
+\coordinate (v2) at (-1.1258,-0.6500);
+\coordinate (v3) at (0.0000,-0.0200);
+\draw[] (v0) to[] (v1);
+\draw[] (v0) to[] (v2);
+\draw[] (v0) to[] (v3);
+\draw[] (v1) to[] (v2);
+\draw[] (v1) to[] (v3);
+\draw[] (v2) to[] (v3);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\node[] at (0.0000,-1.1900) {正四面体};
+\begin{scope}[shift={(3.6,0)}]
+\coordinate (v0) at (0.0000,1.3200);
+\coordinate (v1) at (1.1432,-0.6600);
+\coordinate (v2) at (-1.1432,-0.6600);
+\coordinate (v3) at (0.0000,-0.5800);
+\coordinate (v4) at (-0.5023,0.2900);
+\coordinate (v5) at (0.5023,0.2900);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v0);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v5);
+\draw[] (v5) to[] (v3);
+\draw[] (v0) to[] (v4);
+\draw[] (v0) to[] (v5);
+\draw[] (v1) to[] (v3);
+\draw[] (v1) to[] (v5);
+\draw[] (v2) to[] (v3);
+\draw[] (v2) to[] (v4);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\end{scope}
+\node[] at (3.6000,-1.1900) {正八面体};
+\begin{scope}[shift={(7.2,0)}]
+\coordinate (v0) at (-1.0536,1.0536);
+\coordinate (v1) at (1.0536,1.0536);
+\coordinate (v2) at (1.0536,-1.0536);
+\coordinate (v3) at (-1.0536,-1.0536);
+\coordinate (v4) at (-0.4950,0.4950);
+\coordinate (v5) at (0.4950,0.4950);
+\coordinate (v6) at (0.4950,-0.4950);
+\coordinate (v7) at (-0.4950,-0.4950);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v0);
+\draw[] (v4) to[] (v5);
+\draw[] (v5) to[] (v6);
+\draw[] (v6) to[] (v7);
+\draw[] (v7) to[] (v4);
+\draw[] (v0) to[] (v4);
+\draw[] (v1) to[] (v5);
+\draw[] (v2) to[] (v6);
+\draw[] (v3) to[] (v7);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\end{scope}
+\node[] at (7.2000,-1.4000) {立方体};
+\begin{scope}[shift={(1.8,-3.2)}]
+\coordinate (v0) at (0.0132,1.2763);
+\coordinate (v1) at (-1.3947,-1.0921);
+\coordinate (v2) at (1.3816,-1.1316);
+\coordinate (v3) at (0.0132,0.1842);
+\coordinate (v4) at (-0.4211,-0.0526);
+\coordinate (v5) at (0.4342,-0.0658);
+\coordinate (v6) at (-0.1579,-0.2368);
+\coordinate (v7) at (0.1711,-0.2368);
+\coordinate (v8) at (-0.4211,-0.5395);
+\coordinate (v9) at (0.0132,-0.4605);
+\coordinate (v10) at (0.4342,-0.5395);
+\coordinate (v11) at (0.0000,-0.7632);
+\draw[] (v0) to[] (v1);
+\draw[] (v0) to[] (v2);
+\draw[] (v0) to[] (v3);
+\draw[] (v0) to[] (v4);
+\draw[] (v0) to[] (v5);
+\draw[] (v1) to[] (v2);
+\draw[] (v1) to[] (v4);
+\draw[] (v1) to[] (v8);
+\draw[] (v1) to[] (v11);
+\draw[] (v2) to[] (v5);
+\draw[] (v2) to[] (v10);
+\draw[] (v2) to[] (v11);
+\draw[] (v3) to[] (v4);
+\draw[] (v3) to[] (v5);
+\draw[] (v3) to[] (v6);
+\draw[] (v3) to[] (v7);
+\draw[] (v4) to[] (v6);
+\draw[] (v4) to[] (v8);
+\draw[] (v5) to[] (v7);
+\draw[] (v5) to[] (v10);
+\draw[] (v6) to[] (v7);
+\draw[] (v6) to[] (v8);
+\draw[] (v6) to[] (v9);
+\draw[] (v7) to[] (v9);
+\draw[] (v7) to[] (v10);
+\draw[] (v8) to[] (v9);
+\draw[] (v8) to[] (v11);
+\draw[] (v9) to[] (v10);
+\draw[] (v9) to[] (v11);
+\draw[] (v10) to[] (v11);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\draw[fill=white] (v9) circle[radius=1.45pt];
+\draw[fill=white] (v10) circle[radius=1.45pt];
+\draw[fill=white] (v11) circle[radius=1.45pt];
+\end{scope}
+\node[] at (1.8000,-4.8200) {正二十面体};
+\begin{scope}[shift={(5.4,-3.2)}]
+\coordinate (v0) at (0.0000,1.5300);
+\coordinate (v1) at (1.4551,0.4728);
+\coordinate (v2) at (0.8993,-1.2378);
+\coordinate (v3) at (-0.8993,-1.2378);
+\coordinate (v4) at (-1.4551,0.4728);
+\coordinate (v5) at (0.0000,1.0000);
+\coordinate (v6) at (0.5878,0.8090);
+\coordinate (v7) at (0.9511,0.3090);
+\coordinate (v8) at (0.9511,-0.3090);
+\coordinate (v9) at (0.5878,-0.8090);
+\coordinate (v10) at (0.0000,-1.0000);
+\coordinate (v11) at (-0.5878,-0.8090);
+\coordinate (v12) at (-0.9511,-0.3090);
+\coordinate (v13) at (-0.9511,0.3090);
+\coordinate (v14) at (-0.5878,0.8090);
+\coordinate (v15) at (0.2998,0.4126);
+\coordinate (v16) at (0.4850,-0.1576);
+\coordinate (v17) at (0.0000,-0.5100);
+\coordinate (v18) at (-0.4850,-0.1576);
+\coordinate (v19) at (-0.2998,0.4126);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v0);
+\draw[] (v5) to[] (v6);
+\draw[] (v6) to[] (v7);
+\draw[] (v7) to[] (v8);
+\draw[] (v8) to[] (v9);
+\draw[] (v9) to[] (v10);
+\draw[] (v10) to[] (v11);
+\draw[] (v11) to[] (v12);
+\draw[] (v12) to[] (v13);
+\draw[] (v13) to[] (v14);
+\draw[] (v14) to[] (v5);
+\draw[] (v15) to[] (v16);
+\draw[] (v16) to[] (v17);
+\draw[] (v17) to[] (v18);
+\draw[] (v18) to[] (v19);
+\draw[] (v19) to[] (v15);
+\draw[] (v0) to[] (v5);
+\draw[] (v1) to[] (v7);
+\draw[] (v2) to[] (v9);
+\draw[] (v3) to[] (v11);
+\draw[] (v4) to[] (v13);
+\draw[] (v15) to[] (v6);
+\draw[] (v16) to[] (v8);
+\draw[] (v17) to[] (v10);
+\draw[] (v18) to[] (v12);
+\draw[] (v19) to[] (v14);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\draw[fill=white] (v9) circle[radius=1.45pt];
+\draw[fill=white] (v10) circle[radius=1.45pt];
+\draw[fill=white] (v11) circle[radius=1.45pt];
+\draw[fill=white] (v12) circle[radius=1.45pt];
+\draw[fill=white] (v13) circle[radius=1.45pt];
+\draw[fill=white] (v14) circle[radius=1.45pt];
+\draw[fill=white] (v15) circle[radius=1.45pt];
+\draw[fill=white] (v16) circle[radius=1.45pt];
+\draw[fill=white] (v17) circle[radius=1.45pt];
+\draw[fill=white] (v18) circle[radius=1.45pt];
+\draw[fill=white] (v19) circle[radius=1.45pt];
+\end{scope}
+\node[] at (5.4000,-4.8200) {正十二面体};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (v0) at (0.0000,2.1500);
+\coordinate (v1) at (0.6644,2.0448);
+\coordinate (v2) at (1.2637,1.7394);
+\coordinate (v3) at (1.7394,1.2637);
+\coordinate (v4) at (2.0448,0.6644);
+\coordinate (v5) at (2.1500,0.0000);
+\coordinate (v6) at (2.0448,-0.6644);
+\coordinate (v7) at (1.7394,-1.2637);
+\coordinate (v8) at (1.2637,-1.7394);
+\coordinate (v9) at (0.6644,-2.0448);
+\coordinate (v10) at (0.0000,-2.1500);
+\coordinate (v11) at (-0.6644,-2.0448);
+\coordinate (v12) at (-1.2637,-1.7394);
+\coordinate (v13) at (-1.7394,-1.2637);
+\coordinate (v14) at (-2.0448,-0.6644);
+\coordinate (v15) at (-2.1500,-0.0000);
+\coordinate (v16) at (-2.0448,0.6644);
+\coordinate (v17) at (-1.7394,1.2637);
+\coordinate (v18) at (-1.2637,1.7394);
+\coordinate (v19) at (-0.6644,2.0448);
+\draw[] (v0) to[] (v1);
+\draw[] (v0) to[] (v19);
+\draw[] (v0) to[] (v5);
+\draw[] (v0) to[] (v15);
+\draw[] (v1) to[] (v2);
+\draw[] (v1) to[] (v14);
+\draw[] (v1) to[] (v16);
+\draw[] (v2) to[] (v3);
+\draw[] (v2) to[] (v15);
+\draw[] (v2) to[] (v9);
+\draw[] (v3) to[] (v4);
+\draw[] (v3) to[] (v8);
+\draw[] (v3) to[] (v10);
+\draw[] (v4) to[] (v5);
+\draw[] (v4) to[] (v9);
+\draw[] (v4) to[] (v19);
+\draw[] (v5) to[] (v6);
+\draw[] (v5) to[] (v18);
+\draw[] (v6) to[] (v7);
+\draw[] (v6) to[] (v19);
+\draw[] (v6) to[] (v13);
+\draw[] (v7) to[] (v8);
+\draw[] (v7) to[] (v12);
+\draw[] (v7) to[] (v14);
+\draw[] (v8) to[] (v9);
+\draw[] (v8) to[] (v13);
+\draw[] (v9) to[] (v10);
+\draw[] (v10) to[] (v11);
+\draw[] (v10) to[] (v17);
+\draw[] (v11) to[] (v12);
+\draw[] (v11) to[] (v16);
+\draw[] (v11) to[] (v18);
+\draw[] (v12) to[] (v13);
+\draw[] (v12) to[] (v17);
+\draw[] (v13) to[] (v14);
+\draw[] (v14) to[] (v15);
+\draw[] (v15) to[] (v16);
+\draw[] (v16) to[] (v17);
+\draw[] (v17) to[] (v18);
+\draw[] (v18) to[] (v19);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\draw[fill=white] (v9) circle[radius=1.45pt];
+\draw[fill=white] (v10) circle[radius=1.45pt];
+\draw[fill=white] (v11) circle[radius=1.45pt];
+\draw[fill=white] (v12) circle[radius=1.45pt];
+\draw[fill=white] (v13) circle[radius=1.45pt];
+\draw[fill=white] (v14) circle[radius=1.45pt];
+\draw[fill=white] (v15) circle[radius=1.45pt];
+\draw[fill=white] (v16) circle[radius=1.45pt];
+\draw[fill=white] (v17) circle[radius=1.45pt];
+\draw[fill=white] (v18) circle[radius=1.45pt];
+\draw[fill=white] (v19) circle[radius=1.45pt];
+
+\end{tikzpicture}
+\end{document}

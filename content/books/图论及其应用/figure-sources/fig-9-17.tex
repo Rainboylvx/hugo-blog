@@ -1,0 +1,163 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(2.55,2.15)}]
+\coordinate (a) at (-1.5700,1.3600);
+\coordinate (b) at (-1.5700,0.0000);
+\coordinate (u) at (0.0000,1.3600);
+\coordinate (v) at (0.0000,0.0000);
+\coordinate (c) at (-0.5800,0.6800);
+\coordinate (d) at (1.2800,1.3600);
+\coordinate (e) at (2.5700,1.3600);
+\coordinate (f) at (2.5700,0.0000);
+\coordinate (g) at (1.2800,0.0000);
+\coordinate (h) at (2.5700,0.6800);
+\coordinate (i) at (0.6400,0.0000);
+\draw[] (a) to[] (u);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (v);
+\draw[] (u) to[] (c);
+\draw[] (c) to[] (v);
+\draw[] (u) to[bend right=26] (v);
+\draw[] (u) to[] (d);
+\draw[] (d) to[] (e);
+\draw[] (e) to[] (h);
+\draw[] (h) to[] (f);
+\draw[] (f) to[] (g);
+\draw[] (g) to[] (i);
+\draw[] (i) to[] (v);
+\draw[] (d) to[] (g);
+\draw[] (u) to[] (f);
+\draw[] (v) to[] (e);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (e) circle[radius=1.45pt];
+\draw[fill=white] (f) circle[radius=1.45pt];
+\draw[fill=white] (g) circle[radius=1.45pt];
+\draw[fill=white] (h) circle[radius=1.45pt];
+\draw[fill=white] (i) circle[radius=1.45pt];
+\end{scope}
+\node[] at (1.8500,2.8800) {$G$};
+\begin{scope}[shift={(1.65,0)}]
+\coordinate (a) at (-1.5700,1.3600);
+\coordinate (u) at (0.0000,1.3600);
+\coordinate (b) at (-1.5700,0.0000);
+\coordinate (v) at (0.0000,0.0000);
+\coordinate (c) at (-0.5800,0.6800);
+\draw[] (a) to[] (u);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (v);
+\draw[] (u) to[] (c);
+\draw[] (c) to[] (v);
+\draw[] (u) to[bend right=26] (v);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\draw[fill=white] (c) circle[radius=1.45pt];
+\end{scope}
+\node[] at (0.9000,-0.6400) {$G_1$};
+\begin{scope}[shift={(2.38,0)}]
+\coordinate (u) at (0.0000,1.3600);
+\coordinate (d) at (1.2800,1.3600);
+\coordinate (e) at (2.5700,1.3600);
+\coordinate (h) at (2.5700,0.6800);
+\coordinate (f) at (2.5700,0.0000);
+\coordinate (g) at (1.2800,0.0000);
+\coordinate (i) at (0.6400,0.0000);
+\coordinate (v) at (0.0000,0.0000);
+\draw[] (u) to[] (d);
+\draw[] (d) to[] (e);
+\draw[] (e) to[] (h);
+\draw[] (h) to[] (f);
+\draw[] (f) to[] (g);
+\draw[] (g) to[] (i);
+\draw[] (i) to[] (v);
+\draw[] (d) to[] (g);
+\draw[] (u) to[] (f);
+\draw[] (v) to[] (e);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (e) circle[radius=1.45pt];
+\draw[fill=white] (h) circle[radius=1.45pt];
+\draw[fill=white] (f) circle[radius=1.45pt];
+\draw[fill=white] (g) circle[radius=1.45pt];
+\draw[fill=white] (i) circle[radius=1.45pt];
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\end{scope}
+\node[] at (3.6300,-0.6400) {$G_2$};
+\begin{scope}[shift={(6.9,0)}]
+\coordinate (a) at (-1.5700,1.3600);
+\coordinate (u) at (0.0000,1.3600);
+\coordinate (b) at (-1.5700,0.0000);
+\coordinate (v) at (0.0000,0.0000);
+\coordinate (c) at (-0.5800,0.6800);
+\draw[] (a) to[] (u);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (v);
+\draw[] (u) to[] (c);
+\draw[] (c) to[] (v);
+\draw[] (u) to[bend right=26] (v);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[accent,other] (u)-- node[midway,right,inner sep=2pt] {$e$} (v);
+\end{scope}
+\node[] at (6.1500,-0.6400) {$H_1$};
+\begin{scope}[shift={(7.63,0)}]
+\coordinate (u) at (0.0000,1.3600);
+\coordinate (d) at (1.2800,1.3600);
+\coordinate (e) at (2.5700,1.3600);
+\coordinate (h) at (2.5700,0.6800);
+\coordinate (f) at (2.5700,0.0000);
+\coordinate (g) at (1.2800,0.0000);
+\coordinate (i) at (0.6400,0.0000);
+\coordinate (v) at (0.0000,0.0000);
+\draw[] (u) to[] (d);
+\draw[] (d) to[] (e);
+\draw[] (e) to[] (h);
+\draw[] (h) to[] (f);
+\draw[] (f) to[] (g);
+\draw[] (g) to[] (i);
+\draw[] (i) to[] (v);
+\draw[] (d) to[] (g);
+\draw[] (u) to[] (f);
+\draw[] (v) to[] (e);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (e) circle[radius=1.45pt];
+\draw[fill=white] (h) circle[radius=1.45pt];
+\draw[fill=white] (f) circle[radius=1.45pt];
+\draw[fill=white] (g) circle[radius=1.45pt];
+\draw[fill=white] (i) circle[radius=1.45pt];
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\draw[accent,other] (u)-- node[midway,right,inner sep=2pt] {$e$} (v);
+\end{scope}
+\node[] at (8.8800,-0.6400) {$H_2$};
+
+\end{tikzpicture}
+\end{document}

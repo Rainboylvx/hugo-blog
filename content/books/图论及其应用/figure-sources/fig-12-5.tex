@@ -1,0 +1,64 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (1.4850,-2.9700)--(2.6082,-1.9035)--(3.6450,-0.9180);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (3.6450,-0.9180)--(4.7682,-1.9845)--(5.8050,-2.9700);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (1.4850,-2.9700)--(2.6082,-4.0365)--(3.6450,-5.0220);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (3.6450,-5.0220)--(3.6450,-2.8890)--(3.6450,-0.9180);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (3.6450,-5.0220)--(4.7682,-3.9555)--(5.8050,-2.9700);
+\draw[draw=ink,fill=white,line width=0.8pt] (1.4850,-2.9700) circle[radius=0.0972];
+\draw[draw=ink,fill=white,line width=0.8pt] (3.6450,-0.9180) circle[radius=0.0972];
+\draw[draw=ink,fill=white,line width=0.8pt] (3.6450,-5.0220) circle[radius=0.0972];
+\draw[draw=ink,fill=white,line width=0.8pt] (5.8050,-2.9700) circle[radius=0.0972];
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (2.2788,-1.7307) {$a$};
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (5.0112,-1.7307) {$b$};
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (2.2788,-4.2093) {$c$};
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (3.3210,-2.9700) {$d$};
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (5.0112,-4.2093) {$e$};
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (1.1070,-2.9700) {$x$};
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (3.6450,-0.5130) {$u$};
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (3.6450,-5.4540) {$v$};
+\node[inner sep=0pt,font=\fontsize{9.50}{10.50}\selectfont] at (6.1830,-2.9700) {$y$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (3.6450,-5.8860) {$(a)$};
+\draw[draw=ink,fill=none,line width=0.65pt] (7.9110,-1.9440)--(11.9070,-1.9440) (7.9110,-1.9440)--(7.9110,-5.1300);
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (8.3430,-1.5660) {$a$};
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (9.0990,-1.5660) {$b$};
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (9.8550,-1.5660) {$c$};
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (10.6110,-1.5660) {$d$};
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (11.3670,-1.5660) {$e$};
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (7.5870,-2.3220) {$x$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (8.3430,-2.3220) {$1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.0990,-2.3220) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.8550,-2.3220) {$1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (10.6110,-2.3220) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (11.3670,-2.3220) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (7.5870,-3.0780) {$u$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (8.3430,-3.0780) {$-1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.0990,-3.0780) {$1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.8550,-3.0780) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (10.6110,-3.0780) {$-1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (11.3670,-3.0780) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (7.5870,-3.8340) {$v$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (8.3430,-3.8340) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.0990,-3.8340) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.8550,-3.8340) {$-1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (10.6110,-3.8340) {$1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (11.3670,-3.8340) {$1$};
+\node[inner sep=0pt,font=\fontsize{8.91}{9.91}\selectfont] at (7.5870,-4.5900) {$y$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (8.3430,-4.5900) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.0990,-4.5900) {$-1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.8550,-4.5900) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (10.6110,-4.5900) {$0$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (11.3670,-4.5900) {$-1$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (9.8550,-5.8860) {$(b)$};
+
+\end{tikzpicture}
+\end{document}

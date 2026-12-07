@@ -1,0 +1,33 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+
+\node[process] (in) at (0,0) {输入网络及初始可行流 $f$};
+\node[process] (reset) at (0,-1) {$L=\{x\}$，$S=\varnothing$，$\ell(x)=\infty$};
+\node[question] (find) at (0,-2.3) {$L\setminus S\ne\varnothing$？};
+\node[process] (done) at (4,-2.3) {输出最大流 $f$};
+\node[process] (scan) at (0,-3.62) {扫描 $u\in L\setminus S$，\quad $L\gets L\cup L(u)$};
+\node[question] (hit) at (0,-4.96) {$y\in L$？};
+\node[process] (augment) at (-4.28,-4.96) {沿可增路修正 $f$};
+\node[process] (seen) at (3.95,-4.96) {$S\gets S\cup\{u\}$};
+\draw[flow] (in)--(reset);
+\draw[flow] (reset)--(find);
+\draw[flow] (find.east)--node[above]{否}(done.west);
+\draw[flow] (find)--node[right]{是}(scan);
+\draw[flow] (scan)--(hit);
+\draw[flow] (hit.west)--node[above]{是}(augment.east);
+\draw[flow] (hit.east)--node[above]{否}(seen.west);
+\draw[flow] (augment.north) |- (reset.west);
+\draw[flow] (seen.south) -- ++(0,-.34) -- ++(1.52,0) |- (1.91,-1.58) -- (.72,-1.58) |- (find.north east);
+
+\end{tikzpicture}
+\end{document}

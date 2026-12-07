@@ -1,0 +1,21 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[fill=accent!9] (-2.3,.54) .. controls (-2.54,1.4) and (-1.83,1.02) .. (-1.36,1.19) .. controls (-.98,1.25) and (-.59,1.9) .. (-.32,1.37) .. controls (-.1,1.1) and (-.36,.53) .. (.05,.61) .. controls (.38,.67) and (1.05,1.56) .. (1.58,1.03) .. controls (2.05,.55) and (.65,.54) .. (.86,.1) .. controls (1.25,-.33) and (1.13,-.63) .. (.48,-.7) .. controls (-.5,-.83) and (-2.04,.02) .. cycle;
+\draw[match] (-.45,-.02) .. controls (-.23,.61) and (.25,-.36) .. (.44,.31) .. controls (.54,1.12) and (1.04,.95) .. (1.57,.52) .. controls (1.89,.18) and (2.14,.16) .. (2.62,.14);
+\draw[fill=accent] (-.45,-.02) circle[radius=1.65pt];
+\draw[fill=accent] (2.62,.14) circle[radius=1.65pt];
+\node[] at (-1.0500,0.3700) {$\operatorname{int}J$};
+\node[] at (1.7500,-0.3100) {$\operatorname{ext}J$};
+\node[] at (-1.8200,1.3500) {$J$};
+
+\end{tikzpicture}
+\end{document}

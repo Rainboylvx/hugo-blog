@@ -1,0 +1,49 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (a) at (-1.4500,0.0000);
+\coordinate (b) at (1.4500,0.0000);
+\coordinate (c) at (0.0000,2.5000);
+\coordinate (h) at (0.0000,0.8300);
+\coordinate (ab1) at (-0.4833,0.0000);
+\coordinate (ab2) at (0.4833,0.0000);
+\coordinate (bc1) at (1.0875,0.6250);
+\coordinate (bc2) at (0.7250,1.2500);
+\coordinate (bc3) at (0.3625,1.8750);
+\coordinate (ca1) at (-0.7250,1.2500);
+\coordinate (ah1) at (-0.7250,0.4150);
+\draw[] (a) to[] (ab1);
+\draw[] (ab1) to[] (ab2);
+\draw[] (ab2) to[] (b);
+\draw[] (b) to[] (bc1);
+\draw[] (bc1) to[] (bc2);
+\draw[] (bc2) to[] (bc3);
+\draw[] (bc3) to[] (c);
+\draw[] (c) to[] (ca1);
+\draw[] (ca1) to[] (a);
+\draw[] (a) to[] (ah1);
+\draw[] (ah1) to[] (h);
+\draw[] (b) to[] (h);
+\draw[] (c) to[] (h);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (h) circle[radius=1.45pt];
+\draw[fill=white] (ab1) circle[radius=1.45pt];
+\draw[fill=white] (ab2) circle[radius=1.45pt];
+\draw[fill=white] (bc1) circle[radius=1.45pt];
+\draw[fill=white] (bc2) circle[radius=1.45pt];
+\draw[fill=white] (bc3) circle[radius=1.45pt];
+\draw[fill=white] (ca1) circle[radius=1.45pt];
+\draw[fill=white] (ah1) circle[radius=1.45pt];
+
+\end{tikzpicture}
+\end{document}

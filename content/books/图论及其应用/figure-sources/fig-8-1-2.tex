@@ -1,0 +1,83 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(0,0)}]
+\draw[] (0,0) circle[radius=1.25];
+\coordinate (v0) at (0.0000,1.2500);
+\coordinate (v1) at (1.0825,0.6250);
+\coordinate (v2) at (1.0825,-0.6250);
+\coordinate (v3) at (0.0000,-1.2500);
+\coordinate (v4) at (-1.0825,-0.6250);
+\coordinate (v5) at (-1.0825,0.6250);
+\coordinate (hub) at (0.0000,0.0000);
+\draw[] (v0) to[] (hub);
+\draw[] (v1) to[] (hub);
+\draw[] (v2) to[] (hub);
+\draw[] (v3) to[] (hub);
+\draw[] (v4) to[] (hub);
+\draw[] (v5) to[] (hub);
+\draw[fill=ink] (v0) circle[radius=1.55pt];
+\draw[fill=white] (v1) circle[radius=1.55pt];
+\draw[fill=ink] (v2) circle[radius=1.55pt];
+\draw[fill=white] (v3) circle[radius=1.55pt];
+\draw[fill=ink] (v4) circle[radius=1.55pt];
+\draw[fill=white] (v5) circle[radius=1.55pt];
+\node[regular polygon,regular polygon sides=3,draw,fill=accent,inner sep=0pt,minimum size=6pt] at (hub) {};
+\end{scope}
+\begin{scope}[shift={(3.2,0)}]
+\coordinate (v0) at (0.0000,1.4500);
+\coordinate (v1) at (1.3790,0.4481);
+\coordinate (v2) at (0.8523,-1.1731);
+\coordinate (v3) at (-0.8523,-1.1731);
+\coordinate (v4) at (-1.3790,0.4481);
+\coordinate (u0) at (0.0000,0.6815);
+\coordinate (u1) at (0.6481,0.2106);
+\coordinate (u2) at (0.4006,-0.5513);
+\coordinate (u3) at (-0.4006,-0.5513);
+\coordinate (u4) at (-0.6481,0.2106);
+\coordinate (hub) at (0.0000,0.0000);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v0);
+\draw[] (u0) to[] (v4);
+\draw[] (u0) to[] (v1);
+\draw[] (u1) to[] (v0);
+\draw[] (u1) to[] (v2);
+\draw[] (u2) to[] (v1);
+\draw[] (u2) to[] (v3);
+\draw[] (u3) to[] (v2);
+\draw[] (u3) to[] (v4);
+\draw[] (u4) to[] (v3);
+\draw[] (u4) to[] (v0);
+\draw[] (u0) to[] (hub);
+\draw[] (u1) to[] (hub);
+\draw[] (u2) to[] (hub);
+\draw[] (u3) to[] (hub);
+\draw[] (u4) to[] (hub);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (u0) circle[radius=1.45pt];
+\draw[fill=white] (u1) circle[radius=1.45pt];
+\draw[fill=white] (u2) circle[radius=1.45pt];
+\draw[fill=white] (u3) circle[radius=1.45pt];
+\draw[fill=white] (u4) circle[radius=1.45pt];
+\draw[fill=white] (hub) circle[radius=1.45pt];
+\end{scope}
+\node[] at (0.0000,-1.6500) {8.1};
+\node[] at (3.2000,-1.6500) {8.2};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,36 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\node[process,align=center] (start) at (0.0000,0.0000) {取一个圈 $G_1$ 并画出 $\widetilde G_1$，令 $i=1$};
+\node[question,align=center] (done) at (0.0000,-1.4200) {$E(G)\setminus E(G_i)=\varnothing$？};
+\node[process,align=center] (yes) at (4.6600,-1.4200) {输出平面嵌入 $\widetilde G_i$};
+\node[process,align=center] (faces) at (0.0000,-2.9000) {求每座桥的可用面集 $F(B,\widetilde G_i)$};
+\node[question,align=center] (empty) at (0.0000,-4.3700) {有桥的可用面集为空？};
+\node[process,align=center] (no) at (4.6600,-4.3700) {$G_i\cup B$ 是非平面子图};
+\node[question,align=center] (unique) at (0.0000,-6.4600) {有桥恰有一个可用面？};
+\node[process,align=center] (choose) at (0.0000,-8.2600) {任选一对 $B,f$，使 $f\in F(B,\widetilde G_i)$};
+\node[process,align=center] (use) at (-4.7000,-6.4600) {取该桥 $B$ 和唯一可用面 $f$};
+\node[process,align=center] (ear) at (-4.7000,-3.6800) {在 $B$ 中取一条耳 $P_i$，画入 $f$\\$G_{i+1}\gets G_i\cup P_i,\quad i\gets i+1$};
+\draw[flow] (start)--(done);
+\draw[flow] (done)--node[above]{是}(yes);
+\draw[flow] (done)--node[right]{否}(faces);
+\draw[flow] (faces)--(empty);
+\draw[flow] (empty)--node[above]{是}(no);
+\draw[flow] (empty)--node[right]{否}(unique);
+\draw[flow] (unique)--node[above]{是}(use);
+\draw[flow] (unique)--node[right]{否}(choose);
+\draw[flow] (use)--(ear);
+\draw[flow] (choose.west)--(-7.24,-8.26)|-(ear.west);
+\draw[flow] (ear.north)|-(done.west);
+
+\end{tikzpicture}
+\end{document}

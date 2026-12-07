@@ -1,0 +1,69 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[] (0,0) circle[radius=1.37];
+\coordinate (u) at (0.0000,1.3700);
+\coordinate (v) at (-0.0000,-1.3700);
+\coordinate (x) at (-1.3700,0.0000);
+\coordinate (y) at (1.3700,0.0000);
+\coordinate (z) at (-0.3700,0.0000);
+\draw[] (u)--(v);
+\draw[] (x) .. controls (-1.63,-2.30) and (1.63,-2.30) .. (y);
+\draw[match] (u) .. controls (-.59,1.05) and (-.28,.51) .. (z) .. controls (-.52,-.5) and (-.31,-.95) .. (v);
+\draw[other] (x) .. controls (-.92,.28) and (-.77,-.25) .. (z) .. controls (.22,-.03) and (.57,.22) .. (y);
+\draw[fill=white] (u) circle[radius=1.55pt];
+\draw[fill=white] (v) circle[radius=1.55pt];
+\draw[fill=white] (x) circle[radius=1.55pt];
+\draw[fill=white] (y) circle[radius=1.55pt];
+\draw[fill=white] (z) circle[radius=1.55pt];
+\node[inner sep=1pt] at (0.0000,1.5755) {$u$};
+\node[inner sep=1pt] at (-0.0000,-1.5755) {$v$};
+\node[inner sep=1pt] at (-1.5755,0.0000) {$x$};
+\node[inner sep=1pt] at (1.5755,0.0000) {$y$};
+\node[] at (-0.6200,0.7100) {$P$};
+\node[] at (0.6900,0.1600) {$Q$};
+\node[] at (-0.5500,-0.2000) {$z$};
+\node[] at (0.0000,-2.0800) {9.21};
+\begin{scope}[shift={(3.75,0)}]
+\coordinate (u) at (0.0000,1.3700);
+\coordinate (v) at (-0.0000,-1.3700);
+\coordinate (x) at (-1.3700,0.0000);
+\coordinate (y) at (1.3700,0.0000);
+\coordinate (j) at (-0.6900,0.0000);
+\coordinate (k) at (0.7200,0.0000);
+\draw[gray!60,other] (0,0) circle[radius=1.37];
+\draw[match] (x) arc[start angle=180,end angle=270,radius=1.37];
+\draw[match] (y) arc[start angle=0,end angle=90,radius=1.37];
+\draw[match] (u)--(v);
+\draw[match] (x) .. controls (-1.63,-2.30) and (1.63,-2.30) .. (y);
+\draw[match] (u) .. controls (-.28,.85) and (-.63,.7) .. (j);
+\draw[match] (v) .. controls (.44,-.91) and (.72,-.59) .. (k);
+\draw[match] (x) .. controls (-1.2,-.16) and (-.9,-.11) .. (j) .. controls (-.31,.13) and (.31,-.17) .. (k) .. controls (.96,.13) and (1.08,-.11) .. (y);
+\draw[fill=white] (u) circle[radius=1.55pt];
+\draw[fill=white] (v) circle[radius=1.55pt];
+\draw[fill=white] (x) circle[radius=1.55pt];
+\draw[fill=white] (y) circle[radius=1.55pt];
+\draw[fill=white] (j) circle[radius=1.55pt];
+\draw[fill=white] (k) circle[radius=1.55pt];
+\node[inner sep=1pt] at (0.0000,1.5755) {$u$};
+\node[inner sep=1pt] at (-0.0000,-1.5755) {$v$};
+\node[inner sep=1pt] at (-1.5755,0.0000) {$x$};
+\node[inner sep=1pt] at (1.5755,0.0000) {$y$};
+\node[] at (-0.5500,0.7100) {$P_1$};
+\node[] at (0.6800,-0.5900) {$P_2$};
+\node[] at (0.2600,0.2100) {$Q$};
+\node[] at (-0.8200,-0.2300) {$u'$};
+\node[] at (0.8100,0.2100) {$v'$};
+\node[] at (0.0000,-2.0800) {9.22};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

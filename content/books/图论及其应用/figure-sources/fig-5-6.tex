@@ -1,0 +1,43 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[rounded corners=10pt] (.68,-2.55) rectangle (4.48,-1.68);
+\node[] at (4.1600,-2.1200) {$S$};
+\draw[match] (0,-.23)--(1.05,-2.09);
+\draw[match] (1.35,-.23)--(1.55,-2.09);
+\draw[match] (2.85,-.23)--(2.6,-2.09);
+\draw (0,0) circle[radius=.48];
+\draw[fill=white] (0,-.24) circle[radius=1.35pt];\draw[fill=white] (1.05,-2.09) circle[radius=1.35pt];
+\node[] at (0.0000,0.2000) {$G_1$};
+\node[] at (0.1600,-0.1800) {$u_1$};
+\node[] at (1.0500,-2.3200) {$v_1$};
+\draw (1.35,0) circle[radius=.48];
+\draw[fill=white] (1.35,-.24) circle[radius=1.35pt];\draw[fill=white] (1.55,-2.09) circle[radius=1.35pt];
+\node[] at (1.3500,0.2000) {$G_2$};
+\node[] at (1.5100,-0.1800) {$u_2$};
+\node[] at (1.5500,-2.3200) {$v_2$};
+\draw (2.85,0) circle[radius=.48];
+\draw[fill=white] (2.85,-.24) circle[radius=1.35pt];\draw[fill=white] (2.6,-2.09) circle[radius=1.35pt];
+\node[] at (2.8500,0.2000) {$G_h$};
+\node[] at (3.0100,-0.1800) {$u_h$};
+\node[] at (2.6000,-2.3200) {$v_h$};
+\draw (4.33,0) circle[radius=.48];
+\draw (5.83,0) circle[radius=.48];
+\node[] at (2.1500,0.0000) {$\cdots$};
+\node[] at (5.0800,0.0000) {$\cdots$};
+\node[] at (2.0500,-2.0800) {$\cdots$};
+\draw[dotted] (3.05,-2.09)--(3.79,-2.09);\fill (3.05,-2.09) circle[radius=1pt];\fill (3.79,-2.09) circle[radius=1pt];
+\draw[decorate,decoration={brace,amplitude=4pt}] (-0.48,0.63)--node[above=5pt] {$G - S$: 奇分支} (3.33,0.63);
+\draw[decorate,decoration={brace,amplitude=4pt}] (3.85,0.63)--node[above=5pt] {$G - S$: 偶分支} (6.31,0.63);
+
+\end{tikzpicture}
+\end{document}

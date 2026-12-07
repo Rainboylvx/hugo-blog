@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 208" role="img" aria-labelledby="title">
+  <title id="title">相乘取余等价与剩余类乘法代表元无关的两步替换示意</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M0 0L8 4L0 8Z" fill="#106b67"/>
+    </marker>
+    <marker id="arrow-back" viewBox="0 0 8 8" refX="1" refY="4" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M8 0L0 4L8 8Z" fill="#106b67"/>
+    </marker>
+  </defs>
+  <rect x="6" y="6" width="548" height="196" rx="12" fill="#fcfaf5" stroke="#e4dfd2" stroke-width="1"/>
+  <text x="280" y="34" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="600" fill="#50676d">模 m 圆周走圈模型：换步长与换次数的两步替换</text>
+
+  <!-- Three state boxes -->
+  <rect x="30" y="68" width="104" height="44" rx="8" fill="#e5f0ec" stroke="#b9d6cd" stroke-width="1.2"/>
+  <text x="82" y="96" text-anchor="middle" font-family="serif" font-size="20" fill="#20363e">[<tspan font-style="italic">ab</tspan>]</text>
+
+  <rect x="228" y="68" width="104" height="44" rx="8" fill="#f7eddd" stroke="#e5cfac" stroke-width="1.2"/>
+  <text x="280" y="96" text-anchor="middle" font-family="serif" font-size="20" fill="#20363e">[<tspan font-style="italic">a&#8242;b</tspan>]</text>
+
+  <rect x="426" y="68" width="104" height="44" rx="8" fill="#e5f0ec" stroke="#b9d6cd" stroke-width="1.2"/>
+  <text x="478" y="96" text-anchor="middle" font-family="serif" font-size="20" fill="#20363e">[<tspan font-style="italic">a&#8242;b&#8242;</tspan>]</text>
+
+  <!-- Bidirectional arrows -->
+  <line x1="143" y1="90" x2="219" y2="90" stroke="#106b67" stroke-width="1.8" marker-start="url(#arrow-back)" marker-end="url(#arrow)"/>
+  <text x="181" y="75" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#106b67">1. 换步长</text>
+  <text x="181" y="114" text-anchor="middle" font-family="serif" font-size="14" fill="#20363e"><tspan font-style="italic">a</tspan> ≡ <tspan font-style="italic">a&#8242;</tspan></text>
+
+  <line x1="341" y1="90" x2="417" y2="90" stroke="#106b67" stroke-width="1.8" marker-start="url(#arrow-back)" marker-end="url(#arrow)"/>
+  <text x="379" y="75" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#106b67">2. 换次数</text>
+  <text x="379" y="114" text-anchor="middle" font-family="serif" font-size="14" fill="#20363e"><tspan font-style="italic">b</tspan> ≡ <tspan font-style="italic">b&#8242;</tspan></text>
+
+  <!-- Action descriptions -->
+  <g text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" fill="#50676d">
+    <text x="82" y="138">每次走 <tspan font-family="serif" font-style="italic">a</tspan> 步</text>
+    <text x="82" y="157">连续走 <tspan font-family="serif" font-style="italic">b</tspan> 次</text>
+
+    <text x="280" y="138">每次走 <tspan font-family="serif" font-style="italic">a&#8242;</tspan> 步</text>
+    <text x="280" y="157">连续走 <tspan font-family="serif" font-style="italic">b</tspan> 次</text>
+
+    <text x="478" y="138">每次走 <tspan font-family="serif" font-style="italic">a&#8242;</tspan> 步</text>
+    <text x="478" y="157">连续走 <tspan font-family="serif" font-style="italic">b&#8242;</tspan> 次</text>
+  </g>
+
+  <!-- Bottom note -->
+  <text x="280" y="186" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" fill="#50676d">每走 <tspan font-family="serif" font-style="italic">m</tspan> 次 <tspan font-family="serif" font-style="italic">a&#8242;</tspan> 步总位移为 <tspan font-family="serif" font-style="italic">ma&#8242;</tspan>（恰好 <tspan font-family="serif" font-style="italic">a&#8242;</tspan> 个整圈），故次数差整数倍 <tspan font-family="serif" font-style="italic">m</tspan> 落点不变</text>
+</svg>

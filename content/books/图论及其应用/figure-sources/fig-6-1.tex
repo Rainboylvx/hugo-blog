@@ -1,0 +1,46 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (l) at (-1.6500,0.0000);
+\coordinate (t) at (0.0000,0.9200);
+\coordinate (m) at (0.0000,0.0000);
+\coordinate (b) at (0.0000,-0.9200);
+\coordinate (r) at (1.6500,0.0000);
+\draw[] (t) to[] (r);
+\draw[other] (b) to[] (r);
+\draw[wave] (b) to[] (l);
+\draw[match] (l) to[] (t);
+\draw[other] (t) to[] (m);
+\draw[wave] (m) to[] (r);
+\draw[] (m) to[] (b);
+\draw[fill=white] (l) circle[radius=1.45pt];
+\draw[fill=white] (t) circle[radius=1.45pt];
+\draw[fill=white] (m) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (r) circle[radius=1.45pt];
+\node[] at (0.9300,0.6200) {$a$};
+\node[] at (0.9300,-0.6200) {$b$};
+\node[] at (-0.9300,-0.6200) {$c$};
+\node[] at (-0.9300,0.6200) {$d$};
+\node[] at (-0.1800,0.4600) {$e$};
+\node[] at (0.8200,0.1400) {$f$};
+\node[] at (-0.1800,-0.4600) {$g$};
+\draw[] (-1.55,-1.37)--(-1.23,-1.37);
+\node[] at (-1.0500,-1.3700) {1};
+\draw[other] (-0.65,-1.37)--(-0.33,-1.37);
+\node[] at (-0.1500,-1.3700) {2};
+\draw[wave] (0.25,-1.37)--(0.5700000000000001,-1.37);
+\node[] at (0.7500,-1.3700) {3};
+\draw[match] (1.1500000000000001,-1.37)--(1.4700000000000002,-1.37);
+\node[] at (1.6500,-1.3700) {4};
+
+\end{tikzpicture}
+\end{document}

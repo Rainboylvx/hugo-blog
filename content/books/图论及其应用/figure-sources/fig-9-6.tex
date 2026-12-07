@@ -1,0 +1,70 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[scale=1.29]
+\coordinate (v1) at (3.4545,2.3545);
+\coordinate (v2) at (4.2727,1.9273);
+\coordinate (v3) at (3.8455,1.1273);
+\coordinate (v4) at (2.5455,1.4091);
+\coordinate (v5) at (1.6364,0.9000);
+\coordinate (v6) at (-0.0273,0.0091);
+\coordinate (v7) at (-0.0273,1.8364);
+\coordinate (v8) at (0.8455,0.9000);
+\draw[] (v4) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v5);
+\draw[] (v5) to[bend left=43] (v6);
+\draw[] (v5) to[] (v6);
+\draw[] (v6) to[] (v7);
+\draw[] (v7) to[] (v5);
+\draw[] (v8) to[] (v5);
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (v1) {$v_1$};
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (v2) {$v_2$};
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v3) {$v_3$};
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v4) {$v_4$};
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (v5) {$v_5$};
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v6) {$v_6$};
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (v7) {$v_7$};
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v8) {$v_8$};
+\draw[] (v8) .. controls (.57,1.31) and (.20,1.43) .. (.18,1.12) .. controls (.16,.83) and (.58,.79) .. (v8);
+\draw[fill=white] (v8) circle[radius=1.55pt];
+\draw[] (v1) .. controls (4.19,3.04) and (4.85,2.60) .. (4.50,1.75) .. controls (4.38,1.36) and (4.11,1.13) .. (v3);
+\node[inner sep=1pt] at (2.8800,1.9300) {$e_1$};
+\node[inner sep=1pt] at (4.6500,2.4000) {$e_2$};
+\node[inner sep=1pt] at (3.9200,2.2300) {$e_3$};
+\node[inner sep=1pt] at (4.2100,1.4900) {$e_4$};
+\node[inner sep=1pt] at (3.2600,1.1200) {$e_5$};
+\node[inner sep=1pt] at (2.0800,1.1700) {$e_6$};
+\node[inner sep=1pt] at (1.3000,-0.1400) {$e_7$};
+\node[inner sep=1pt] at (0.7700,0.4500) {$e_8$};
+\node[inner sep=1pt] at (-0.2000,0.9400) {$e_9$};
+\node[inner sep=1pt] at (0.9400,1.4900) {$e_10$};
+\node[inner sep=1pt] at (1.2300,1.0580) {$e_11$};
+\node[inner sep=1pt] at (0.3100,1.4400) {$e_12$};
+\node[inner sep=1pt] at (1.7800,1.9100) {$f_1$};
+\node[inner sep=1pt] at (3.5000,1.6000) {$f_2$};
+\node[inner sep=1pt] at (4.2500,2.6600) {$f_3$};
+\node[inner sep=1pt] at (1.0800,0.1000) {$f_4$};
+\node[inner sep=1pt] at (0.2800,0.6000) {$f_5$};
+\node[inner sep=1pt] at (0.3500,1.0900) {$f_6$};
+\end{scope}
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,52 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[arc] (-0.5333,0.9621) arc[start angle=119,end angle=89,radius=1.1];
+\draw[] (0.0192,1.0998) arc[start angle=89,end angle=60,radius=1.1];
+\draw[arc] (0.5500,0.9526) arc[start angle=60,end angle=31,radius=1.1];
+\draw[arc] (0.9429,0.5665) arc[start angle=31,end angle=-32,radius=1.1];
+\draw[arc] (0.9329,-0.5829) arc[start angle=-32,end angle=-241,radius=1.1];
+\coordinate (a) at (-0.5333,0.9621);
+\coordinate (b) at (0.0192,1.0998);
+\coordinate (c) at (0.5500,0.9526);
+\coordinate (d) at (0.9429,0.5665);
+\coordinate (e) at (0.9329,-0.5829);
+\coordinate (u) at (2.6300,1.3900);
+\coordinate (v) at (2.6300,-1.3300);
+\coordinate (q) at (2.6300,0.8800);
+\coordinate (r) at (2.6300,0.4300);
+\coordinate (s) at (2.6300,-0.8300);
+\draw[arc] (d) to[] (u);
+\draw[arc] (v) to[] (e);
+\draw[arc] (u) to[] (q);
+\draw[arc] (q) to[] (r);
+\draw[arc] (s) to[] (v);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\node[above left,inner sep=2pt] at (a) {$v_0$};
+\draw[fill=white] (b) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (b) {$v_1$};
+\draw[fill=white] (c) circle[radius=1.45pt];
+\node[above right,inner sep=2pt] at (c) {$v_2$};
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (e) circle[radius=1.45pt];
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (v) {$v$};
+\draw[fill=white] (q) circle[radius=1.45pt];
+\draw[fill=white] (r) circle[radius=1.45pt];
+\draw[fill=white] (s) circle[radius=1.45pt];
+\draw[other] (r)--(s);
+\node[] at (2.9200,-0.1800) {$P$};
+\node[] at (0.0000,0.0000) {$C$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,84 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (x1) at (-3.0400,1.8800);
+\coordinate (x2) at (-3.0400,-1.8800);
+\coordinate (v1) at (-1.1200,1.0000);
+\coordinate (v2) at (1.1200,1.0000);
+\coordinate (v3) at (1.1200,-1.0000);
+\coordinate (v4) at (-1.1200,-1.0000);
+\coordinate (v5) at (0.0000,0.0000);
+\coordinate (y1) at (3.0400,1.8800);
+\coordinate (y2) at (3.0400,0.0000);
+\coordinate (y3) at (3.0400,-1.8800);
+\draw[arc] (x1) to[bend left=0] (v1);
+\node[fill=white,inner sep=.8pt] at (-2.1979,1.7910) {$7$};
+\draw[arc] (x1) to[bend left=19] (v2);
+\node[fill=white,inner sep=.8pt] at (-1.3197,2.2050) {$18$};
+\draw[arc] (x1) to[bend left=0] (v4);
+\node[fill=white,inner sep=.8pt] at (-2.5351,0.6358) {$5$};
+\draw[arc] (x2) to[bend left=0] (v1);
+\node[fill=white,inner sep=.8pt] at (-2.5351,-0.6358) {$8$};
+\draw[arc] (x2) to[bend left=0] (v4);
+\node[fill=white,inner sep=.8pt] at (-2.4229,-1.3002) {$2$};
+\draw[arc] (x2) to[bend left=-18] (v3);
+\node[fill=white,inner sep=.8pt] at (-1.3800,-1.9200) {$6$};
+\draw[arc] (v1) to[bend left=17] (y1);
+\node[fill=white,inner sep=.8pt] at (0.3301,1.9522) {$4$};
+\draw[arc] (v2) to[bend left=0] (y1);
+\node[fill=white,inner sep=.8pt] at (1.9621,1.0890) {$2$};
+\draw[arc] (v2) to[bend left=0] (y2);
+\node[fill=white,inner sep=.8pt] at (1.9743,0.8595) {$7$};
+\draw[arc] (v3) to[bend left=0] (y2);
+\node[fill=white,inner sep=.8pt] at (2.1089,-0.1805) {$12$};
+\draw[arc] (v3) to[bend left=0] (y3);
+\node[fill=white,inner sep=.8pt] at (1.9621,-1.0890) {$15$};
+\draw[arc] (v4) to[bend left=-18] (y3);
+\node[fill=white,inner sep=.8pt] at (0.3816,-1.7088) {$4$};
+\draw[arc] (v2) to[bend left=0] (v1);
+\node[fill=white,inner sep=.8pt] at (0.2688,1.2700) {$19$};
+\draw[arc] (v1) to[bend left=0] (v4);
+\node[fill=white,inner sep=.8pt] at (-1.3900,0.2400) {$22$};
+\draw[arc] (v1) to[bend left=0] (v5);
+\node[fill=white,inner sep=.8pt] at (-0.5146,0.8214) {$3$};
+\draw[arc] (v4) to[bend left=0] (v5);
+\node[fill=white,inner sep=.8pt] at (-0.5146,-0.8214) {$24$};
+\draw[arc] (v5) to[bend left=0] (v2);
+\node[fill=white,inner sep=.8pt] at (0.2458,0.5814) {$7$};
+\draw[arc] (v5) to[bend left=0] (v3);
+\node[fill=white,inner sep=.8pt] at (0.6054,-0.1786) {$16$};
+\draw[arc] (v3) to[bend left=0] (v2);
+\node[fill=white,inner sep=.8pt] at (1.3900,-0.2400) {$13$};
+\draw[arc] (v3) to[bend left=0] (v4);
+\node[fill=white,inner sep=.8pt] at (0.2688,-1.2700) {$24$};
+\draw[fill=white] (x1) circle[radius=1.55pt];
+\draw[fill=white] (x2) circle[radius=1.55pt];
+\draw[fill=white] (v1) circle[radius=1.55pt];
+\draw[fill=white] (v2) circle[radius=1.55pt];
+\draw[fill=white] (v3) circle[radius=1.55pt];
+\draw[fill=white] (v4) circle[radius=1.55pt];
+\draw[fill=white] (v5) circle[radius=1.55pt];
+\draw[fill=white] (y1) circle[radius=1.55pt];
+\draw[fill=white] (y2) circle[radius=1.55pt];
+\draw[fill=white] (y3) circle[radius=1.55pt];
+\node[left,inner sep=1.8pt] at (x1) {$x_1$};
+\node[left,inner sep=1.8pt] at (x2) {$x_2$};
+\node[above,inner sep=1.8pt] at (v1) {$v_1$};
+\node[above,inner sep=1.8pt] at (v2) {$v_2$};
+\node[below,inner sep=1.8pt] at (v3) {$v_3$};
+\node[below,inner sep=1.8pt] at (v4) {$v_4$};
+\node[below,inner sep=1.8pt] at (v5) {$v_5$};
+\node[right,inner sep=1.8pt] at (y1) {$y_1$};
+\node[right,inner sep=1.8pt] at (y2) {$y_2$};
+\node[right,inner sep=1.8pt] at (y3) {$y_3$};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,89 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (x) at (-0.7200,0.0000);
+\coordinate (u) at (0.0000,0.8600);
+\coordinate (v) at (1.6400,0.8600);
+\coordinate (w) at (0.0000,-0.8600);
+\coordinate (z) at (1.6400,-0.8600);
+\coordinate (y) at (2.3600,0.0000);
+\draw[arc] (x) to[bend left=0] (u);
+\draw[arc] (x) to[bend left=0] (w);
+\draw[arc] (u) to[bend left=0] (v);
+\draw[arc] (u) to[bend left=0] (w);
+\draw[arc] (v) to[bend left=0] (z);
+\draw[arc] (w) to[bend left=0] (z);
+\draw[arc] (u) to[bend left=20] (z);
+\draw[arc] (z) to[bend left=20] (u);
+\draw[arc] (v) to[bend left=0] (y);
+\draw[arc] (z) to[bend left=0] (y);
+\draw[fill=white] (x) circle[radius=1.55pt];
+\draw[fill=white] (u) circle[radius=1.55pt];
+\draw[fill=white] (v) circle[radius=1.55pt];
+\draw[fill=white] (w) circle[radius=1.55pt];
+\draw[fill=white] (z) circle[radius=1.55pt];
+\draw[fill=white] (y) circle[radius=1.55pt];
+\node[below,inner sep=1.8pt] at (x) {$x$};
+\node[above,inner sep=1.8pt] at (u) {$u$};
+\node[above,inner sep=1.8pt] at (v) {$v$};
+\node[below,inner sep=1.8pt] at (w) {$w$};
+\node[below,inner sep=1.8pt] at (z) {$z$};
+\node[below,inner sep=1.8pt] at (y) {$y$};
+\draw[flow] (2.8200,0.0000)--(3.4900,0.0000);
+\begin{scope}[shift={(4.57,0)}]
+\coordinate (x) at (-0.7200,0.0000);
+\coordinate (y) at (3.0000,0.0000);
+\coordinate (ui) at (0.0000,0.8600);
+\coordinate (uo) at (0.4600,0.8600);
+\coordinate (vi) at (2.0800,0.8600);
+\coordinate (vo) at (2.5400,0.8600);
+\coordinate (wi) at (0.0000,-0.8600);
+\coordinate (wo) at (0.4600,-0.8600);
+\coordinate (zi) at (2.0800,-0.8600);
+\coordinate (zo) at (2.5400,-0.8600);
+\draw[arc] (x) to[bend left=0] (ui);
+\draw[arc] (x) to[bend left=0] (wi);
+\draw[arc] (uo) to[bend left=0] (vi);
+\draw[arc] (uo) to[bend left=0] (wi);
+\draw[arc] (vo) to[bend left=0] (zi);
+\draw[arc] (wo) to[bend left=0] (zi);
+\draw[arc] (uo) to[bend left=0] (zi);
+\draw[arc] (zo) to[bend left=0] (ui);
+\draw[arc] (vo) to[bend left=0] (y);
+\draw[arc] (zo) to[bend left=0] (y);
+\draw[arc,match] (ui) to[bend left=0] (uo);
+\draw[arc,match] (vi) to[bend left=0] (vo);
+\draw[arc,match] (wi) to[bend left=0] (wo);
+\draw[arc,match] (zi) to[bend left=0] (zo);
+\draw[fill=white] (x) circle[radius=1.55pt];
+\draw[fill=white] (y) circle[radius=1.55pt];
+\draw[fill=white] (ui) circle[radius=1.55pt];
+\draw[fill=white] (uo) circle[radius=1.55pt];
+\draw[fill=white] (vi) circle[radius=1.55pt];
+\draw[fill=white] (vo) circle[radius=1.55pt];
+\draw[fill=white] (wi) circle[radius=1.55pt];
+\draw[fill=white] (wo) circle[radius=1.55pt];
+\draw[fill=white] (zi) circle[radius=1.55pt];
+\draw[fill=white] (zo) circle[radius=1.55pt];
+\node[below,inner sep=1.8pt] at (x) {$x$};
+\node[below,inner sep=1.8pt] at (y) {$y$};
+\node[above,inner sep=1.8pt] at (ui) {$u'$};
+\node[above,inner sep=1.8pt] at (uo) {$u''$};
+\node[above,inner sep=1.8pt] at (vi) {$v'$};
+\node[above,inner sep=1.8pt] at (vo) {$v''$};
+\node[below,inner sep=1.8pt] at (wi) {$w'$};
+\node[below,inner sep=1.8pt] at (wo) {$w''$};
+\node[below,inner sep=1.8pt] at (zi) {$z'$};
+\node[below,inner sep=1.8pt] at (zo) {$z''$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

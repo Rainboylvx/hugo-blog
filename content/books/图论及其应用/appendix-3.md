@@ -45,14 +45,16 @@ $$
 | $(3,8)$ | Tutte–Coxeter 图 | 30 |
 | $(4,5)$ | Robertson 图 | 19 |
 | $(4,6)$ | 三阶射影平面的点–线关联图 | 26 |
-| $(5,5)$ | Robertson–Wegner 图 | 30 |
+| $(5,5)$ | Wong 图、Robertson–Wegner 图 | 30 |
 | $(7,5)$ | Hoffman–Singleton 图 | 50 |
 
 ![四个三正则笼图](./images/fig-appendix-iii-cages-3.svg)
 
 ![四正则的围长 5 与围长 6 笼图](./images/fig-appendix-iii-cages-4.svg)
 
-![Robertson–Wegner 图](./images/fig-appendix-iii-robertson-wegner.svg)
+原书标作 Robertson–Wegner 图的插图实际画的是 Wong 图。两图都是 30 点的 $(5,5)$ 笼图，重绘图将它们并列。见 [MathWorld 的勘误说明](https://mathworld.wolfram.com/Robertson-WegnerGraph.html)。
+
+![原书插图中的 Wong 图与 Robertson–Wegner 图](./images/fig-appendix-iii-robertson-wegner.svg)
 
 Hoffman–Singleton 图由十个五圈组成，分为 $P_0,\ldots,P_4$ 和 $Q_0,\ldots,Q_4$。用模 5 编号，$P_j$ 内按相差 $1$ 连边，$Q_k$ 内按相差 $2$ 连边。将 $P_j$ 中的点 $i$ 连到 $Q_k$ 中的点 $i+jk$。每个点有两个同圈邻点和五个异组邻点。两组之间任意两个指定五圈间是一组对集，且模 5 方程 $i+jk=i'+j'k$ 在 $j\ne j'$ 时至多有一个解。这排除了四条边都跨组的四圈；两条跨组边构成的短圈也被两组五圈采用不同的邻接差排除。因此围长为 5，50 点恰取到 (III.1) 的下界。
 

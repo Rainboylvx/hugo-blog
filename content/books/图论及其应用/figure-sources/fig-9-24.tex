@@ -1,0 +1,35 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (a) at (0.0000,1.4800);
+\coordinate (b) at (-1.2817,-0.7400);
+\coordinate (c) at (1.2817,-0.7400);
+\coordinate (v) at (0.0000,0.0000);
+\draw[] (v) to[] (a);
+\draw[] (v) to[] (b);
+\draw[] (v) to[] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\node[] at (-0.7500,0.4600) {$c_k$};
+\node[] at (0.7500,0.4600) {$c_i$};
+\node[] at (0.0000,-0.7200) {$c_j$};
+\draw[flow,accent] (-.61,1.21) to[bend right=17] (0,.79);
+\node[] at (-0.7900,1.3900) {$c_k+c_i$};
+\draw[flow,accent] (-1.11,-.18) to[bend left=18] (-.66,-.38);
+\node[] at (-1.3200,0.0200) {$c_j+c_k$};
+\draw[flow,accent] (1.12,-.18) to[bend right=18] (.66,-.38);
+\node[] at (1.3300,0.0200) {$c_i+c_j$};
+
+\end{tikzpicture}
+\end{document}

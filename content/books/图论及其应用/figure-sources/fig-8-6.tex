@@ -1,0 +1,61 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(0.0,0)}]
+\draw[] (0,0) circle[radius=1.22];
+\coordinate (x) at (0.1063,1.2154);
+\coordinate (y) at (0.3158,-1.1784);
+\coordinate (a) at (-1.0566,-0.6100);
+\coordinate (b) at (1.0566,0.6100);
+\coordinate (w) at (0.2200,0.0400);
+\draw[fill=white] (x) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (x) {$x$};
+\draw[fill=white] (y) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (y) {$y$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (w) circle[radius=1.45pt];
+\draw[] (a) .. controls (-.76,-.02) and (-.18,-.09) .. (w) .. controls (.57,.15) and (.89,.36) .. (b);
+\draw[match] (x) .. controls (.38,.75) and (.35,.39) .. (w);
+\draw[match] (w) .. controls (-.12,-.47) and (-.08,-.85) .. (y);
+\draw[fill=white] (w) circle[radius=1.55pt];
+\node[] at (-0.9600,0.7300) {$C$};
+\node[] at (-0.5500,0.0200) {$Q$};
+\node[] at (0.4600,0.6700) {$P$};
+\node[] at (0.0000,-1.6200) {(a)};
+\end{scope}
+\begin{scope}[shift={(3.25,0)}]
+\draw[] (0,0) circle[radius=1.22];
+\coordinate (x) at (0.1063,1.2154);
+\coordinate (y) at (0.3158,-1.1784);
+\coordinate (a) at (-1.0566,-0.6100);
+\coordinate (b) at (1.0566,0.6100);
+\coordinate (w) at (0.2200,0.0400);
+\draw[fill=white] (x) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (x) {$x$};
+\draw[fill=white] (y) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (y) {$y$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (w) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (w) {$w$};
+\draw[] (a) .. controls (-.76,-.02) and (-.18,-.09) .. (w) .. controls (.57,.15) and (.89,.36) .. (b);
+\draw[match] (x) .. controls (.38,.75) and (.35,.39) .. (w);
+\draw[other] (w) .. controls (-.12,-.47) and (-.08,-.85) .. (y);
+\draw[fill=white] (w) circle[radius=1.55pt];
+\node[] at (-0.9600,0.7300) {$C$};
+\node[] at (-0.5500,0.0200) {$Q$};
+\node[] at (0.4600,0.6700) {$P'$};
+\node[] at (0.0000,-1.6200) {(b)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

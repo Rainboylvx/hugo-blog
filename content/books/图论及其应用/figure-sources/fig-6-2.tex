@@ -1,0 +1,160 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(0,0)}]
+\draw[other] (0,0)--(5:1.36);
+\draw[other] (0,0)--(21:1.36);
+\draw[other] (0,0)--(42:1.36);
+\draw[other] (0,0)--(138:1.36);
+\draw[other] (0,0)--(159:1.36);
+\draw[other] (0,0)--(175:1.36);
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (vkm) at (-0.4100,1.2400);
+\coordinate (vk) at (0.4100,1.2400);
+\coordinate (v2) at (-1.1200,-0.7000);
+\coordinate (v1) at (-0.6200,-1.1600);
+\coordinate (v) at (0.0000,-1.3700);
+\coordinate (vl) at (1.1200,-0.7000);
+\draw[] (u) to[] (vkm);
+\draw[] (u) to[] (vk);
+\draw[] (u) to[] (v2);
+\draw[] (u) to[] (v1);
+\draw[] (u) to[] (v);
+\draw[] (u) to[] (vl);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below right,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (vkm) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (vkm) {$v_{k-1}$};
+\draw[fill=white] (vk) circle[radius=1.45pt];
+\node[above right,inner sep=2pt] at (vk) {$v_k$};
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (v2) {$v_2$};
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\node[below left,inner sep=2pt] at (v1) {$v_1$};
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\draw[fill=white] (vl) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (vl) {$v_l$};
+\node[inner sep=1pt,fill=white] at (-0.4700,0.8300) {$i_{k-1}$};
+\node[inner sep=1pt,fill=white] at (0.5200,0.8000) {$i_k$};
+\node[inner sep=1pt,fill=white] at (-0.7200,-0.3100) {$i_2$};
+\node[inner sep=1pt,fill=white] at (-0.4400,-0.6400) {$i_1$};
+\node[inner sep=1pt,fill=white] at (0.1400,-0.9800) {$i_1$};
+\node[inner sep=1pt,fill=white] at (0.6800,-0.2800) {$i_l$};
+\node[] at (0.0000,-2.0000) {(a)};
+\end{scope}
+\begin{scope}[shift={(3.6,0)}]
+\draw[other] (0,0)--(5:1.36);
+\draw[other] (0,0)--(21:1.36);
+\draw[other] (0,0)--(42:1.36);
+\draw[other] (0,0)--(138:1.36);
+\draw[other] (0,0)--(159:1.36);
+\draw[other] (0,0)--(175:1.36);
+\node[] at (-1.3400,1.6300) {$i_0$};
+\node[] at (1.0800,1.4600) {$i_0$};
+\node[] at (0.0000,2.0400) {$H'$ };
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (vkm) at (-0.4100,1.2400);
+\coordinate (vk) at (0.4100,1.2400);
+\coordinate (v2) at (-1.1200,-0.7000);
+\coordinate (v1) at (-0.6200,-1.1600);
+\coordinate (v) at (0.0000,-1.3700);
+\coordinate (vl) at (1.1200,-0.7000);
+\coordinate (a) at (-1.3500,1.8900);
+\coordinate (b) at (1.3500,1.8900);
+\draw[] (u) to[] (vkm);
+\draw[] (u) to[] (vk);
+\draw[] (u) to[] (v2);
+\draw[] (u) to[] (v1);
+\draw[] (u) to[] (v);
+\draw[] (u) to[] (vl);
+\draw[] (vkm) to[] (a);
+\draw[other] (a) to[] (b);
+\draw[] (b) to[] (vk);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below right,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (vkm) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (vkm) {$v_{k-1}$};
+\draw[fill=white] (vk) circle[radius=1.45pt];
+\node[above right,inner sep=2pt] at (vk) {$v_k$};
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (v2) {$v_2$};
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\node[below left,inner sep=2pt] at (v1) {$v_1$};
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\draw[fill=white] (vl) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (vl) {$v_l$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\node[inner sep=1pt,fill=white] at (-0.4700,0.8300) {$i_k$};
+\node[inner sep=1pt,fill=white] at (0.5200,0.8000) {$i_k$};
+\node[inner sep=1pt,fill=white] at (-0.7200,-0.3100) {$i_3$};
+\node[inner sep=1pt,fill=white] at (-0.4400,-0.6400) {$i_2$};
+\node[inner sep=1pt,fill=white] at (0.1400,-0.9800) {$i_1$};
+\node[inner sep=1pt,fill=white] at (0.6800,-0.2800) {$i_l$};
+\node[] at (0.0000,-2.0000) {(b)};
+\end{scope}
+\begin{scope}[shift={(7.2,0)}]
+\draw[other] (0,0)--(5:1.36);
+\draw[other] (0,0)--(21:1.36);
+\draw[other] (0,0)--(42:1.36);
+\draw[other] (0,0)--(138:1.36);
+\draw[other] (0,0)--(159:1.36);
+\draw[other] (0,0)--(175:1.36);
+\node[] at (-0.4200,1.8400) {$i_0$};
+\node[] at (1.6700,-0.3100) {$i_0$};
+\node[] at (1.4500,1.3900) {$H''$};
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (vkm) at (-0.4100,1.2400);
+\coordinate (vk) at (0.4100,1.2400);
+\coordinate (v2) at (-1.1200,-0.7000);
+\coordinate (v1) at (-0.6200,-1.1600);
+\coordinate (v) at (0.0000,-1.3700);
+\coordinate (vl) at (1.1200,-0.7000);
+\coordinate (a) at (0.1200,2.2700);
+\coordinate (b) at (1.9100,0.3200);
+\draw[] (u) to[] (vkm);
+\draw[] (u) to[] (vk);
+\draw[] (u) to[] (v2);
+\draw[] (u) to[] (v1);
+\draw[] (u) to[] (v);
+\draw[] (u) to[] (vl);
+\draw[] (vkm) to[] (a);
+\draw[other] (a) to[] (b);
+\draw[] (b) to[] (vl);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below right,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (vkm) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (vkm) {$v_{k-1}$};
+\draw[fill=white] (vk) circle[radius=1.45pt];
+\node[above right,inner sep=2pt] at (vk) {$v_k$};
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (v2) {$v_2$};
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\node[below left,inner sep=2pt] at (v1) {$v_1$};
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v) {$v$};
+\draw[fill=white] (vl) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (vl) {$v_l$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\node[inner sep=1pt,fill=white] at (-0.4700,0.8300) {$i_k$};
+\node[inner sep=1pt,fill=white] at (0.5200,0.8000) {$i_{k+1}$};
+\node[inner sep=1pt,fill=white] at (-0.7200,-0.3100) {$i_3$};
+\node[inner sep=1pt,fill=white] at (-0.4400,-0.6400) {$i_2$};
+\node[inner sep=1pt,fill=white] at (0.1400,-0.9800) {$i_1$};
+\node[inner sep=1pt,fill=white] at (0.6800,-0.2800) {$i_k$};
+\node[] at (0.0000,-2.0000) {(c)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

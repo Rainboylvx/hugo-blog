@@ -1,0 +1,36 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(0.648,-0.648)}]
+\draw[draw=ink,fill=accent!6,line width=0.9pt] (0.0000,-0.0000) rectangle (4.8600,-4.8600);
+\draw[draw=ink,fill=accent!6,line width=0.9pt] (4.8600,-0.0000) rectangle (8.9100,-4.0500);
+\draw[draw=ink,fill=accent!6,line width=0.9pt] (0.0000,-4.8600) rectangle (3.7800,-8.6400);
+\draw[draw=ink,fill=accent!6,line width=0.9pt] (3.7800,-4.8600) rectangle (4.8600,-5.9400);
+\draw[draw=ink,fill=accent!6,line width=0.9pt] (4.8600,-4.0500) rectangle (6.7500,-5.9400);
+\draw[draw=ink,fill=accent!6,line width=0.9pt] (6.7500,-4.0500) rectangle (8.9100,-6.2100);
+\draw[draw=ink,fill=accent!6,line width=0.9pt] (3.7800,-5.9400) rectangle (6.4800,-8.6400);
+\draw[draw=ink,fill=accent!16,line width=0.9pt] (6.4800,-5.9400) rectangle (6.7500,-6.2100);
+\draw[draw=ink,fill=accent!6,line width=0.9pt] (6.4800,-6.2100) rectangle (8.9100,-8.6400);
+\end{scope}
+\begin{scope}[shift={(0.648,-0.648)}]
+\node[inner sep=0pt,font=\fontsize{11.88}{12.88}\selectfont] at (2.4300,-2.4300) {$18$};
+\node[inner sep=0pt,font=\fontsize{11.88}{12.88}\selectfont] at (6.8850,-2.0250) {$15$};
+\node[inner sep=0pt,font=\fontsize{11.64}{12.64}\selectfont] at (1.8900,-6.7500) {$14$};
+\node[inner sep=0pt,font=\fontsize{7.13}{8.13}\selectfont] at (4.3200,-5.4000) {$4$};
+\node[inner sep=0pt,font=\fontsize{7.13}{8.13}\selectfont] at (5.8050,-4.9950) {$7$};
+\node[inner sep=0pt,font=\fontsize{7.13}{8.13}\selectfont] at (7.8300,-5.1300) {$8$};
+\node[inner sep=0pt,font=\fontsize{8.32}{9.32}\selectfont] at (5.1300,-7.2900) {$10$};
+\node[inner sep=0pt,font=\fontsize{5.35}{6.35}\selectfont] at (6.6150,-6.0750) {$1$};
+\node[inner sep=0pt,font=\fontsize{7.48}{8.48}\selectfont] at (7.6950,-7.4250) {$9$};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

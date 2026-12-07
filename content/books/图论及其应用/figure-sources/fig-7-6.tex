@@ -1,24 +1,35 @@
 \documentclass[border=7pt]{standalone}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
 \definecolor{ink}{HTML}{202936}
 \definecolor{accent}{HTML}{315F91}
-\definecolor{muted}{HTML}{66768A}
 \begin{document}
-\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
-  emphasis/.style={draw=accent,line width=1.5pt},
-  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
-
-\coordinate (a) at (0,0);
-\coordinate (b) at (3.2,0);
-\coordinate (c) at (1.6,2.771);
-\draw[muted,dashed] (a)--(b)--(c)--cycle;
-\foreach \center in {a,b,c}{
-  \draw[fill=white] (\center) circle[radius=.42cm];
-  \foreach \x/\y in {-.22/.11,-.13/-.19,.09/.21,.22/-.10,0/0}{
-    \fill ([shift={(\x,\y)}]\center) circle[radius=1.4pt];
-  }
-}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[other] (0.0000,0.0000)--(3.3500,0.0000)--(1.6750,2.9012)--cycle;
+\draw (0.0000,0.0000) circle[radius=0.26cm];
+\fill (-0.0900,0.1000) circle[radius=1.2pt];
+\fill (0.0200,-0.1400) circle[radius=1.2pt];
+\fill (0.1300,0.0500) circle[radius=1.2pt];
+\fill (-0.1100,-0.1000) circle[radius=1.2pt];
+\fill (-0.2600,0.0000) circle[radius=1.2pt];
+\draw (3.3500,0.0000) circle[radius=0.26cm];
+\fill (3.2600,0.1000) circle[radius=1.2pt];
+\fill (3.3700,-0.1400) circle[radius=1.2pt];
+\fill (3.4800,0.0500) circle[radius=1.2pt];
+\fill (3.2400,-0.1000) circle[radius=1.2pt];
+\fill (3.6100,0.0000) circle[radius=1.2pt];
+\draw (1.6750,2.9012) circle[radius=0.26cm];
+\fill (1.5850,3.0012) circle[radius=1.2pt];
+\fill (1.6950,2.7612) circle[radius=1.2pt];
+\fill (1.8050,2.9512) circle[radius=1.2pt];
+\fill (1.5650,2.8012) circle[radius=1.2pt];
+\fill (1.6750,3.0712) circle[radius=1.2pt];
+\node[left] at (-0.3200,-0.1800) {$x_n$};
+\node[right] at (3.6700,-0.1800) {$x_1$};
 
 \end{tikzpicture}
 \end{document}

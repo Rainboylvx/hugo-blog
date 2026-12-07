@@ -1,0 +1,39 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (v1) at (0.3209,1.1977);
+\coordinate (v2) at (1.2400,0.0000);
+\coordinate (v3) at (0.3209,-1.1977);
+\coordinate (v4) at (-1.0157,-0.7112);
+\coordinate (v5) at (-1.0157,0.7112);
+\coordinate (v) at (0.0000,0.0000);
+\draw[] (v) to[] (v1);
+\draw[] (v) to[] (v2);
+\draw[] (v) to[] (v3);
+\draw[] (v) to[] (v4);
+\draw[] (v) to[] (v5);
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (v1) {$v_1$};
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (v2) {$v_2$};
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (v3) {$v_3$};
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (v4) {$v_4$};
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (v5) {$v_5$};
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (v) {$v$};
+\draw[match] (v1) .. controls (1.42,1.65) and (2.09,.73) .. (2.11,.08) .. controls (2.16,-.67) and (1.52,-1.51) .. (v3);
+\node[] at (2.4100,0.1200) {$P_{13}$};
+
+\end{tikzpicture}
+\end{document}

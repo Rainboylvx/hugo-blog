@@ -1,0 +1,152 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (a) at (-0.7800,0.7200);
+\coordinate (b) at (0.0000,0.7200);
+\coordinate (c) at (0.7800,0.7200);
+\coordinate (d) at (-0.7800,1.4600);
+\coordinate (x) at (0.0000,1.4600);
+\coordinate (f) at (0.7800,1.4600);
+\draw[] (u) to[] (a);
+\draw[] (u) to[] (b);
+\draw[] (u) to[] (c);
+\draw[match] (a) to[] (d);
+\draw[match] (b) to[] (x);
+\draw[match] (c) to[] (f);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (x) circle[radius=1.45pt];
+\draw[fill=white] (f) circle[radius=1.45pt];
+\begin{scope}[shift={(2.8,0)}]
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (a) at (-0.7800,0.7200);
+\coordinate (b) at (0.0000,0.7200);
+\coordinate (c) at (0.7800,0.7200);
+\coordinate (d) at (-0.7800,1.4600);
+\coordinate (x) at (0.0000,1.4600);
+\coordinate (f) at (0.7800,1.4600);
+\coordinate (y) at (-0.4400,2.2000);
+\draw[] (u) to[] (a);
+\draw[] (u) to[] (b);
+\draw[] (u) to[] (c);
+\draw[match] (a) to[] (d);
+\draw[match] (b) to[] (x);
+\draw[match] (c) to[] (f);
+\draw[] (x) to[] (y);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (x) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (x) {$x$};
+\draw[fill=white] (f) circle[radius=1.45pt];
+\draw[fill=white] (y) circle[radius=1.45pt];
+\node[above left,inner sep=2pt] at (y) {$y$};
+\end{scope}
+\begin{scope}[shift={(5.6,0)}]
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (a) at (-0.7800,0.7200);
+\coordinate (b) at (0.0000,0.7200);
+\coordinate (c) at (0.7800,0.7200);
+\coordinate (d) at (-0.7800,1.4600);
+\coordinate (x) at (0.0000,1.4600);
+\coordinate (f) at (0.7800,1.4600);
+\coordinate (y) at (-0.4400,2.2000);
+\coordinate (z) at (-0.4400,2.9300);
+\draw[] (u) to[] (a);
+\draw[] (u) to[] (b);
+\draw[] (u) to[] (c);
+\draw[match] (a) to[] (d);
+\draw[match] (b) to[] (x);
+\draw[match] (c) to[] (f);
+\draw[] (x) to[] (y);
+\draw[match] (y) to[] (z);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (x) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (x) {$x$};
+\draw[fill=white] (f) circle[radius=1.45pt];
+\draw[fill=white] (y) circle[radius=1.45pt];
+\node[above left,inner sep=2pt] at (y) {$y$};
+\draw[fill=white] (z) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (z) {$z$};
+\end{scope}
+\draw[flow] (0.9500,0.9100) -- node[above,inner sep=2pt] {} (1.8500,0.9100);
+\draw[flow] (3.7500,0.9100) -- node[above,inner sep=2pt] {} (4.6500,0.9100);
+\node[] at (2.8000,-0.5800) {(i) $y$ 为 $M$ 饱和点};
+\begin{scope}[shift={(1.4,-3.35)}]
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (a) at (-0.7800,0.7200);
+\coordinate (b) at (0.0000,0.7200);
+\coordinate (c) at (0.7800,0.7200);
+\coordinate (d) at (-0.7800,1.4600);
+\coordinate (x) at (0.0000,1.4600);
+\coordinate (f) at (0.7800,1.4600);
+\draw[] (u) to[] (a);
+\draw[] (u) to[] (b);
+\draw[] (u) to[] (c);
+\draw[match] (a) to[] (d);
+\draw[match] (b) to[] (x);
+\draw[match] (c) to[] (f);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (x) circle[radius=1.45pt];
+\draw[fill=white] (f) circle[radius=1.45pt];
+\end{scope}
+\begin{scope}[shift={(4.2,-3.35)}]
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (a) at (-0.7800,0.7200);
+\coordinate (b) at (0.0000,0.7200);
+\coordinate (c) at (0.7800,0.7200);
+\coordinate (d) at (-0.7800,1.4600);
+\coordinate (x) at (0.0000,1.4600);
+\coordinate (f) at (0.7800,1.4600);
+\coordinate (y) at (0.4500,2.1700);
+\draw[] (u) to[] (a);
+\draw[] (u) to[] (b);
+\draw[] (u) to[] (c);
+\draw[match] (a) to[] (d);
+\draw[match] (b) to[] (x);
+\draw[match] (c) to[] (f);
+\draw[] (x) to[] (y);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (u) {$u$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (x) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (x) {$x$};
+\draw[fill=white] (f) circle[radius=1.45pt];
+\draw[fill=white] (y) circle[radius=1.45pt];
+\node[above left,inner sep=2pt] at (y) {$y$};
+\end{scope}
+\draw[flow] (2.3500,-2.4400) -- node[above,inner sep=2pt] {} (3.2500,-2.4400);
+\node[] at (2.8000,-3.9300) {(ii) $y$ 为 $M$ 非饱和点};
+
+\end{tikzpicture}
+\end{document}

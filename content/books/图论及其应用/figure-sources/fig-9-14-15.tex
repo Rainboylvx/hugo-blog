@@ -1,0 +1,216 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(0,0.0)}]
+\draw[] (0,0) circle[radius=1.31];
+\coordinate (a) at (-1.0731,0.7514);
+\coordinate (b) at (1.1109,0.6942);
+\coordinate (c) at (1.1345,-0.6550);
+\coordinate (d) at (-1.1458,-0.6351);
+\coordinate (l) at (-1.2654,0.3391);
+\coordinate (m) at (-1.2711,-0.3169);
+\coordinate (t) at (0.0000,1.3100);
+\coordinate (k) at (0.0000,-1.3100);
+\coordinate (p) at (1.2901,-0.2275);
+\coordinate (i) at (0.0000,0.9600);
+\coordinate (j) at (0.9400,0.2200);
+\draw[] (a) to[bend left=22] (i);
+\draw[] (i) to[bend left=16] (b);
+\draw[] (i) to[] (t);
+\draw[other] (l) to[bend right=42] (m);
+\draw[] (b) to[] (j);
+\draw[] (j) to[] (p);
+\draw[] (k) to[bend left=12] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (l) circle[radius=1.45pt];
+\draw[fill=white] (m) circle[radius=1.45pt];
+\draw[fill=white] (t) circle[radius=1.45pt];
+\draw[fill=white] (k) circle[radius=1.45pt];
+\draw[fill=white] (p) circle[radius=1.45pt];
+\draw[fill=white] (i) circle[radius=1.45pt];
+\draw[fill=white] (j) circle[radius=1.45pt];
+\coordinate (r) at (-0.4300,0.2800);
+\coordinate (q) at (0.4300,0.2800);
+\coordinate (z) at (0.4300,-0.2800);
+\coordinate (s) at (-0.4300,-0.2800);
+\draw[match] (r) to[bend left=24] (q);
+\draw[match] (q) to[bend left=15] (z);
+\draw[match] (z) to[bend left=24] (s);
+\draw[match] (s) to[bend left=15] (r);
+\draw[fill=white] (r) circle[radius=1.45pt];
+\draw[fill=white] (q) circle[radius=1.45pt];
+\draw[fill=white] (z) circle[radius=1.45pt];
+\draw[fill=white] (s) circle[radius=1.45pt];
+\draw[match] (a)--(r);
+\draw[match] (b)--(q);
+\draw[match] (c)--(z);
+\draw[match] (d)--(s);
+\node[inner sep=1pt] at (0.1300,0.0100) {$B$};
+\end{scope}
+\draw[flow] (1.6500,0.0000)--(2.4300,0.0000);
+\begin{scope}[shift={(4.13,0.0)}]
+\draw[] (0,0) circle[radius=1.31];
+\coordinate (a) at (-1.0731,0.7514);
+\coordinate (b) at (1.1109,0.6942);
+\coordinate (c) at (1.1345,-0.6550);
+\coordinate (d) at (-1.1458,-0.6351);
+\coordinate (l) at (-1.2654,0.3391);
+\coordinate (m) at (-1.2711,-0.3169);
+\coordinate (t) at (0.0000,1.3100);
+\coordinate (k) at (0.0000,-1.3100);
+\coordinate (p) at (1.2901,-0.2275);
+\coordinate (i) at (0.0000,0.9600);
+\coordinate (j) at (0.9400,0.2200);
+\draw[] (a) to[bend left=22] (i);
+\draw[] (i) to[bend left=16] (b);
+\draw[] (i) to[] (t);
+\draw[other] (l) to[bend right=42] (m);
+\draw[] (b) to[] (j);
+\draw[] (j) to[] (p);
+\draw[] (k) to[bend left=12] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (l) circle[radius=1.45pt];
+\draw[fill=white] (m) circle[radius=1.45pt];
+\draw[fill=white] (t) circle[radius=1.45pt];
+\draw[fill=white] (k) circle[radius=1.45pt];
+\draw[fill=white] (p) circle[radius=1.45pt];
+\draw[fill=white] (i) circle[radius=1.45pt];
+\draw[fill=white] (j) circle[radius=1.45pt];
+\coordinate (q) at (2.4400,0.2900);
+\coordinate (r) at (3.1800,0.4300);
+\coordinate (s) at (3.1800,-0.3300);
+\coordinate (z) at (2.4400,-0.2900);
+\draw[match] (q) to[bend left=18] (r);
+\draw[match] (r) to[bend left=26] (s);
+\draw[match] (s) to[bend left=17] (z);
+\draw[match] (z) to[bend left=10] (q);
+\draw[fill=white] (q) circle[radius=1.45pt];
+\draw[fill=white] (r) circle[radius=1.45pt];
+\draw[fill=white] (s) circle[radius=1.45pt];
+\draw[fill=white] (z) circle[radius=1.45pt];
+\draw[match] (a) .. controls (-.76,2.63) and (1.16,2.25) .. (r);
+\draw[match] (b)--(q);
+\draw[match] (c)--(z);
+\draw[match] (d) .. controls (-.72,-2.61) and (1.42,-1.97) .. (s);
+\node[] at (2.8700,0.0300) {$B$};
+\end{scope}
+\node[] at (3.5500,-2.2000) {9.14};
+\begin{scope}[shift={(0,-4.7)}]
+\draw[] (0,0) circle[radius=1.31];
+\coordinate (a) at (-1.0731,0.7514);
+\coordinate (b) at (1.1109,0.6942);
+\coordinate (c) at (1.1345,-0.6550);
+\coordinate (d) at (-1.1458,-0.6351);
+\coordinate (l) at (-1.2654,0.3391);
+\coordinate (m) at (-1.2711,-0.3169);
+\coordinate (t) at (0.0000,1.3100);
+\coordinate (k) at (0.0000,-1.3100);
+\coordinate (p) at (1.2901,-0.2275);
+\coordinate (i) at (0.0000,0.9600);
+\coordinate (j) at (0.9400,0.2200);
+\draw[] (a) to[bend left=22] (i);
+\draw[] (i) to[bend left=16] (b);
+\draw[] (i) to[] (t);
+\draw[other] (l) to[bend right=42] (m);
+\draw[] (b) to[] (j);
+\draw[] (j) to[] (p);
+\draw[] (k) to[bend left=12] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (l) circle[radius=1.45pt];
+\draw[fill=white] (m) circle[radius=1.45pt];
+\draw[fill=white] (t) circle[radius=1.45pt];
+\draw[fill=white] (k) circle[radius=1.45pt];
+\draw[fill=white] (p) circle[radius=1.45pt];
+\draw[fill=white] (i) circle[radius=1.45pt];
+\draw[fill=white] (j) circle[radius=1.45pt];
+\coordinate (r) at (-0.4300,0.2800);
+\coordinate (q) at (0.4300,0.2800);
+\coordinate (z) at (0.4300,-0.2800);
+\coordinate (s) at (-0.4300,-0.2800);
+\draw[match] (r) to[bend left=24] (q);
+\draw[match] (q) to[bend left=15] (z);
+\draw[match] (z) to[bend left=24] (s);
+\draw[match] (s) to[bend left=15] (r);
+\draw[fill=white] (r) circle[radius=1.45pt];
+\draw[fill=white] (q) circle[radius=1.45pt];
+\draw[fill=white] (z) circle[radius=1.45pt];
+\draw[fill=white] (s) circle[radius=1.45pt];
+\draw[match] (a)--(r);
+\draw[match] (b)--(q);
+\draw[match] (c)--(z);
+\draw[match] (d)--(s);
+\draw[match] (r) to[bend right=24] (z);
+\node[inner sep=1pt] at (0.1300,0.1640) {$B$};
+\end{scope}
+\draw[flow] (1.6500,-4.7000)--(2.4300,-4.7000);
+\begin{scope}[shift={(4.13,-4.7)}]
+\draw[] (0,0) circle[radius=1.31];
+\coordinate (a) at (-1.0731,0.7514);
+\coordinate (b) at (1.1109,0.6942);
+\coordinate (c) at (1.1345,-0.6550);
+\coordinate (d) at (-1.1458,-0.6351);
+\coordinate (l) at (-1.2654,0.3391);
+\coordinate (m) at (-1.2711,-0.3169);
+\coordinate (t) at (0.0000,1.3100);
+\coordinate (k) at (0.0000,-1.3100);
+\coordinate (p) at (1.2901,-0.2275);
+\coordinate (i) at (0.0000,0.9600);
+\coordinate (j) at (0.9400,0.2200);
+\draw[] (a) to[bend left=22] (i);
+\draw[] (i) to[bend left=16] (b);
+\draw[] (i) to[] (t);
+\draw[other] (l) to[bend right=42] (m);
+\draw[] (b) to[] (j);
+\draw[] (j) to[] (p);
+\draw[] (k) to[bend left=12] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (l) circle[radius=1.45pt];
+\draw[fill=white] (m) circle[radius=1.45pt];
+\draw[fill=white] (t) circle[radius=1.45pt];
+\draw[fill=white] (k) circle[radius=1.45pt];
+\draw[fill=white] (p) circle[radius=1.45pt];
+\draw[fill=white] (i) circle[radius=1.45pt];
+\draw[fill=white] (j) circle[radius=1.45pt];
+\coordinate (q) at (2.4400,0.2900);
+\coordinate (r) at (3.1800,0.4300);
+\coordinate (s) at (3.1800,-0.3300);
+\coordinate (z) at (2.4400,-0.2900);
+\draw[match] (q) to[bend left=18] (r);
+\draw[match] (r) to[bend left=26] (s);
+\draw[match] (s) to[bend left=17] (z);
+\draw[match] (z) to[bend left=10] (q);
+\draw[fill=white] (q) circle[radius=1.45pt];
+\draw[fill=white] (r) circle[radius=1.45pt];
+\draw[fill=white] (s) circle[radius=1.45pt];
+\draw[fill=white] (z) circle[radius=1.45pt];
+\draw[match] (a) .. controls (-.76,2.63) and (1.16,2.25) .. (r);
+\draw[match] (b)--(q);
+\draw[match] (c)--(z);
+\draw[match] (d) .. controls (-.72,-2.61) and (1.42,-1.97) .. (s);
+\draw[match] (z) to[bend right=24] (r);
+\node[] at (2.8700,0.1900) {$B$};
+\end{scope}
+\node[] at (3.5500,-6.9000) {9.15};
+
+\end{tikzpicture}
+\end{document}

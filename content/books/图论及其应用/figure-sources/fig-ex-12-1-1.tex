@@ -1,0 +1,66 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (1.2837,-1.6714)--(2.2471,-1.1166)--(3.1339,-0.6036);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (3.1339,-0.6036)--(4.0950,-1.1584)--(4.9841,-1.6714);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (4.9841,-3.8071)--(4.9841,-2.6975)--(4.9841,-1.6714);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (4.9841,-3.8071)--(4.0207,-4.3620)--(3.1339,-4.8750);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (1.2837,-3.8071)--(2.2471,-4.3620)--(3.1339,-4.8750);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (1.2837,-3.8071)--(1.2837,-2.6975)--(1.2837,-1.6714);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (3.1339,-2.7393)--(3.1339,-1.6296)--(3.1339,-0.6036);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (3.1339,-2.7393)--(4.0950,-2.1845)--(4.9841,-1.6714);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (3.1339,-2.7393)--(4.0950,-3.2941)--(4.9841,-3.8071);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (3.1339,-2.7393)--(3.1339,-3.8489)--(3.1339,-4.8750);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (1.2837,-3.8071)--(2.2471,-3.2523)--(3.1339,-2.7393);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (1.2837,-1.6714)--(2.2471,-2.2263)--(3.1339,-2.7393);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (8.0159,-1.6714)--(8.9793,-1.1166)--(9.8661,-0.6036);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (9.8661,-0.6036)--(10.8271,-1.1584)--(11.7163,-1.6714);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (11.7163,-3.8071)--(11.7163,-2.6975)--(11.7163,-1.6714);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (9.8661,-4.8750)--(10.8271,-4.3202)--(11.7163,-3.8071);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (8.0159,-3.8071)--(8.9793,-4.3620)--(9.8661,-4.8750);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (8.0159,-3.8071)--(8.0159,-2.6975)--(8.0159,-1.6714);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (9.8661,-2.7393)--(9.8661,-1.6296)--(9.8661,-0.6036);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (9.8661,-2.7393)--(10.8271,-2.1845)--(11.7163,-1.6714);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (9.8661,-2.7393)--(10.8271,-3.2941)--(11.7163,-3.8071);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (9.8661,-2.7393)--(9.8661,-3.8489)--(9.8661,-4.8750);
+\draw[draw=ink,fill=none,line width=0.75pt,arc] (8.0159,-3.8071)--(8.9793,-3.2523)--(9.8661,-2.7393);
+\draw[draw=ink,fill=none,line width=1.4pt,arc] (8.0159,-1.6714)--(8.9793,-2.2263)--(9.8661,-2.7393);
+\draw[draw=ink,fill=white,line width=0.8pt] (3.1339,-2.7393) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (3.1339,-0.6036) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (4.9841,-1.6714) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (4.9841,-3.8071) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (3.1339,-4.8750) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (1.2837,-3.8071) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (1.2837,-1.6714) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (9.8661,-2.7393) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (9.8661,-0.6036) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (11.7163,-1.6714) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (11.7163,-3.8071) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (9.8661,-4.8750) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (8.0159,-3.8071) circle[radius=0.0789];
+\draw[draw=ink,fill=white,line width=0.8pt] (8.0159,-1.6714) circle[radius=0.0789];
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (1.9546,-0.9100) {$4$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (4.3132,-0.9100) {$-3$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (3.9882,-4.0068) {$-2$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (2.8321,-1.4161) {$2$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (3.4357,-4.0207) {$1$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (1.9105,-3.0968) {$1$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (12.0180,-2.7393) {$6$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (8.7796,-4.6220) {$4$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (7.7141,-2.7393) {$8$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (10.8248,-1.8362) {$1$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (10.8132,-3.6609) {$-5$};
+\node[inner sep=0pt,font=\fontsize{6.64}{7.64}\selectfont] at (8.9073,-1.8362) {$4$};
+\node[inner sep=0pt,font=\fontsize{7.15}{8.15}\selectfont] at (3.1339,-5.6179) {$(i)$};
+\node[inner sep=0pt,font=\fontsize{7.15}{8.15}\selectfont] at (9.8661,-5.6179) {$(ii)$};
+
+\end{tikzpicture}
+\end{document}

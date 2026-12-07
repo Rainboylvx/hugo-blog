@@ -1,0 +1,54 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[] (0.0000,0.0000) circle[radius=1.27];
+\draw[] (0.0000,0.0000) circle[radius=1.81];
+\draw[] (0.8980,0.8980)--(1.2799,1.2799);
+\node[] at (1.2805,0.8556) {0};
+\draw[] (1.1733,0.4860)--(1.6722,0.6927);
+\node[] at (1.5104,0.3004) {0};
+\draw[] (1.2700,0.0000)--(1.8100,0.0000);
+\node[] at (1.5104,-0.3004) {0};
+\draw[] (1.1733,-0.4860)--(1.6722,-0.6927);
+\node[] at (1.2805,-0.8556) {0};
+\draw[] (0.8980,-0.8980)--(1.2799,-1.2799);
+\node[] at (0.8556,-1.2805) {1};
+\draw[] (0.4860,-1.1733)--(0.6927,-1.6722);
+\node[] at (0.3004,-1.5104) {1};
+\draw[] (0.0000,-1.2700)--(0.0000,-1.8100);
+\node[] at (-0.3004,-1.5104) {1};
+\draw[] (-0.4860,-1.1733)--(-0.6927,-1.6722);
+\node[] at (-0.8556,-1.2805) {1};
+\draw[] (-0.8980,-0.8980)--(-1.2799,-1.2799);
+\node[] at (-1.2805,-0.8556) {0};
+\draw[] (-1.1733,-0.4860)--(-1.6722,-0.6927);
+\node[] at (-1.5104,-0.3004) {0};
+\draw[] (-1.2700,-0.0000)--(-1.8100,-0.0000);
+\node[] at (-1.5104,0.3004) {1};
+\draw[] (-1.1733,0.4860)--(-1.6722,0.6927);
+\node[] at (-1.2805,0.8556) {0};
+\draw[] (-0.8980,0.8980)--(-1.2799,1.2799);
+\node[] at (-0.8556,1.2805) {1};
+\draw[] (-0.4860,1.1733)--(-0.6927,1.6722);
+\node[] at (-0.3004,1.5104) {1};
+\draw[] (-0.0000,1.2700)--(-0.0000,1.8100);
+\node[] at (0.3004,1.5104) {0};
+\draw[] (0.4860,1.1733)--(0.6927,1.6722);
+\node[] at (0.8556,1.2805) {1};
+\draw[flow] (2.63,1.017) -- (1.802,1.017) -- (1.5216,1.0167);
+\draw[flow] (2.63,0.357) -- (2.075,0.357) -- (1.7948,0.3570);
+\draw[flow] (2.63,-0.357) -- (2.075,-0.357) -- (1.7948,-0.3570);
+\draw[flow] (2.63,-1.017) -- (1.802,-1.017) -- (1.5216,-1.0167);
+\node[anchor=west] at (2.8600,0.0000) {触点};
+
+\end{tikzpicture}
+\end{document}

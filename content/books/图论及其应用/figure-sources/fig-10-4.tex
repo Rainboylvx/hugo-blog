@@ -1,0 +1,82 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(0.0,0)}]
+\coordinate (a) at (0.0000,1.4200);
+\coordinate (b) at (0.8500,0.0000);
+\coordinate (c) at (-0.8500,0.0000);
+\coordinate (d) at (0.0000,0.4800);
+\draw[arc] (c) to[] (a);
+\draw[arc] (a) to[] (b);
+\draw[arc] (b) to[] (c);
+\draw[arc] (d) to[] (a);
+\draw[arc] (d) to[] (c);
+\draw[arc] (d) to[] (b);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\end{scope}
+\node[] at (0.0000,-0.3600) {(a)};
+\begin{scope}[shift={(2.17,0)}]
+\coordinate (a) at (0.0000,1.4200);
+\coordinate (b) at (0.8500,0.0000);
+\coordinate (c) at (-0.8500,0.0000);
+\coordinate (d) at (0.0000,0.4800);
+\draw[arc] (c) to[] (a);
+\draw[arc] (a) to[] (b);
+\draw[arc] (b) to[] (c);
+\draw[arc] (a) to[] (d);
+\draw[arc] (c) to[] (d);
+\draw[arc] (b) to[] (d);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\end{scope}
+\node[] at (2.1700,-0.3600) {(b)};
+\begin{scope}[shift={(4.34,0)}]
+\coordinate (a) at (0.0000,1.4200);
+\coordinate (b) at (0.8500,0.0000);
+\coordinate (c) at (-0.8500,0.0000);
+\coordinate (d) at (0.0000,0.4800);
+\draw[arc] (c) to[] (a);
+\draw[arc] (a) to[] (b);
+\draw[arc] (b) to[] (c);
+\draw[arc] (a) to[] (d);
+\draw[arc] (d) to[] (c);
+\draw[arc] (d) to[] (b);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\end{scope}
+\node[] at (4.3400,-0.3600) {(c)};
+\begin{scope}[shift={(6.51,0)}]
+\coordinate (a) at (0.0000,1.4200);
+\coordinate (b) at (0.8500,0.0000);
+\coordinate (c) at (-0.8500,0.0000);
+\coordinate (d) at (0.0000,0.4800);
+\draw[arc] (a) to[] (c);
+\draw[arc] (a) to[] (b);
+\draw[arc] (b) to[] (c);
+\draw[arc] (a) to[] (d);
+\draw[arc] (d) to[] (c);
+\draw[arc] (d) to[] (b);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\end{scope}
+\node[] at (6.5100,-0.3600) {(d)};
+
+\end{tikzpicture}
+\end{document}

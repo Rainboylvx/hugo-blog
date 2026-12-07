@@ -1,0 +1,105 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (x) at (-2.0200,0.7800);
+\coordinate (y) at (2.0200,0.7800);
+\coordinate (a) at (-1.1100,0.0000);
+\coordinate (b) at (0.0000,0.6600);
+\coordinate (c) at (0.0000,1.9800);
+\coordinate (d) at (0.0000,0.0000);
+\coordinate (e) at (1.1100,0.0000);
+\draw[arc] (x) to[bend left=0] (c);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-1.2236,1.5555) {$4/4$};
+\draw[arc,match] (x) to[bend left=0] (a);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-1.7706,0.2238) {$1/6$};
+\draw[arc] (a) to[bend left=0] (c);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-0.6930,1.2755) {$1/1$};
+\draw[arc,match] (b) to[bend left=0] (a);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-0.7101,0.5403) {$2/3$};
+\draw[arc,match] (c) to[bend left=0] (b);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (0.2600,1.4784) {$5/5$};
+\draw[arc] (c) to[bend left=0] (e);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (0.3726,0.7837) {$0/1$};
+\draw[arc] (b) to[bend left=0] (e);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (0.4332,0.0999) {$3/5$};
+\draw[arc] (a) to[bend left=0] (d);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-0.5994,-0.2600) {$2/3$};
+\draw[arc] (d) to[bend left=0] (e);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (0.6216,-0.2600) {$2/2$};
+\draw[arc,match] (c) to[bend left=0] (y);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (1.4862,1.3995) {$0/4$};
+\draw[arc] (e) to[bend left=0] (y);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (1.8616,0.3018) {$5/5$};
+\draw[fill=white] (x) circle[radius=1.55pt];
+\draw[fill=white] (y) circle[radius=1.55pt];
+\draw[fill=white] (a) circle[radius=1.55pt];
+\draw[fill=white] (b) circle[radius=1.55pt];
+\draw[fill=white] (c) circle[radius=1.55pt];
+\draw[fill=white] (d) circle[radius=1.55pt];
+\draw[fill=white] (e) circle[radius=1.55pt];
+\node[left,inner sep=1.8pt] at (x) {$x$};
+\node[right,inner sep=1.8pt] at (y) {$y$};
+\node[below,inner sep=1.8pt] at (a) {$v_1$};
+\node[below,inner sep=1.8pt] at (b) {$v_2$};
+\node[above,inner sep=1.8pt] at (c) {$v_3$};
+\node[below,inner sep=1.8pt] at (d) {$v_4$};
+\node[below,inner sep=1.8pt] at (e) {$v_5$};
+\begin{scope}[shift={(4.94,0)}]
+\coordinate (x) at (-2.0200,0.7800);
+\coordinate (y) at (2.0200,0.7800);
+\coordinate (a) at (-1.1100,0.0000);
+\coordinate (b) at (0.0000,0.6600);
+\coordinate (c) at (0.0000,1.9800);
+\coordinate (d) at (0.0000,0.0000);
+\coordinate (e) at (1.1100,0.0000);
+\draw[arc] (x) to[bend left=0] (c);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-1.2236,1.5555) {$4/4$};
+\draw[arc] (x) to[bend left=0] (a);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-1.7706,0.2238) {$3/6$};
+\draw[arc] (a) to[bend left=0] (c);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-0.6930,1.2755) {$1/1$};
+\draw[arc] (b) to[bend left=0] (a);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-0.7101,0.5403) {$0/3$};
+\draw[arc] (c) to[bend left=0] (b);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (0.2600,1.4784) {$3/5$};
+\draw[arc] (c) to[bend left=0] (e);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (0.3726,0.7837) {$0/1$};
+\draw[arc] (b) to[bend left=0] (e);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (0.4332,0.0999) {$3/5$};
+\draw[arc] (a) to[bend left=0] (d);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (-0.5994,-0.2600) {$2/3$};
+\draw[arc] (d) to[bend left=0] (e);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (0.6216,-0.2600) {$2/2$};
+\draw[arc] (c) to[bend left=0] (y);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (1.4862,1.3995) {$2/4$};
+\draw[arc] (e) to[bend left=0] (y);
+\node[fill=white,inner sep=.65pt,font=\scriptsize] at (1.8616,0.3018) {$5/5$};
+\draw[fill=white] (x) circle[radius=1.55pt];
+\draw[fill=white] (y) circle[radius=1.55pt];
+\draw[fill=white] (a) circle[radius=1.55pt];
+\draw[fill=white] (b) circle[radius=1.55pt];
+\draw[fill=white] (c) circle[radius=1.55pt];
+\draw[fill=white] (d) circle[radius=1.55pt];
+\draw[fill=white] (e) circle[radius=1.55pt];
+\node[left,inner sep=1.8pt] at (x) {$x$};
+\node[right,inner sep=1.8pt] at (y) {$y$};
+\node[below,inner sep=1.8pt] at (a) {$v_1$};
+\node[below,inner sep=1.8pt] at (b) {$v_2$};
+\node[above,inner sep=1.8pt] at (c) {$v_3$};
+\node[below,inner sep=1.8pt] at (d) {$v_4$};
+\node[below,inner sep=1.8pt] at (e) {$v_5$};
+\end{scope}
+\node[] at (0.0000,-0.6400) {(a) 可增路};
+\node[] at (4.9400,-0.6400) {(b) 增广后的流};
+
+\end{tikzpicture}
+\end{document}

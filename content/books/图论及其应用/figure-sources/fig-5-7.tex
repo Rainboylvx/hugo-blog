@@ -1,0 +1,30 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (x) at (0.0000,0.0000);
+\coordinate (y) at (1.2500,1.5000);
+\coordinate (z) at (2.5000,0.0000);
+\coordinate (w) at (3.7500,1.5000);
+\draw[] (x) to[] (y);
+\draw[] (y) to[] (z);
+\draw[other] (x) to[] (z);
+\draw[other] (y) to[] (w);
+\draw[fill=white] (x) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (x) {$x$};
+\draw[fill=white] (y) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (y) {$y$};
+\draw[fill=white] (z) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (z) {$z$};
+\draw[fill=white] (w) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (w) {$w$};
+
+\end{tikzpicture}
+\end{document}

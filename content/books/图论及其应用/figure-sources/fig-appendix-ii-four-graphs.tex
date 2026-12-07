@@ -1,0 +1,196 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (v0) at (0.0000,1.3467);
+\coordinate (v1) at (-1.6533,-1.3200);
+\coordinate (v2) at (1.5333,-1.4000);
+\coordinate (v3) at (-0.0267,0.2267);
+\coordinate (v4) at (-0.6400,-0.7867);
+\coordinate (v5) at (0.5467,-0.8000);
+\coordinate (v6) at (-0.0400,-0.4533);
+\draw[] (v0) to[] (v1);
+\draw[] (v0) to[] (v2);
+\draw[] (v1) to[] (v2);
+\draw[] (v0) to[] (v4);
+\draw[] (v0) to[] (v5);
+\draw[] (v1) to[] (v3);
+\draw[] (v1) to[] (v5);
+\draw[] (v2) to[] (v3);
+\draw[] (v2) to[] (v4);
+\draw[] (v3) to[] (v6);
+\draw[] (v4) to[] (v6);
+\draw[] (v5) to[] (v6);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\node[] at (0.0000,-1.7200) {$G_1$};
+\begin{scope}[shift={(3.8,0)}]
+\coordinate (v0) at (-0.4267,1.2933);
+\coordinate (v1) at (0.4933,1.2800);
+\coordinate (v2) at (1.2267,0.7467);
+\coordinate (v3) at (1.4667,-0.1200);
+\coordinate (v4) at (1.1600,-0.9600);
+\coordinate (v5) at (0.4133,-1.4667);
+\coordinate (v6) at (-0.5067,-1.4533);
+\coordinate (v7) at (-1.2133,-0.9067);
+\coordinate (v8) at (-1.4800,-0.0533);
+\coordinate (v9) at (-1.1600,0.8000);
+\coordinate (v10) at (0.0000,-0.0933);
+\draw[] (v0) to[] (v3);
+\draw[] (v0) to[] (v8);
+\draw[] (v0) to[] (v9);
+\draw[] (v0) to[] (v10);
+\draw[] (v1) to[] (v2);
+\draw[] (v1) to[] (v3);
+\draw[] (v1) to[] (v8);
+\draw[] (v1) to[] (v10);
+\draw[] (v2) to[] (v3);
+\draw[] (v2) to[] (v8);
+\draw[] (v2) to[] (v10);
+\draw[] (v3) to[] (v4);
+\draw[] (v3) to[] (v5);
+\draw[] (v3) to[] (v6);
+\draw[] (v3) to[] (v7);
+\draw[] (v3) to[] (v9);
+\draw[] (v4) to[] (v5);
+\draw[] (v4) to[] (v8);
+\draw[] (v4) to[] (v10);
+\draw[] (v5) to[] (v8);
+\draw[] (v5) to[] (v10);
+\draw[] (v6) to[] (v7);
+\draw[] (v6) to[] (v8);
+\draw[] (v6) to[] (v10);
+\draw[] (v7) to[] (v8);
+\draw[] (v7) to[] (v10);
+\draw[] (v8) to[] (v9);
+\draw[] (v9) to[] (v10);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\draw[fill=white] (v9) circle[radius=1.45pt];
+\draw[fill=white] (v10) circle[radius=1.45pt];
+\end{scope}
+\node[] at (3.8000,-1.7200) {$G_2$};
+\begin{scope}[shift={(0,-3.58)}]
+\coordinate (v0) at (-0.3333,1.4000);
+\coordinate (v1) at (0.4133,1.3867);
+\coordinate (v2) at (1.0800,1.0000);
+\coordinate (v3) at (1.4400,0.3733);
+\coordinate (v4) at (1.4267,-0.3867);
+\coordinate (v5) at (1.0267,-1.0400);
+\coordinate (v6) at (0.3600,-1.3867);
+\coordinate (v7) at (-0.3867,-1.3867);
+\coordinate (v8) at (-1.0400,-1.0133);
+\coordinate (v9) at (-1.4133,-0.3600);
+\coordinate (v10) at (-1.4000,0.3867);
+\coordinate (v11) at (-1.0000,1.0267);
+\coordinate (v12) at (-0.3467,0.0133);
+\coordinate (v13) at (0.3867,0.0000);
+\draw[] (v0) to[] (v1);
+\draw[] (v1) to[] (v2);
+\draw[] (v2) to[] (v3);
+\draw[] (v3) to[] (v4);
+\draw[] (v4) to[] (v5);
+\draw[] (v5) to[] (v6);
+\draw[] (v6) to[] (v7);
+\draw[] (v7) to[] (v8);
+\draw[] (v8) to[] (v9);
+\draw[] (v9) to[] (v10);
+\draw[] (v10) to[] (v11);
+\draw[] (v11) to[] (v0);
+\draw[] (v0) to[bend left=17] (v5);
+\draw[] (v1) to[bend right=15] (v8);
+\draw[] (v2) to[] (v12);
+\draw[] (v3) to[] (v13);
+\draw[] (v4) to[bend left=10] (v9);
+\draw[] (v6) to[] (v12);
+\draw[] (v7) to[] (v13);
+\draw[] (v10) to[] (v12);
+\draw[] (v11) to[] (v13);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\draw[fill=white] (v9) circle[radius=1.45pt];
+\draw[fill=white] (v10) circle[radius=1.45pt];
+\draw[fill=white] (v11) circle[radius=1.45pt];
+\draw[fill=white] (v12) circle[radius=1.45pt];
+\draw[fill=white] (v13) circle[radius=1.45pt];
+\end{scope}
+\node[] at (0.0000,-5.2300) {$G_3$};
+\begin{scope}[shift={(3.8,-3.58)}]
+\coordinate (v0) at (-0.4800,1.3067);
+\coordinate (v1) at (0.0800,1.4000);
+\coordinate (v2) at (0.6400,1.2933);
+\coordinate (v3) at (1.1067,0.9733);
+\coordinate (v4) at (1.4400,0.4933);
+\coordinate (v5) at (1.5200,-0.0533);
+\coordinate (v6) at (1.4000,-0.6133);
+\coordinate (v7) at (1.0800,-1.0800);
+\coordinate (v8) at (0.5867,-1.3867);
+\coordinate (v9) at (0.0133,-1.4800);
+\coordinate (v10) at (-0.5467,-1.3867);
+\coordinate (v11) at (-1.0133,-1.0533);
+\coordinate (v12) at (-1.3333,-0.5867);
+\coordinate (v13) at (-1.4267,-0.0267);
+\coordinate (v14) at (-1.3067,0.5200);
+\coordinate (v15) at (-0.9733,0.9867);
+\draw[] (v0) to[] (v3);
+\draw[] (v0) to[] (v5);
+\draw[] (v0) to[] (v11);
+\draw[] (v1) to[] (v14);
+\draw[] (v2) to[] (v11);
+\draw[] (v3) to[] (v9);
+\draw[] (v4) to[] (v12);
+\draw[] (v4) to[] (v15);
+\draw[] (v5) to[] (v9);
+\draw[] (v6) to[] (v7);
+\draw[] (v7) to[] (v12);
+\draw[] (v7) to[] (v13);
+\draw[] (v8) to[] (v14);
+\draw[] (v10) to[] (v14);
+\draw[] (v13) to[] (v15);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\draw[fill=white] (v9) circle[radius=1.45pt];
+\draw[fill=white] (v10) circle[radius=1.45pt];
+\draw[fill=white] (v11) circle[radius=1.45pt];
+\draw[fill=white] (v12) circle[radius=1.45pt];
+\draw[fill=white] (v13) circle[radius=1.45pt];
+\draw[fill=white] (v14) circle[radius=1.45pt];
+\draw[fill=white] (v15) circle[radius=1.45pt];
+\end{scope}
+\node[] at (3.8000,-5.2300) {$G_4$};
+
+\end{tikzpicture}
+\end{document}

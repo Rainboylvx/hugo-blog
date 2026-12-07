@@ -1,0 +1,54 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (a0) at (0.0000,1.5500);
+\coordinate (a1) at (1.0200,1.5500);
+\coordinate (a2) at (2.0400,1.5500);
+\coordinate (a3) at (3.0600,1.5500);
+\coordinate (a4) at (4.0800,1.5500);
+\coordinate (b0) at (0.0000,0.0000);
+\coordinate (b1) at (1.0200,0.0000);
+\coordinate (b2) at (2.0400,0.0000);
+\coordinate (b3) at (3.0600,0.0000);
+\coordinate (b4) at (4.0800,0.0000);
+\draw[] (a0) to[] (b0);
+\draw[] (a0) to[] (b1);
+\draw[] (a0) to[] (b2);
+\draw[] (a1) to[] (b0);
+\draw[] (a1) to[] (b1);
+\draw[] (a2) to[] (b0);
+\draw[] (a2) to[] (b1);
+\draw[] (a3) to[] (b2);
+\draw[] (a3) to[] (b3);
+\draw[] (a4) to[] (b4);
+\draw[fill=white] (a0) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (a0) {3};
+\draw[fill=white] (a1) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (a1) {2};
+\draw[fill=white] (a2) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (a2) {2};
+\draw[fill=white] (a3) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (a3) {2};
+\draw[fill=white] (a4) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (a4) {1};
+\draw[fill=white] (b0) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (b0) {3};
+\draw[fill=white] (b1) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (b1) {3};
+\draw[fill=white] (b2) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (b2) {2};
+\draw[fill=white] (b3) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (b3) {1};
+\draw[fill=white] (b4) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (b4) {1};
+
+\end{tikzpicture}
+\end{document}

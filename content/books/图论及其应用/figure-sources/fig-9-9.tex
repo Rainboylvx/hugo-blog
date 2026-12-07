@@ -1,0 +1,73 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[] (0,0) circle[radius=1.47];
+\coordinate (a) at (-1.2979,0.6901);
+\coordinate (c) at (1.0924,0.9836);
+\coordinate (d) at (1.4557,0.2046);
+\coordinate (e) at (1.3899,-0.4786);
+\coordinate (f) at (0.6901,-1.2979);
+\coordinate (g) at (-0.4543,-1.3981);
+\coordinate (h) at (-1.3212,-0.6444);
+\coordinate (i) at (-1.4664,-0.1025);
+\coordinate (j) at (0.0000,1.9400);
+\coordinate (k) at (0.0000,1.4700);
+\coordinate (r) at (0.0800,-0.8500);
+\coordinate (l) at (-0.1000,0.5600);
+\coordinate (m) at (-0.4500,0.1500);
+\coordinate (n) at (0.3400,0.2200);
+\coordinate (o) at (-0.0200,-0.1050);
+\coordinate (s) at (-2.2000,0.5300);
+\coordinate (t) at (-2.5000,-0.2300);
+\draw[match] (a) to[bend left=34] (j);
+\draw[match] (j) to[bend left=28] (c);
+\draw[match] (j) to[] (k);
+\draw[] (k) to[] (l);
+\draw[] (l) to[] (m);
+\draw[] (l) to[] (n);
+\draw[] (m) to[] (n);
+\draw[] (m) to[] (o);
+\draw[] (n) to[] (o);
+\draw[] (m) to[] (a);
+\draw[] (n) to[] (c);
+\draw[other] (i) to[] (r);
+\draw[other] (r) to[] (f);
+\draw[other] (g) to[] (r);
+\draw[other] (r) to[] (d);
+\draw[wave] (h) to[bend left=19] (e);
+\draw[densely dashdotted] (i) to[] (s);
+\draw[densely dashdotted] (i) to[] (t);
+\draw[densely dashdotted] (s) to[] (t);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (e) circle[radius=1.45pt];
+\draw[fill=white] (f) circle[radius=1.45pt];
+\draw[fill=white] (g) circle[radius=1.45pt];
+\draw[fill=white] (h) circle[radius=1.45pt];
+\draw[fill=white] (i) circle[radius=1.45pt];
+\draw[fill=white] (j) circle[radius=1.45pt];
+\draw[fill=white] (k) circle[radius=1.45pt];
+\draw[fill=white] (r) circle[radius=1.45pt];
+\draw[fill=white] (l) circle[radius=1.45pt];
+\draw[fill=white] (m) circle[radius=1.45pt];
+\draw[fill=white] (n) circle[radius=1.45pt];
+\draw[fill=white] (o) circle[radius=1.45pt];
+\draw[fill=white] (s) circle[radius=1.45pt];
+\draw[fill=white] (t) circle[radius=1.45pt];
+\node[inner sep=1pt,fill=white] at (-1.0500,1.7500) {$B_1$};
+\node[inner sep=1pt,fill=white] at (0.1600,0.6100) {$B_2$};
+\node[inner sep=1pt,fill=white] at (0.0500,-1.1100) {$B_3$};
+\node[inner sep=1pt,fill=white] at (0.3300,-0.4800) {$B_4$};
+\node[inner sep=1pt,fill=white] at (-2.1300,0.0600) {$B_5$};
+
+\end{tikzpicture}
+\end{document}

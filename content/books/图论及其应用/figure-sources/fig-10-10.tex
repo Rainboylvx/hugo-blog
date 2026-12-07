@@ -1,0 +1,101 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (v000) at (0.0000,2.7000);
+\coordinate (v001) at (-1.4800,1.8000);
+\coordinate (v100) at (1.4800,1.8000);
+\coordinate (v010) at (0.0000,1.0500);
+\coordinate (v101) at (0.0000,-0.1500);
+\coordinate (v011) at (-1.4800,-0.9300);
+\coordinate (v110) at (1.4800,-0.9300);
+\coordinate (v111) at (0.0000,-1.8000);
+\draw[arc] (v000) .. controls +(-.83,0.8) and +(.83,0.8) .. (v000);
+\node[above] at (0.0000,3.3480) {$a_{1}$};
+\draw[arc] (v000) to[] (v001);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (-0.8231,2.3867) {$a_{2}$};
+\draw[arc] (v001) to[] (v011);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (-1.3200,0.4350) {$a_{3}$};
+\draw[arc] (v011) to[] (v111);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (-0.8211,-1.5029) {$a_{4}$};
+\draw[arc] (v111) .. controls +(-.83,-0.8) and +(.83,-0.8) .. (v111);
+\node[below] at (0.0000,-2.4480) {$a_{5}$};
+\draw[arc] (v111) to[] (v110);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (0.6589,-1.2271) {$a_{6}$};
+\draw[arc] (v110) to[] (v100);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (1.3200,0.4350) {$a_{7}$};
+\draw[arc] (v100) to[] (v001);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (0.0000,1.6400) {$a_{8}$};
+\draw[arc] (v001) to[] (v010);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (-0.8123,1.2823) {$a_{9}$};
+\draw[arc] (v010) to[bend left=22] (v101);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (0.3000,0.4500) {$a_{10}$};
+\draw[arc] (v101) to[] (v011);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (-0.8146,-0.3985) {$a_{11}$};
+\draw[arc] (v011) to[] (v110);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (0.0000,-1.0900) {$a_{12}$};
+\draw[arc] (v110) to[] (v101);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (0.6654,-0.6815) {$a_{13}$};
+\draw[arc] (v101) to[bend left=22] (v010);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (-0.3000,0.4500) {$a_{14}$};
+\draw[arc] (v010) to[] (v100);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (0.8123,1.2823) {$a_{15}$};
+\draw[arc] (v100) to[] (v000);
+\node[fill=white,inner sep=.7pt,font=\scriptsize] at (0.6569,2.1133) {$a_{16}$};
+\node[draw,fill=white,circle,inner sep=1.1pt,font=\scriptsize] at (0.0000,2.7000) {000};
+\node[draw,fill=white,circle,inner sep=1.1pt,font=\scriptsize] at (-1.4800,1.8000) {001};
+\node[draw,fill=white,circle,inner sep=1.1pt,font=\scriptsize] at (1.4800,1.8000) {100};
+\node[draw,fill=white,circle,inner sep=1.1pt,font=\scriptsize] at (0.0000,1.0500) {010};
+\node[draw,fill=white,circle,inner sep=1.1pt,font=\scriptsize] at (0.0000,-0.1500) {101};
+\node[draw,fill=white,circle,inner sep=1.1pt,font=\scriptsize] at (-1.4800,-0.9300) {011};
+\node[draw,fill=white,circle,inner sep=1.1pt,font=\scriptsize] at (1.4800,-0.9300) {110};
+\node[draw,fill=white,circle,inner sep=1.1pt,font=\scriptsize] at (0.0000,-1.8000) {111};
+\node[] at (2.6000,2.7400) {弧};
+\node[] at (3.2800,2.7400) {标号};
+\draw[] (2.34,2.48)--(3.74,2.48);
+\node[] at (2.6000,2.2100) {$a_{1}$};
+\node[] at (3.2800,2.2100) {0000};
+\node[] at (2.6000,1.7700) {$a_{2}$};
+\node[] at (3.2800,1.7700) {0001};
+\node[] at (2.6000,1.3300) {$a_{3}$};
+\node[] at (3.2800,1.3300) {0011};
+\node[] at (2.6000,0.8900) {$a_{4}$};
+\node[] at (3.2800,0.8900) {0111};
+\node[] at (2.6000,0.4500) {$a_{5}$};
+\node[] at (3.2800,0.4500) {1111};
+\node[] at (2.6000,0.0100) {$a_{6}$};
+\node[] at (3.2800,0.0100) {1110};
+\node[] at (2.6000,-0.4300) {$a_{7}$};
+\node[] at (3.2800,-0.4300) {1100};
+\node[] at (2.6000,-0.8700) {$a_{8}$};
+\node[] at (3.2800,-0.8700) {1001};
+\node[] at (4.3500,2.7400) {弧};
+\node[] at (5.0300,2.7400) {标号};
+\draw[] (4.09,2.48)--(5.489999999999999,2.48);
+\node[] at (4.3500,2.2100) {$a_{9}$};
+\node[] at (5.0300,2.2100) {0010};
+\node[] at (4.3500,1.7700) {$a_{10}$};
+\node[] at (5.0300,1.7700) {0101};
+\node[] at (4.3500,1.3300) {$a_{11}$};
+\node[] at (5.0300,1.3300) {1011};
+\node[] at (4.3500,0.8900) {$a_{12}$};
+\node[] at (5.0300,0.8900) {0110};
+\node[] at (4.3500,0.4500) {$a_{13}$};
+\node[] at (5.0300,0.4500) {1101};
+\node[] at (4.3500,0.0100) {$a_{14}$};
+\node[] at (5.0300,0.0100) {1010};
+\node[] at (4.3500,-0.4300) {$a_{15}$};
+\node[] at (5.0300,-0.4300) {0100};
+\node[] at (4.3500,-0.8700) {$a_{16}$};
+\node[] at (5.0300,-0.8700) {1000};
+
+\end{tikzpicture}
+\end{document}

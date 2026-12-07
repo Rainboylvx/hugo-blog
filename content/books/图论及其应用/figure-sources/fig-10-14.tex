@@ -1,0 +1,41 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (a) at (0.0000,1.6500);
+\coordinate (b) at (-0.9100,0.0000);
+\coordinate (c) at (0.9100,0.0000);
+\draw[arc] (b) to[] (a);
+\draw[arc] (a) to[] (c);
+\draw[arc] (c) to[] (b);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\node[] at (0.0000,-0.3800) {(a)};
+\begin{scope}[shift={(2.73,0)}]
+\coordinate (a) at (0.0000,1.6500);
+\coordinate (b) at (-0.9100,0.0000);
+\coordinate (c) at (0.9100,0.0000);
+\coordinate (d) at (0.0000,0.5400);
+\draw[arc] (b) to[] (a);
+\draw[arc] (a) to[] (c);
+\draw[arc] (c) to[] (b);
+\draw[arc] (a) to[] (d);
+\draw[arc] (d) to[] (b);
+\draw[arc] (d) to[] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\end{scope}
+\node[] at (2.7300,-0.3800) {(b)};
+
+\end{tikzpicture}
+\end{document}

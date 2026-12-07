@@ -1,0 +1,100 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (v0) at (0.0000,0.0000);
+\coordinate (v1) at (0.0000,0.9500);
+\coordinate (v2) at (0.5700,0.0000);
+\coordinate (v3) at (0.5700,0.9500);
+\coordinate (v4) at (1.1400,0.0000);
+\coordinate (v5) at (1.1400,0.9500);
+\coordinate (v6) at (2.4300,0.0000);
+\coordinate (v7) at (2.4300,0.9500);
+\coordinate (v8) at (3.0000,0.0000);
+\coordinate (v9) at (3.0000,0.9500);
+\coordinate (v10) at (-0.5000,0.4750);
+\coordinate (v11) at (3.5000,0.4750);
+\draw[] (v0) to[] (v1);
+\draw[] (v2) to[] (v3);
+\draw[] (v4) to[] (v5);
+\draw[] (v6) to[] (v7);
+\draw[] (v8) to[] (v9);
+\draw[] (v0) to[] (v2);
+\draw[] (v2) to[] (v4);
+\draw[] (v6) to[] (v8);
+\draw[] (v1) to[] (v3);
+\draw[] (v3) to[] (v5);
+\draw[] (v7) to[] (v9);
+\draw[densely dashed] (v4) to[] (v6);
+\draw[densely dashed] (v5) to[] (v7);
+\draw[] (v10) to[] (v0);
+\draw[] (v10) to[] (v1);
+\draw[] (v11) to[] (v8);
+\draw[] (v11) to[] (v9);
+\draw[] (v10) to[out=-73,in=-107] (v11);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\draw[fill=white] (v9) circle[radius=1.45pt];
+\draw[fill=white] (v10) circle[radius=1.45pt];
+\draw[fill=white] (v11) circle[radius=1.45pt];
+\node[] at (1.5000,-1.0900) {$\nu$ 为偶数};
+\begin{scope}[shift={(4.55,0)}]
+\coordinate (v0) at (0.0000,0.0000);
+\coordinate (v1) at (0.0000,0.9500);
+\coordinate (v2) at (0.5700,0.0000);
+\coordinate (v3) at (0.5700,0.9500);
+\coordinate (v4) at (1.1400,0.0000);
+\coordinate (v5) at (1.1400,0.9500);
+\coordinate (v6) at (2.4300,0.0000);
+\coordinate (v7) at (2.4300,0.9500);
+\coordinate (v8) at (3.0000,0.0000);
+\coordinate (v9) at (3.0000,0.9500);
+\coordinate (v10) at (1.5000,-0.7000);
+\draw[] (v0) to[] (v1);
+\draw[] (v2) to[] (v3);
+\draw[] (v4) to[] (v5);
+\draw[] (v6) to[] (v7);
+\draw[] (v8) to[] (v9);
+\draw[] (v0) to[] (v2);
+\draw[] (v2) to[] (v4);
+\draw[] (v6) to[] (v8);
+\draw[] (v1) to[] (v3);
+\draw[] (v3) to[] (v5);
+\draw[] (v7) to[] (v9);
+\draw[densely dashed] (v4) to[] (v6);
+\draw[densely dashed] (v5) to[] (v7);
+\draw[] (v10) to[] (v0);
+\draw[] (v10) to[] (v8);
+\draw[] (v1) to[out=158,in=180] (v10);
+\draw[] (v9) to[out=22,in=0] (v10);
+\draw[fill=white] (v0) circle[radius=1.45pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\draw[fill=white] (v2) circle[radius=1.45pt];
+\draw[fill=white] (v3) circle[radius=1.45pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\draw[fill=white] (v5) circle[radius=1.45pt];
+\draw[fill=white] (v6) circle[radius=1.45pt];
+\draw[fill=white] (v7) circle[radius=1.45pt];
+\draw[fill=white] (v8) circle[radius=1.45pt];
+\draw[fill=white] (v9) circle[radius=1.45pt];
+\draw[fill=white] (v10) circle[radius=1.45pt];
+\node[] at (1.5000,-1.0900) {$\nu$ 为奇数};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

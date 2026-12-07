@@ -1,0 +1,47 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (a) at (0.0000,0.0000);
+\coordinate (b) at (1.6500,0.0000);
+\coordinate (c) at (1.6500,1.0700);
+\coordinate (d) at (0.0000,1.0700);
+\coordinate (e) at (0.8250,1.7200);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (c);
+\draw[] (c) to[] (d);
+\draw[] (d) to[] (a);
+\draw[] (d) to[] (e);
+\draw[] (e) to[] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\fill (b) circle[radius=1.35pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\fill (d) circle[radius=1.35pt];
+\fill (e) circle[radius=1.35pt];
+\draw[{Stealth[length=2mm]}-{Stealth[length=2mm]}] (2.18,.78)--(3.12,.78);
+\begin{scope}[shift={(4.55,0)}]
+\coordinate (ac) at (0.0000,0.5500);
+\coordinate (b) at (-0.9300,0.0000);
+\coordinate (d) at (0.8500,1.0200);
+\coordinate (e) at (0.0000,1.6300);
+\draw[] (ac) to[bend left=18] (b);
+\draw[] (ac) to[bend right=18] (b);
+\draw[] (ac) to[bend left=18] (d);
+\draw[] (ac) to[bend right=18] (d);
+\draw[] (ac) to[] (e);
+\draw[] (d) to[] (e);
+\draw[fill=white] (ac) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\fill (d) circle[radius=1.35pt];
+\fill (e) circle[radius=1.35pt];
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

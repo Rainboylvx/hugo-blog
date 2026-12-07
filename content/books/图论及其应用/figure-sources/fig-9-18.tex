@@ -1,0 +1,50 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (u) at (0.0000,1.3300);
+\coordinate (v) at (-0.0000,-1.3300);
+\coordinate (a) at (-1.3300,0.0000);
+\coordinate (b) at (-1.0038,-0.8726);
+\coordinate (c) at (0.9071,0.9727);
+\coordinate (o) at (-2.3800,-0.0300);
+\draw[] (0,0) circle[radius=1.33];
+\draw[match] (a) .. controls (-1.76,.17) and (-2.03,-.12) .. (o) .. controls (-2.02,-.67) and (-1.48,-.91) .. (b);
+\draw[] (o) .. controls (-2.02,1.03) and (-1.76,1.83) .. (-.81,1.67) .. controls (.08,1.65) and (.62,2.0) .. (c);
+\draw[fill=white] (u) circle[radius=1.55pt];
+\draw[fill=white] (v) circle[radius=1.55pt];
+\draw[fill=white] (a) circle[radius=1.55pt];
+\draw[fill=white] (b) circle[radius=1.55pt];
+\draw[fill=white] (c) circle[radius=1.55pt];
+\draw[fill=white] (o) circle[radius=1.55pt];
+\node[] at (0.0000,1.5000) {$u$};
+\node[] at (0.0000,-1.5000) {$v$};
+\node[] at (-0.4500,-1.8700) {(a)};
+\begin{scope}[shift={(4.52,0)}]
+\coordinate (u) at (0.0000,1.3300);
+\coordinate (v) at (-0.0000,-1.3300);
+\coordinate (a) at (-1.3300,0.0000);
+\coordinate (b) at (-1.0038,-0.8726);
+\coordinate (c) at (0.9071,0.9727);
+\coordinate (o) at (-2.3800,-0.0300);
+\draw[match] (a) arc[start angle=180,end angle=-139,radius=1.33];
+\draw[other] (a) arc[start angle=180,end angle=221,radius=1.33];
+\draw[match] (a) .. controls (-1.98,-.11) and (-2.01,-.78) .. (b);
+\draw[fill=white] (a) circle[radius=1.55pt];
+\draw[fill=white] (b) circle[radius=1.55pt];
+\draw[fill=white] (u) circle[radius=1.55pt];
+\draw[fill=white] (v) circle[radius=1.55pt];
+\node[] at (0.0000,1.5000) {$u$};
+\node[] at (0.0000,-1.5000) {$v$};
+\node[] at (0.0000,-1.8700) {(b)};
+\end{scope}
+
+\end{tikzpicture}
+\end{document}

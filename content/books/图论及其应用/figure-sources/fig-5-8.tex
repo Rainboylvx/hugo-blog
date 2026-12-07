@@ -1,0 +1,75 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (x) at (0.0000,0.0000);
+\coordinate (y) at (0.7000,1.0000);
+\coordinate (z) at (1.4000,0.0000);
+\coordinate (a) at (-0.5500,0.8100);
+\coordinate (b) at (-0.6200,1.7000);
+\coordinate (c) at (0.6500,1.5700);
+\coordinate (d) at (2.0000,1.9200);
+\coordinate (w) at (2.0400,0.8900);
+\coordinate (e) at (0.6200,-0.8100);
+\coordinate (f) at (2.1000,-0.5000);
+\draw[] (x) to[] (y);
+\draw[] (y) to[] (z);
+\draw[match] (x) to[] (z);
+\draw[wave] (z) to[] (f);
+\draw[match] (f) to[] (e);
+\draw[wave] (e) to[] (x);
+\draw[match] (y) to[] (a);
+\draw[wave] (a) to[] (b);
+\draw[match] (b) to[] (c);
+\draw[wave] (c) to[] (d);
+\draw[match] (d) to[] (w);
+\draw[wave] (w) to[] (y);
+\fill (x) circle[radius=1.35pt];
+\node[below,inner sep=2pt] at (x) {$x$};
+\fill (y) circle[radius=1.35pt];
+\node[above right,inner sep=2pt] at (y) {$y$};
+\fill (z) circle[radius=1.35pt];
+\node[below,inner sep=2pt] at (z) {$z$};
+\fill (w) circle[radius=1.35pt];
+\node[above right,inner sep=2pt] at (w) {$w$};
+\begin{scope}[shift={(3.7,0)}]
+\coordinate (x) at (0.0000,0.0000);
+\coordinate (y) at (0.7000,1.0000);
+\coordinate (z) at (1.4000,0.0000);
+\coordinate (a) at (-0.4500,1.4500);
+\coordinate (w) at (1.9400,1.1800);
+\coordinate (b) at (2.9000,1.9600);
+\coordinate (c) at (3.4800,0.8100);
+\coordinate (d) at (2.6200,-0.1300);
+\draw[] (x) to[] (y);
+\draw[] (y) to[] (z);
+\draw[match] (x) to[] (z);
+\draw[wave] (z) to[] (d);
+\draw[match] (d) to[] (c);
+\draw[wave] (c) to[] (b);
+\draw[match] (b) to[] (w);
+\draw[wave] (w) to[] (y);
+\draw[match] (y) to[] (a);
+\draw[wave] (a) to[] (x);
+\fill (x) circle[radius=1.35pt];
+\node[below,inner sep=2pt] at (x) {$x$};
+\fill (y) circle[radius=1.35pt];
+\node[above right,inner sep=2pt] at (y) {$y$};
+\fill (z) circle[radius=1.35pt];
+\node[below,inner sep=2pt] at (z) {$z$};
+\fill (w) circle[radius=1.35pt];
+\node[above right,inner sep=2pt] at (w) {$w$};
+\end{scope}
+\node[] at (0.7000,-1.1700) {(a)};
+\node[] at (5.2000,-1.1700) {(b)};
+\node[] at (3.2500,-1.6500) {\tikz[baseline=-.5ex]\draw[match] (0,0)--(.5,0); $M_1$\qquad \tikz[baseline=-.5ex]\draw[wave] (0,0)--(.5,0); $M_2$};
+
+\end{tikzpicture}
+\end{document}

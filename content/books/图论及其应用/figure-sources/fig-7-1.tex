@@ -1,62 +1,62 @@
 \documentclass[border=7pt]{standalone}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
 \definecolor{ink}{HTML}{202936}
 \definecolor{accent}{HTML}{315F91}
-\definecolor{muted}{HTML}{66768A}
 \begin{document}
-\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
-  emphasis/.style={draw=accent,line width=1.5pt},
-  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
-\begin{scope}[xshift=0cm]
-\coordinate (v0) at (0.000,1.000);
-\coordinate (v1) at (-0.951,0.309);
-\coordinate (v2) at (-0.588,-0.809);
-\coordinate (v3) at (0.588,-0.809);
-\coordinate (v4) at (0.951,0.309);
-\coordinate (v5) at (0.000,0.000);
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (v0) at (0.0000,1.0500);
+\coordinate (v1) at (0.9986,0.3245);
+\coordinate (v2) at (0.6172,-0.8495);
+\coordinate (v3) at (-0.6172,-0.8495);
+\coordinate (v4) at (-0.9986,0.3245);
+\coordinate (hub) at (0.0000,0.0000);
 \draw[] (v0) to[] (v1);
 \draw[] (v1) to[] (v2);
 \draw[] (v2) to[] (v3);
 \draw[] (v3) to[] (v4);
 \draw[] (v4) to[] (v0);
-\draw[] (v0) to[] (v5);
-\draw[] (v1) to[] (v5);
-\draw[] (v2) to[] (v5);
-\draw[] (v3) to[] (v5);
-\draw[] (v4) to[] (v5);
-\fill (v0) circle[radius=1.5pt];
-\fill (v1) circle[radius=1.5pt];
-\fill (v2) circle[radius=1.5pt];
-\fill (v3) circle[radius=1.5pt];
-\fill (v4) circle[radius=1.5pt];
-\fill (v5) circle[radius=1.5pt];
-\end{scope}\begin{scope}[xshift=0cm]\draw[fill=white] (v5) circle[radius=2.0pt];\end{scope}
-\begin{scope}[xshift=2.85cm]
-\coordinate (v0) at (0.000,1.000);
-\coordinate (v1) at (-0.951,0.309);
-\coordinate (v2) at (-0.588,-0.809);
-\coordinate (v3) at (0.588,-0.809);
-\coordinate (v4) at (0.951,0.309);
-\coordinate (v5) at (0.000,0.000);
+\draw[] (v0) to[] (hub);
+\draw[] (v1) to[] (hub);
+\draw[] (v2) to[] (hub);
+\draw[] (v3) to[] (hub);
+\draw[] (v4) to[] (hub);
+\fill (v0) circle[radius=1.35pt];
+\fill (v1) circle[radius=1.35pt];
+\fill (v2) circle[radius=1.35pt];
+\fill (v3) circle[radius=1.35pt];
+\fill (v4) circle[radius=1.35pt];
+\draw[fill=white] (hub) circle[radius=1.45pt];
+\begin{scope}[shift={(2.8,0)}]
+\coordinate (v0) at (0.0000,1.0500);
+\coordinate (v1) at (0.9986,0.3245);
+\coordinate (v2) at (0.6172,-0.8495);
+\coordinate (v3) at (-0.6172,-0.8495);
+\coordinate (v4) at (-0.9986,0.3245);
+\coordinate (hub) at (0.0000,0.0000);
 \draw[] (v0) to[] (v1);
 \draw[] (v1) to[] (v2);
 \draw[] (v2) to[] (v3);
 \draw[] (v3) to[] (v4);
 \draw[] (v4) to[] (v0);
-\draw[] (v0) to[] (v5);
-\draw[] (v1) to[] (v5);
-\draw[] (v2) to[] (v5);
-\draw[] (v3) to[] (v5);
-\draw[] (v4) to[] (v5);
-\fill (v0) circle[radius=1.5pt];
-\fill (v1) circle[radius=1.5pt];
-\fill (v2) circle[radius=1.5pt];
-\fill (v3) circle[radius=1.5pt];
-\fill (v4) circle[radius=1.5pt];
-\fill (v5) circle[radius=1.5pt];
-\end{scope}\begin{scope}[xshift=2.85cm]\draw[fill=white] (v1) circle[radius=2.0pt];\draw[fill=white] (v4) circle[radius=2.0pt];\end{scope}
-\node at (0,-1.22) {(a)};
-\node at (2.85,-1.22) {(b)};
+\draw[] (v0) to[] (hub);
+\draw[] (v1) to[] (hub);
+\draw[] (v2) to[] (hub);
+\draw[] (v3) to[] (hub);
+\draw[] (v4) to[] (hub);
+\fill (v0) circle[radius=1.35pt];
+\draw[fill=white] (v1) circle[radius=1.45pt];
+\fill (v2) circle[radius=1.35pt];
+\fill (v3) circle[radius=1.35pt];
+\draw[fill=white] (v4) circle[radius=1.45pt];
+\fill (hub) circle[radius=1.35pt];
+\end{scope}
+\node[] at (0.0000,-1.2300) {(a)};
+\node[] at (2.8000,-1.2300) {(b)};
+
 \end{tikzpicture}
 \end{document}

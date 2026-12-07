@@ -1,60 +1,80 @@
 \documentclass[border=7pt]{standalone}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,decorations.markings}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
 \definecolor{ink}{HTML}{202936}
 \definecolor{accent}{HTML}{315F91}
-\definecolor{muted}{HTML}{66768A}
 \begin{document}
-\begin{tikzpicture}[draw=ink,text=ink,line width=.75pt,line cap=round,line join=round,
-  emphasis/.style={draw=accent,line width=1.5pt},
-  directed/.style={postaction={decorate},decoration={markings,mark=at position .56 with {\arrow{Stealth}}}}]
-\begin{scope}[xshift=0.0cm]
-\coordinate (v0) at (-0.380,0.000);
-\coordinate (v1) at (0.380,0.000);
-\coordinate (v2) at (0.000,0.650);
-\draw[] (v0) to[] (v1);
-\draw[] (v1) to[] (v2);
-\draw[] (v2) to[] (v0);
-\end{scope}\begin{scope}[xshift=0.0cm]\fill[accent] (0,0.65) circle (2.3pt);\fill (-0.38,0) circle (2.3pt);\draw[fill=white] (0.38,0) circle (2.3pt);\end{scope}
-\begin{scope}[xshift=0.99cm]
-\coordinate (v0) at (-0.380,0.000);
-\coordinate (v1) at (0.380,0.000);
-\coordinate (v2) at (0.000,0.650);
-\draw[] (v0) to[] (v1);
-\draw[] (v1) to[] (v2);
-\draw[] (v2) to[] (v0);
-\end{scope}\begin{scope}[xshift=0.99cm]\fill[accent] (0,0.65) circle (2.3pt);\fill (0.38,0) circle (2.3pt);\draw[fill=white] (-0.38,0) circle (2.3pt);\end{scope}
-\begin{scope}[xshift=1.98cm]
-\coordinate (v0) at (-0.380,0.000);
-\coordinate (v1) at (0.380,0.000);
-\coordinate (v2) at (0.000,0.650);
-\draw[] (v0) to[] (v1);
-\draw[] (v1) to[] (v2);
-\draw[] (v2) to[] (v0);
-\end{scope}\begin{scope}[xshift=1.98cm]\fill[accent] (-0.38,0) circle (2.3pt);\fill (0,0.65) circle (2.3pt);\draw[fill=white] (0.38,0) circle (2.3pt);\end{scope}
-\begin{scope}[xshift=2.9699999999999998cm]
-\coordinate (v0) at (-0.380,0.000);
-\coordinate (v1) at (0.380,0.000);
-\coordinate (v2) at (0.000,0.650);
-\draw[] (v0) to[] (v1);
-\draw[] (v1) to[] (v2);
-\draw[] (v2) to[] (v0);
-\end{scope}\begin{scope}[xshift=2.9699999999999998cm]\fill[accent] (0.38,0) circle (2.3pt);\fill (0,0.65) circle (2.3pt);\draw[fill=white] (-0.38,0) circle (2.3pt);\end{scope}
-\begin{scope}[xshift=3.96cm]
-\coordinate (v0) at (-0.380,0.000);
-\coordinate (v1) at (0.380,0.000);
-\coordinate (v2) at (0.000,0.650);
-\draw[] (v0) to[] (v1);
-\draw[] (v1) to[] (v2);
-\draw[] (v2) to[] (v0);
-\end{scope}\begin{scope}[xshift=3.96cm]\fill[accent] (-0.38,0) circle (2.3pt);\fill (0.38,0) circle (2.3pt);\draw[fill=white] (0,0.65) circle (2.3pt);\end{scope}
-\begin{scope}[xshift=4.95cm]
-\coordinate (v0) at (-0.380,0.000);
-\coordinate (v1) at (0.380,0.000);
-\coordinate (v2) at (0.000,0.650);
-\draw[] (v0) to[] (v1);
-\draw[] (v1) to[] (v2);
-\draw[] (v2) to[] (v0);
-\end{scope}\begin{scope}[xshift=4.95cm]\fill[accent] (0.38,0) circle (2.3pt);\fill (-0.38,0) circle (2.3pt);\draw[fill=white] (0,0.65) circle (2.3pt);\end{scope}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(0.0,0)}]
+\coordinate (a) at (0.0000,0.7200);
+\coordinate (b) at (-0.4200,0.0000);
+\coordinate (c) at (0.4200,0.0000);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (c);
+\draw[] (c) to[] (a);
+\draw[fill=white] (a) circle[radius=1.55pt];
+\draw[fill=ink] (b) circle[radius=1.55pt];
+\draw[fill=accent,draw=accent] (c) circle[radius=1.55pt];
+\end{scope}
+\begin{scope}[shift={(1.12,0)}]
+\coordinate (a) at (0.0000,0.7200);
+\coordinate (b) at (-0.4200,0.0000);
+\coordinate (c) at (0.4200,0.0000);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (c);
+\draw[] (c) to[] (a);
+\draw[fill=white] (a) circle[radius=1.55pt];
+\draw[fill=accent,draw=accent] (b) circle[radius=1.55pt];
+\draw[fill=ink] (c) circle[radius=1.55pt];
+\end{scope}
+\begin{scope}[shift={(2.24,0)}]
+\coordinate (a) at (0.0000,0.7200);
+\coordinate (b) at (-0.4200,0.0000);
+\coordinate (c) at (0.4200,0.0000);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (c);
+\draw[] (c) to[] (a);
+\draw[fill=ink] (a) circle[radius=1.55pt];
+\draw[fill=white] (b) circle[radius=1.55pt];
+\draw[fill=accent,draw=accent] (c) circle[radius=1.55pt];
+\end{scope}
+\begin{scope}[shift={(3.3600000000000003,0)}]
+\coordinate (a) at (0.0000,0.7200);
+\coordinate (b) at (-0.4200,0.0000);
+\coordinate (c) at (0.4200,0.0000);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (c);
+\draw[] (c) to[] (a);
+\draw[fill=ink] (a) circle[radius=1.55pt];
+\draw[fill=accent,draw=accent] (b) circle[radius=1.55pt];
+\draw[fill=white] (c) circle[radius=1.55pt];
+\end{scope}
+\begin{scope}[shift={(4.48,0)}]
+\coordinate (a) at (0.0000,0.7200);
+\coordinate (b) at (-0.4200,0.0000);
+\coordinate (c) at (0.4200,0.0000);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (c);
+\draw[] (c) to[] (a);
+\draw[fill=accent,draw=accent] (a) circle[radius=1.55pt];
+\draw[fill=white] (b) circle[radius=1.55pt];
+\draw[fill=ink] (c) circle[radius=1.55pt];
+\end{scope}
+\begin{scope}[shift={(5.6000000000000005,0)}]
+\coordinate (a) at (0.0000,0.7200);
+\coordinate (b) at (-0.4200,0.0000);
+\coordinate (c) at (0.4200,0.0000);
+\draw[] (a) to[] (b);
+\draw[] (b) to[] (c);
+\draw[] (c) to[] (a);
+\draw[fill=accent,draw=accent] (a) circle[radius=1.55pt];
+\draw[fill=ink] (b) circle[radius=1.55pt];
+\draw[fill=white] (c) circle[radius=1.55pt];
+\end{scope}
+
 \end{tikzpicture}
 \end{document}

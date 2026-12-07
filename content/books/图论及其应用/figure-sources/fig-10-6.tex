@@ -1,0 +1,40 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.markings,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  arc/.style={postaction={decorate},decoration={markings,mark=at position .55 with {\arrow{Stealth[length=1.8mm]}}}}, match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\draw[arc] (0.6080,0.8683) arc[start angle=55,end angle=4,radius=1.06];
+\draw[arc] (1.0574,0.0739) arc[start angle=4,end angle=-51,radius=1.06];
+\draw[arc] (0.6671,-0.8238) arc[start angle=-51,end angle=-305,radius=1.06];
+\draw[] (3.4600,0.8600) circle[radius=0.55];
+\draw[] (3.4700,-0.7600) circle[radius=0.56];
+\coordinate (u) at (0.6080,0.8683);
+\coordinate (v) at (1.0574,0.0739);
+\coordinate (z) at (0.6671,-0.8238);
+\coordinate (t) at (3.2400,0.5200);
+\coordinate (w) at (3.2700,-0.4000);
+\draw[arc] (u) to[] (t);
+\draw[arc] (t) to[] (w);
+\draw[arc] (w) to[] (z);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\draw[fill=white] (v) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (v) {$v_1$};
+\draw[fill=white] (z) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (z) {$v_2$};
+\draw[fill=white] (t) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (t) {$v$};
+\draw[fill=white] (w) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (w) {$w$};
+\node[] at (0.5300,1.1700) {$u=v_0$};
+\node[] at (0.0000,0.0000) {$C$};
+\node[] at (3.5200,0.9300) {$S$};
+\node[] at (3.5300,-0.7700) {$T$};
+
+\end{tikzpicture}
+\end{document}

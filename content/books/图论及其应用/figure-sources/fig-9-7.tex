@@ -1,0 +1,136 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz,fontspec}
+\setmainfont{Noto Sans CJK SC}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[scale=1.20]
+\coordinate (a) at (0.0000,0.0000);
+\coordinate (b) at (1.3900,1.2200);
+\coordinate (c) at (1.4300,0.2600);
+\coordinate (d) at (2.8000,1.1500);
+\coordinate (e) at (2.4200,-1.0500);
+\coordinate (f) at (0.4800,1.6800);
+\draw[] (b) to[] (d);
+\draw[] (d) to[] (e);
+\draw[] (c) to[] (e);
+\draw[] (a) to[] (e);
+\draw[] (a) to[bend right=20] (c);
+\draw[] (a) to[bend left=24] (c);
+\draw[] (a) to[] (b);
+\draw[] (f) to[] (b);
+\draw[] (b) to[] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (e) circle[radius=1.45pt];
+\draw[fill=white] (f) circle[radius=1.45pt];
+\node[inner sep=1pt] at (2.0800,1.3800) {$e_1$};
+\node[inner sep=1pt] at (2.8000,0.1200) {$e_2$};
+\node[inner sep=1pt] at (2.1000,-0.3300) {$e_3$};
+\node[inner sep=1pt] at (1.0000,-0.7200) {$e_4$};
+\node[inner sep=1pt] at (0.6300,-0.2350) {$e_5$};
+\node[inner sep=1pt] at (0.4800,0.4050) {$e_6$};
+\node[inner sep=1pt] at (0.2800,0.7000) {$e_7$};
+\node[inner sep=1pt] at (0.9500,1.6800) {$e_8$};
+\node[inner sep=1pt] at (1.5700,0.8900) {$e_9$};
+\node[inner sep=1pt] at (0.8100,2.1100) {$f_1$};
+\node[inner sep=1pt] at (2.0400,0.5600) {$f_2$};
+\node[inner sep=1pt] at (1.2900,-0.4200) {$f_3$};
+\node[inner sep=1pt] at (0.7000,0.0950) {$f_4$};
+\node[inner sep=1pt] at (0.9900,0.7200) {$f_5$};
+\node[] at (1.3800,-1.6100) {(a) $G$};
+\begin{scope}[shift={(4.2,0)}]
+\coordinate (f1) at (1.3900,0.5500);
+\coordinate (f2) at (2.6300,1.7300);
+\coordinate (f3) at (2.7300,-0.6700);
+\coordinate (f4) at (0.1300,-1.0300);
+\coordinate (f5) at (0.4700,1.5200);
+\draw[accent] (f1) to[bend left=16] (f2);
+\node[accent,inner sep=1pt] at (1.9100,1.3600) {$e_1^*$};
+\draw[accent] (f1) to[bend right=18] (f2);
+\node[accent,inner sep=1pt] at (2.2900,0.8500) {$e_2^*$};
+\draw[accent] (f2)--(f3);
+\node[accent,inner sep=1pt] at (2.8400,0.6000) {$e_3^*$};
+\draw[accent] (f1)--(f3);
+\node[accent,inner sep=1pt] at (2.0400,-0.1660) {$e_4^*$};
+\draw[accent] (f3)--(f4);
+\node[accent,inner sep=1pt] at (1.3700,-0.9700) {$e_5^*$};
+\draw[accent] (f4)--(f5);
+\node[accent,inner sep=1pt] at (0.1400,0.2800) {$e_6^*$};
+\draw[accent] (f1)--(f5);
+\node[accent,inner sep=1pt] at (0.8500,1.0500) {$e_7^*$};
+\draw[accent] (f1) .. controls (.96,.76) and (.49,.55) .. (.56,.23) .. controls (.64,-.18) and (1.24,-.02) .. (f1);
+\node[accent,inner sep=1pt] at (0.7500,0.0400) {$e_8^*$};
+\draw[accent] (f5)--(f2);
+\node[accent,inner sep=1pt] at (1.5200,1.8300) {$e_9^*$};
+\draw[fill=accent,draw=accent] (f1) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (1.5200,0.7000) {$f_1^*$};
+\draw[fill=accent,draw=accent] (f2) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (2.7600,1.8800) {$f_2^*$};
+\draw[fill=accent,draw=accent] (f3) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (2.8600,-0.5200) {$f_3^*$};
+\draw[fill=accent,draw=accent] (f4) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (0.2600,-0.8800) {$f_4^*$};
+\draw[fill=accent,draw=accent] (f5) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (0.6000,1.6700) {$f_5^*$};
+\node[] at (1.3800,-1.6100) {(b) $G^*$};
+\end{scope}
+\begin{scope}[shift={(2.12,-5.2)}]
+\coordinate (a) at (0.0000,0.0000);
+\coordinate (b) at (1.3900,1.2200);
+\coordinate (c) at (1.4300,0.2600);
+\coordinate (d) at (2.8000,1.1500);
+\coordinate (e) at (2.4200,-1.0500);
+\coordinate (f) at (0.4800,1.6800);
+\draw[] (b) to[] (d);
+\draw[] (d) to[] (e);
+\draw[] (c) to[] (e);
+\draw[] (a) to[] (e);
+\draw[] (a) to[bend right=20] (c);
+\draw[] (a) to[bend left=24] (c);
+\draw[] (a) to[] (b);
+\draw[] (f) to[] (b);
+\draw[] (b) to[] (c);
+\draw[fill=white] (a) circle[radius=1.45pt];
+\draw[fill=white] (b) circle[radius=1.45pt];
+\draw[fill=white] (c) circle[radius=1.45pt];
+\draw[fill=white] (d) circle[radius=1.45pt];
+\draw[fill=white] (e) circle[radius=1.45pt];
+\draw[fill=white] (f) circle[radius=1.45pt];
+\coordinate (f1) at (0.8000,2.1100);
+\coordinate (f2) at (2.0300,0.5600);
+\coordinate (f3) at (1.2800,-0.4200);
+\coordinate (f4) at (0.6900,0.0950);
+\coordinate (f5) at (0.9800,0.7200);
+\draw[accent,other,line width=1pt] (f1) .. controls (1.19,1.68) and (1.76,1.08) .. (f2);
+\draw[accent,other,line width=1pt] (f1) .. controls (2.88,3.32) and (3.85,1.08) .. (2.79,.77) .. controls (2.53,.63) and (2.26,.62) .. (f2);
+\draw[accent,other,line width=1pt] (f2)--(f3);
+\draw[accent,other,line width=1pt] (f1) .. controls (-1.95,2.9) and (-1.93,-1.65) .. (.17,-1.16) .. controls (.58,-1.06) and (1.02,-.68) .. (f3);
+\draw[accent,other,line width=1pt] (f3)--(f4);
+\draw[accent,other,line width=1pt] (f4)--(f5);
+\draw[accent,other,line width=1pt] (f1) .. controls (-.31,2.4) and (-.27,1.37) .. (.38,.55) .. controls (.54,.34) and (.77,.49) .. (f5);
+\draw[accent,other,line width=1pt] (f1) .. controls (.43,1.98) and (-.13,1.33) .. (.33,1.35) .. controls (.74,1.32) and (.98,1.69) .. (f1);
+\draw[accent,other,line width=1pt] (f5)--(f2);
+\draw[fill=accent,draw=accent] (f1) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (0.9300,2.2600) {$f_1^*$};
+\draw[fill=accent,draw=accent] (f2) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (2.1600,0.7100) {$f_2^*$};
+\draw[fill=accent,draw=accent] (f3) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (1.4100,-0.2700) {$f_3^*$};
+\draw[fill=accent,draw=accent] (f4) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (0.8200,0.2450) {$f_4^*$};
+\draw[fill=accent,draw=accent] (f5) circle[radius=1.55pt];
+\node[accent,inner sep=1pt] at (1.1100,0.8700) {$f_5^*$};
+\node[] at (1.3800,-1.6300) {(c) $G$ 与 $G^*$ 叠绘};
+\end{scope}
+\end{scope}
+\end{tikzpicture}
+\end{document}

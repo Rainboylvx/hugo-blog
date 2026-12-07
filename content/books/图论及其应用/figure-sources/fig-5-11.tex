@@ -1,0 +1,108 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\begin{scope}[shift={(0,0.68)}]
+\coordinate (x1) at (0.0000,1.6500);
+\coordinate (x2) at (0.6000,1.6500);
+\coordinate (x3) at (1.2000,1.6500);
+\coordinate (x4) at (1.8000,1.6500);
+\coordinate (x5) at (2.4000,1.6500);
+\coordinate (x6) at (3.0000,1.6500);
+\coordinate (y1) at (0.0000,0.0000);
+\coordinate (y2) at (0.6000,0.0000);
+\coordinate (y3) at (1.2000,0.0000);
+\coordinate (y4) at (1.8000,0.0000);
+\coordinate (y5) at (2.4000,0.0000);
+\coordinate (y6) at (3.0000,0.0000);
+\draw[] (x1) to[] (y1);
+\draw[] (x1) to[] (y3);
+\draw[] (x1) to[] (y4);
+\draw[] (x2) to[] (y2);
+\draw[match] (x2) to[] (y4);
+\draw[match] (x3) to[] (y1);
+\draw[] (x3) to[] (y2);
+\draw[match] (x4) to[] (y3);
+\draw[] (x4) to[] (y5);
+\draw[] (x4) to[] (y6);
+\draw[] (x5) to[] (y2);
+\draw[] (x6) to[] (y4);
+\draw[match] (x6) to[] (y5);
+\draw[fill=white] (x1) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (x1) {$x_1$};
+\draw[fill=white] (x2) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (x2) {$x_2$};
+\draw[fill=white] (x3) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (x3) {$x_3$};
+\draw[fill=white] (x4) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (x4) {$x_4$};
+\draw[fill=white] (x5) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (x5) {$x_5$};
+\draw[fill=white] (x6) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (x6) {$x_6$};
+\draw[fill=white] (y1) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (y1) {$y_1$};
+\draw[fill=white] (y2) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (y2) {$y_2$};
+\draw[fill=white] (y3) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (y3) {$y_3$};
+\draw[fill=white] (y4) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (y4) {$y_4$};
+\draw[fill=white] (y5) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (y5) {$y_5$};
+\draw[fill=white] (y6) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (y6) {$y_6$};
+\end{scope}
+\begin{scope}[shift={(4.54,0)}]
+\coordinate (u) at (0.0000,0.0000);
+\coordinate (a) at (-0.7800,0.7200);
+\coordinate (b) at (0.0000,0.7200);
+\coordinate (c) at (0.7800,0.7200);
+\coordinate (d) at (-0.7800,1.4600);
+\coordinate (x) at (0.0000,1.4600);
+\coordinate (f) at (0.7800,1.4600);
+\coordinate (y) at (-0.4400,2.2000);
+\coordinate (z) at (-0.4400,2.9300);
+\coordinate (w) at (0.5200,2.2000);
+\draw[] (u) to[] (a);
+\draw[] (u) to[] (b);
+\draw[] (u) to[] (c);
+\draw[match] (a) to[] (d);
+\draw[match] (b) to[] (x);
+\draw[match] (c) to[] (f);
+\draw[] (x) to[] (y);
+\draw[match] (y) to[] (z);
+\draw[] (x) to[] (w);
+\draw[fill=white] (u) circle[radius=1.45pt];
+\node[below,inner sep=2pt] at (u) {$x_1=u$};
+\draw[fill=white] (a) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (a) {$y_1$};
+\draw[fill=white] (b) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (b) {$y_3$};
+\draw[fill=white] (c) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (c) {$y_4$};
+\draw[fill=white] (d) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (d) {$x_3$};
+\draw[fill=white] (x) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (x) {$x_4$};
+\draw[fill=white] (f) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (f) {$x_2$};
+\draw[fill=white] (y) circle[radius=1.45pt];
+\node[left,inner sep=2pt] at (y) {$y_5$};
+\draw[fill=white] (z) circle[radius=1.45pt];
+\node[above,inner sep=2pt] at (z) {$x_6$};
+\draw[fill=white] (w) circle[radius=1.45pt];
+\node[right,inner sep=2pt] at (w) {$y_6$};
+\end{scope}
+\node[] at (1.5000,-0.6300) {(a)};
+\node[] at (4.5400,-0.6300) {(b)};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,33 @@
+\documentclass[border=7pt]{standalone}
+\usepackage{amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,decorations.pathmorphing,shapes.geometric}
+\definecolor{ink}{HTML}{202936}
+\definecolor{accent}{HTML}{315F91}
+\begin{document}
+\begin{tikzpicture}[font=\small,draw=ink,text=ink,line width=.65pt,line join=round,line cap=round,
+  match/.style={draw=accent,line width=1.35pt}, other/.style={densely dashed},
+  wave/.style={decorate,decoration={zigzag,segment length=4pt,amplitude=.8pt}},
+  process/.style={draw,rounded corners=2pt,align=center,minimum height=8mm,inner sep=4pt},
+  question/.style={draw,diamond,aspect=2.6,inner sep=1pt}, flow/.style={-{Stealth[length=2mm]}}]
+\coordinate (v1) at (-1.2200,0.5800);
+\coordinate (v2) at (1.1900,0.5800);
+\coordinate (v3) at (0.0000,-1.2700);
+\coordinate (v4) at (0.0500,0.1500);
+\draw[fill=accent!8] (v1) .. controls (-.72,1.10) and (-1.72,2.12) .. (-.62,1.88) .. controls (.06,1.49) and (.39,1.73) .. (.77,1.92) .. controls (1.65,2.14) and (1.79,1.26) .. (v2) .. controls (1.17,-.07) and (2.17,-.84) .. (.76,-1.06) -- (v3) .. controls (-.52,-1.01) and (-2.45,-1.26) .. (v1) -- cycle;
+\draw[] (v1) .. controls (-.7,.17) and (-.46,.81) .. (v4) .. controls (.81,.34) and (.65,.62) .. (v2);
+\draw[] (v4) .. controls (.49,-.37) and (-.04,-.95) .. (v3);
+\draw[fill=white] (v1) circle[radius=1.55pt];
+\node[left,inner sep=2pt] at (v1) {$v_1$};
+\draw[fill=white] (v2) circle[radius=1.55pt];
+\node[right,inner sep=2pt] at (v2) {$v_2$};
+\draw[fill=white] (v3) circle[radius=1.55pt];
+\node[below,inner sep=2pt] at (v3) {$v_3$};
+\draw[fill=white] (v4) circle[radius=1.55pt];
+\node[below left,inner sep=2pt] at (v4) {$v_4$};
+\node[] at (0.0000,1.2400) {$\operatorname{int}C_1$};
+\node[] at (0.8700,-0.5600) {$\operatorname{int}C_2$};
+\node[] at (-0.8300,-0.5400) {$\operatorname{int}C_3$};
+\node[] at (2.2000,-0.4200) {$\operatorname{ext}C$};
+
+\end{tikzpicture}
+\end{document}
