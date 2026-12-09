@@ -1,0 +1,132 @@
+[data-image-zoom-trigger] {
+  cursor: zoom-in;
+}
+
+[data-image-zoom-trigger]:focus-visible,
+.image-zoom__close:focus-visible {
+  outline: 2px solid #38bdf8;
+  outline-offset: 3px;
+}
+
+html.image-zoom-open {
+  overflow: hidden;
+  padding-inline-end: var(--image-zoom-scrollbar, 0px);
+}
+
+.image-zoom {
+  position: fixed;
+  inset: 0;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: white;
+  overscroll-behavior: contain;
+  touch-action: manipulation;
+}
+
+.image-zoom[open] {
+  display: grid;
+  grid-template-rows: 3.75rem minmax(0, 1fr) 3.75rem;
+}
+
+.image-zoom::backdrop {
+  background: rgb(15 23 42 / 88%);
+  backdrop-filter: blur(2px);
+}
+
+.image-zoom__close {
+  justify-self: end;
+  align-self: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline-end: 1rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 32%);
+  border-radius: 50%;
+  background: #1e293b;
+  color: inherit;
+  cursor: pointer;
+  font: 1.5rem/1 system-ui, sans-serif;
+}
+
+.image-zoom__close:hover {
+  background: #334155;
+}
+
+.image-zoom__stage {
+  position: relative;
+  grid-row: 2;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.image-zoom__image {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: block;
+  box-sizing: content-box;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 8px solid white;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 8px 32px rgb(0 0 0 / 35%);
+  cursor: zoom-in;
+  user-select: none;
+  animation: none;
+}
+
+.image-zoom__image.is-zoomed {
+  cursor: grab;
+}
+
+.image-zoom__image.is-zoomed:active {
+  cursor: grabbing;
+}
+
+.image-zoom__caption {
+  grid-row: 3;
+  align-self: center;
+  justify-self: center;
+  max-width: min(48rem, 100% - 2rem);
+  max-height: 2.8em;
+  margin: 0;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  text-align: center;
+  color: #e2e8f0;
+  font: 0.875rem/1.4 system-ui, sans-serif;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .image-zoom[open],
+  .image-zoom[open]::backdrop {
+    animation: image-zoom-fade-in 120ms ease-out;
+  }
+}
+
+@keyframes image-zoom-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media print {
+  .image-zoom,
+  .image-zoom::backdrop {
+    display: none !important;
+  }
+
+  html.image-zoom-open {
+    overflow: visible;
+  }
+}

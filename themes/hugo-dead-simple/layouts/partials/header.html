@@ -72,6 +72,13 @@
     | resources.Concat "style.css" | minify | fingerprint }}
     <link rel="stylesheet" type="text/css" href="{{ $CSS.RelPermalink }}" media="all">
 
+    {{ if .IsPage }}
+      {{ $imageZoomCSS := resources.Get "css/image-zoom.css" | minify | fingerprint }}
+      {{ $imageZoomJS := resources.Get "js/image-zoom.js" | minify | fingerprint }}
+      <link rel="stylesheet" href="{{ $imageZoomCSS.RelPermalink }}">
+      <script type="module" src="{{ $imageZoomJS.RelPermalink }}"></script>
+    {{ end }}
+
     {{ range .Site.Params.links }}
       <link rel="{{ .rel }}" href="{{ .href | relURL }}" {{ with .type }}type="{{ . }}"{{ end }} {{ with .title }}title="{{ . }}"{{ end }}>
     {{ end }}
