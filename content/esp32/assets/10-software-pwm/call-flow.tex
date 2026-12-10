@@ -1,0 +1,63 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\newcommand{\call}[1]{\texttt{#1}}
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  heading/.style={font=\sffamily\bfseries, inner sep=0pt},
+  call box/.style={
+    draw=black!65, fill=black!4, line width=.55pt, rounded corners=2pt,
+    text width=4.2cm, minimum height=12mm, align=center, inner xsep=4pt
+  },
+  flow/.style={-{Stealth[length=4pt]}, line width=.65pt, shorten >=2pt, shorten <=2pt},
+  signal/.style={flow, densely dashed},
+  edge label/.style={font=\sffamily\small, inner sep=2pt}
+]
+\node[heading] at (0,1.14) {任务上下文};
+\node[heading] at (6.2,1.14) {中断上下文};
+
+\node[call box] (init) at (0,0) {
+  \call{soft\_pwm\_init()}\\
+  \detail{配置 GPIO1，启动 GPTimer}
+};
+\node[call box] (set) at (0,-1.8) {
+  \call{soft\_pwm\_set()}\\
+  \detail{写入目标 \call{s\_pending}}
+};
+\node[call box] (delay) at (0,-3.6) {
+  \call{vTaskDelay()}\\
+  \detail{约 1.5 秒后换档}
+};
+
+\node[call box] (alarm) at (6.2,0) {
+  \call{on\_slot()}\\
+  \detail{每 500 \(\mu\)s 进入一次}
+};
+\node[call box] (commit) at (6.2,-1.8) {
+  槽号为 0 时锁存目标\\
+  \detail{\call{s\_pending} \(\to\) \call{s\_active}}
+};
+\node[call box] (output) at (6.2,-3.6) {
+  \call{gpio\_set\_level()}\\
+  \detail{输出当前槽，推进相位}
+};
+
+\draw[flow] (init) -- (set);
+\draw[flow] (set) -- (delay);
+\coordinate (task loop) at ([xshift=-6mm]delay.west);
+\draw[flow] (delay.west) -- (task loop) |- (set.west);
+\draw[flow] (alarm) -- (commit);
+\draw[flow] (commit) -- (output);
+\draw[signal] (init) -- node[edge label, above] {报警触发} (alarm);
+\draw[signal] (set) -- node[edge label, above] {亮度目标} (commit);
+\end{tikzpicture}
+\end{document}

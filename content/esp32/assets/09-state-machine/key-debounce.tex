@@ -1,0 +1,45 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\newcommand{\call}[1]{\texttt{#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  state/.style={
+    draw=black!65, fill=black!4, line width=.55pt, rounded corners=2pt,
+    text width=2.6cm, minimum height=12mm, align=center, inner xsep=4pt
+  },
+  confirming/.style={state, fill=white},
+  flow/.style={-{Stealth[length=4pt]}, line width=.65pt, shorten >=2pt, shorten <=2pt},
+  edge label/.style={font=\sffamily\small, align=center, inner sep=2pt}
+]
+\node[state] (released) at (-3.25,0) {已确认松开\\{\small 允许上报按下}};
+\node[confirming] (press) at (3.25,0) {确认按下中\\{\small 低电平计时}};
+\node[state] (pressed) at (3.25,-3.25) {已确认按下\\{\small 长按只报一次}};
+\node[confirming] (release) at (-3.25,-3.25) {确认松开中\\{\small 高电平计时}};
+
+\node[edge label] (start) at (-3.25,1.45) {上电时已松开};
+\draw[flow] (start) -- (released.north);
+
+\draw[flow] ([yshift=2.8mm]released.east) --
+  node[edge label, above] {读到低电平} ([yshift=2.8mm]press.west);
+\draw[flow] ([yshift=-2.8mm]press.west) --
+  node[edge label, below] {抖回高电平} ([yshift=-2.8mm]released.east);
+\draw[flow] (press.south) --
+  node[edge label, left=2pt] {低电平满 20\,ms\\本轮返回 \call{true}} (pressed.north);
+
+\draw[flow] ([yshift=2.8mm]pressed.west) --
+  node[edge label, above] {读到高电平} ([yshift=2.8mm]release.east);
+\draw[flow] ([yshift=-2.8mm]release.east) --
+  node[edge label, below] {抖回低电平} ([yshift=-2.8mm]pressed.west);
+\draw[flow] (release.north) --
+  node[edge label, right=2pt] {高电平满 20\,ms\\重新允许上报} (released.south);
+\end{tikzpicture}
+\end{document}

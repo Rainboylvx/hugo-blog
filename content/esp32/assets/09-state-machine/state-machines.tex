@@ -1,0 +1,52 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\newcommand{\call}[1]{\texttt{#1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  box/.style={
+    draw=black!65, fill=black!4, line width=.55pt, rounded corners=2pt,
+    align=center, minimum height=10mm, inner xsep=4pt
+  },
+  panel/.style={
+    draw=black!40, fill=black!2, line width=.55pt, rounded corners=2pt,
+    minimum width=9cm, minimum height=27mm
+  },
+  heading/.style={font=\sffamily\bfseries, inner sep=0pt},
+  state/.style={box, fill=white, minimum width=16mm, minimum height=8mm},
+  flow/.style={-{Stealth[length=4pt]}, line width=.65pt, shorten >=2pt, shorten <=2pt},
+  edge label/.style={font=\sffamily\small, inner sep=2pt}
+]
+\node[heading] (input) at (0,0) {抖动的按键电平};
+\node[box, minimum width=5cm] (debounce) at (0,-1.38) {③ 消抖状态机};
+
+\node[panel] (mode) at (0,-4.43) {};
+\node[heading] at (0,-3.52) {④ 模式状态机};
+\node[state] (off) at (-3,-4.38) {\call{OFF}};
+\node[state] (on) at (0,-4.38) {\call{ON}};
+\node[state] (blink) at (3,-4.38) {\call{BLINK}};
+
+\node[box, minimum width=7.5cm, minimum height=12mm] (output) at (0,-7.12) {
+  每轮计算 LED 亮灭\\
+  \call{mode\_led\_on(mode, entered\_at, now)}
+};
+
+\draw[flow] (input) -- (debounce);
+\draw[flow] (debounce) -- node[edge label, right] {一次稳定按下（\call{true}）} (mode);
+\draw[flow] (off) -- node[edge label, above] {按下} (on);
+\draw[flow] (on) -- node[edge label, above] {按下} (blink);
+\coordinate (return right) at (3,-5.25);
+\coordinate (return left) at (-3,-5.25);
+\draw[flow] (blink.south) -- (return right)
+  -- node[edge label, below] {按下} (return left) -- (off.south);
+\draw[flow] (mode) -- (output);
+\end{tikzpicture}
+\end{document}
