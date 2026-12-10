@@ -1,0 +1,57 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\newcommand{\call}[1]{\texttt{#1}}
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  call box/.style={
+    draw=black!65, fill=black!4, line width=.55pt, rounded corners=2pt,
+    text width=4.35cm, minimum height=11mm, align=center, inner xsep=4pt
+  },
+  branch/.style={call box, fill=white, minimum height=9mm},
+  flow/.style={-{Stealth[length=4pt]}, line width=.65pt, shorten >=2pt, shorten <=2pt},
+  edge label/.style={font=\sffamily\small, inner sep=3pt}
+]
+\node[font=\sffamily\bfseries, inner sep=0pt] at (0,1.08) {
+  单任务中的 \call{app\_main()}
+};
+\node[call box] (init) at (0,0) {
+  \call{led\_init()}、\call{key\_init()}
+};
+\node[call box] (sample) at (0,-1.65) {
+  \call{esp\_timer\_get\_time()}\\
+  \detail{\call{key\_poll(now)} 采样消抖}
+};
+\node[branch] (pressed) at (0,-3.15) {有一次稳定按下？};
+\node[call box, text width=3.1cm] (switch) at (4.95,-3.15) {
+  切换到下一模式\\
+  \detail{\call{entered\_at = now}}
+};
+\node[call box] (output) at (0,-4.85) {
+  按模式和经过时间算亮灭\\
+  \detail{输出变化时调用 \call{led\_set(on)}}
+};
+\node[call box] (wait) at (0,-6.5) {
+  \call{vTaskDelayUntil()}\\
+  \detail{约每 10 ms 扫描一次}
+};
+
+\draw[flow] (init) -- (sample);
+\draw[flow] (sample) -- (pressed);
+\draw[flow] (pressed) -- node[edge label, above] {是} (switch);
+\draw[flow] (pressed) -- node[edge label, right] {否} (output);
+\draw[flow] (switch.south) |- (output.east);
+\draw[flow] (output) -- (wait);
+\coordinate (loop) at ([xshift=-7mm]wait.west);
+\draw[flow] (wait.west) -- (loop) |- (sample.west);
+\end{tikzpicture}
+\end{document}
