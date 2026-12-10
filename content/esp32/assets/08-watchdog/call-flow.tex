@@ -1,0 +1,67 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf]
+
+\newcommand{\call}[1]{\texttt{#1}}
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  heading/.style={font=\sffamily\bfseries, inner sep=0pt},
+  callbox/.style={
+    draw=black!65, fill=black!4, line width=.55pt, rounded corners=2pt,
+    text width=5.25cm, minimum height=13mm, align=center, inner xsep=4pt
+  },
+  sequence/.style={-{Stealth[length=4pt]}, line width=.65pt, shorten >=2pt, shorten <=2pt},
+  event/.style={sequence, densely dashed},
+  edge label/.style={font=\sffamily\small, inner sep=2pt}
+]
+\node[heading] at (0,1.14) {从 \call{app\_main()} 启动 TWDT};
+\node[callbox] (init) at (0,0) {
+  \call{esp\_task\_wdt\_init()}\\
+  \detail{设置 3 秒阈值，订阅 \call{IDLE0}}
+};
+\node[callbox] (create) at (0,-1.8) {
+  \call{xTaskCreatePinnedToCore()}\\
+  \detail{将 \call{wdt\_worker} 固定到 CPU0}
+};
+\node[callbox] (subscribe) at (0,-3.6) {
+  \call{esp\_task\_wdt\_add(NULL)}\\
+  \detail{\call{worker()} 订阅当前任务}
+};
+\node[callbox, minimum height=9mm] (decision) at (0,-5.25) {
+  \detail{已开启故障注入且进入第 4 轮？}
+};
+\node[callbox] (healthy) at (-3.7,-7) {
+  \call{esp\_task\_wdt\_reset()}\\
+  {\footnotesize\call{vTaskDelay(pdMS\_TO\_TICKS(100))}}\\
+  \detail{报告进度，阻塞，让 \call{IDLE0} 运行}
+};
+\node[callbox] (fault) at (3.7,-7) {
+  预设 6 秒忙循环\\
+  \detail{worker 未报告，\call{IDLE0} 无法运行}
+};
+\node[callbox] (panic) at (3.7,-8.8) {
+  TWDT 超时\\
+  \detail{输出超时名单，进入 panic}
+};
+
+\draw[sequence] (init) -- (create);
+\draw[event] (create) -- (subscribe);
+\draw[sequence] (subscribe) -- (decision);
+\draw[sequence] (decision.west) -- (healthy.north |- decision.west)
+  -- node[edge label, right] {否} (healthy.north);
+\draw[sequence] (decision.east) -- (fault.north |- decision.east)
+  -- node[edge label, right] {是} (fault.north);
+\coordinate (loop) at ([xshift=-5mm]healthy.west);
+\coordinate (next) at ([yshift=3mm]decision.west);
+\draw[sequence] (healthy.west) -- (loop) |- (next);
+\draw[event] (fault) -- (panic);
+\end{tikzpicture}
+\end{document}

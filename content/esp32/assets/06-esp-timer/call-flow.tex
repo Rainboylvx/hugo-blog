@@ -1,0 +1,72 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf]
+\XeTeXlinebreaklocale "zh"
+
+\newcommand{\call}[1]{\texttt{#1}}
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  heading/.style={font=\sffamily\bfseries, inner sep=0pt},
+  callbox/.style={
+    draw=black!65, line width=.55pt, rounded corners=2pt,
+    fill=black!4, text width=4.75cm, align=center,
+    inner xsep=4pt, inner ysep=3pt, minimum height=14mm
+  },
+  sequence/.style={-{Stealth[length=4pt]}, line width=.65pt, shorten >=2pt, shorten <=2pt},
+  notification/.style={sequence, densely dashed}
+]
+\node[heading, font=\sffamily\large\bfseries] (title) {周期定时器的关键调用};
+\node[heading] (startup) at ([xshift=-2.95cm,yshift=-9mm]title) {启动阶段 \call{app\_main()}};
+\node[callbox, below=3mm of startup] (gpio) {
+  \call{led\_init()}\\
+  \detail{初始化 GPIO1 上的 LED}
+};
+\node[callbox, below=8mm of gpio] (task) {
+  \call{xTaskCreate()}\\
+  \detail{创建 \call{led\_task}，取得句柄}
+};
+\node[callbox, below=4mm of task] (timer) {
+  \call{esp\_timer\_create()}\\
+  \detail{绑定回调与句柄}\\
+  \detail{指定 \call{ESP\_TIMER\_TASK}}
+};
+\node[callbox, below=4mm of timer] (start) {
+  \call{esp\_timer\_start\_periodic()}\\
+  \detail{启动 1 秒周期}
+};
+
+\node[heading] (runtime) at ([xshift=5.9cm]startup) {运行阶段（每 1 秒到期）};
+\node[callbox, below=3mm of runtime] (callback) {
+  \detail{公共 \call{esp\_timer} 任务派发}\\
+  \call{periodic\_timer\_callback()}\\
+  \call{xTaskNotifyGive()}
+};
+\node[callbox] (receive) at (task -| callback) {
+  \call{ulTaskNotifyTake()}\\
+  \detail{\call{led\_task} 等待通知并清零}
+};
+\node[callbox] (clock) at (timer -| callback) {
+  \call{esp\_timer\_get\_time()}\\
+  \detail{计算两次处理之间的间隔}
+};
+\node[callbox] (output) at (start -| callback) {
+  \call{led\_set()} + \call{ESP\_LOGI()}\\
+  \detail{按通知次数更新 LED 并记日志}
+};
+
+\draw[sequence] (gpio) -- (task);
+\draw[sequence] (task) -- (timer);
+\draw[sequence] (timer) -- (start);
+\draw[notification] (callback) -- node[right, font=\sffamily\small] {通知计数 +1} (receive);
+\draw[sequence] (receive) -- (clock);
+\draw[sequence] (clock) -- (output);
+\end{tikzpicture}
+\end{document}

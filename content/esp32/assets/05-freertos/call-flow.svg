@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="750" viewBox="0 0 1440 750" role="img" aria-labelledby="title desc">
+  <title id="title">FreeRTOS 任务、队列与任务通知关键调用</title>
+  <desc id="desc">启动阶段 app_main 初始化硬件、创建队列并按反向依赖创建三个任务；运行阶段 key_task 通过队列发送事件给 led_task，led_task 控制 LED 后通过任务通知唤醒 status_task。</desc>
+  <defs>
+    <marker id="arrow-solid" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0.8 L6.5,3.5 L0,6.2 Z" fill="#475569"/>
+    </marker>
+    <marker id="arrow-dashed" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+      <path d="M0,0.8 L6.5,3.5 L0,6.2 Z" fill="#2563eb"/>
+    </marker>
+    <marker id="arrow-mini" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <path d="M0,0.8 L5.5,3 L0,5.2 Z" fill="#64748b"/>
+    </marker>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0f172a" flood-opacity="0.08"/>
+    </filter>
+  </defs>
+
+  <rect width="1440" height="750" rx="28" fill="#f8fafc"/>
+
+  <!-- Title & Legend -->
+  <text x="720" y="50" text-anchor="middle" font-family="sans-serif" font-size="32" font-weight="700" fill="#0f172a">FreeRTOS 任务、队列与任务通知关键调用</text>
+  <text x="720" y="84" text-anchor="middle" font-family="sans-serif" font-size="19" fill="#475569">上层 app_main() 只初始化一次；下层三个任务各自阻塞等待，通过队列和通知解耦协作</text>
+
+  <line x1="415" y1="114" x2="462" y2="114" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-solid)"/>
+  <text x="474" y="120" font-family="sans-serif" font-size="16" fill="#334155">同一执行路径的顺序调用</text>
+  <line x1="720" y1="114" x2="767" y2="114" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow-dashed)"/>
+  <text x="779" y="120" font-family="sans-serif" font-size="16" fill="#1d4ed8">调度切换 / 队列传数据 / 轻量通知（非直接调用）</text>
+
+  <!-- Band 1: Init -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="140" width="1320" height="168" rx="20" fill="#ffffff" stroke="#cbd5e1" stroke-width="2.5"/>
+  </g>
+  <rect x="88" y="156" width="560" height="32" rx="16" fill="#f1f5f9"/>
+  <text x="368" y="177" text-anchor="middle" font-family="sans-serif" font-size="15.5" font-weight="700" fill="#334155">1. 启动阶段：app_main()（创建完毕返回后由 IDF 删除，任务继续运行）</text>
+
+  <rect x="88" y="204" width="320" height="82" rx="14" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+  <text x="248" y="238" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#0f172a">led_init() + key_init()</text>
+  <text x="248" y="268" text-anchor="middle" font-family="sans-serif" font-size="15.5" fill="#475569">初始化 GPIO1 LED 与 GPIO0 按键</text>
+
+  <line x1="408" y1="245" x2="466" y2="245" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-solid)"/>
+
+  <rect x="472" y="204" width="360" height="82" rx="14" fill="#f0f9ff" stroke="#0284c7" stroke-width="2"/>
+  <text x="652" y="238" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#0369a1">xQueueCreate()</text>
+  <text x="652" y="268" text-anchor="middle" font-family="sans-serif" font-size="15.5" fill="#334155">创建事件队列 s_event_queue（容量 8）</text>
+
+  <line x1="832" y1="245" x2="890" y2="245" stroke="#475569" stroke-width="2.5" marker-end="url(#arrow-solid)"/>
+
+  <rect x="896" y="204" width="456" height="82" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="1124" y="238" text-anchor="middle" font-family="monospace" font-size="20" font-weight="700" fill="#6d28d9">xTaskCreate() × 3</text>
+  <text x="1124" y="268" text-anchor="middle" font-family="sans-serif" font-size="15.5" fill="#334155">先建 status_task 拿句柄 → 再建 led_task → key_task</text>
+
+  <!-- Transition from Band 1 to Band 2 -->
+  <line x1="720" y1="308" x2="720" y2="368" stroke="#2563eb" stroke-width="2.5" stroke-dasharray="6 4" marker-end="url(#arrow-dashed)"/>
+  <rect x="570" y="320" width="300" height="32" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+  <text x="720" y="341" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="700" fill="#1d4ed8">2. 运行阶段：FreeRTOS 调度三个任务</text>
+
+  <!-- Band 2: Three Task Cards -->
+  <g filter="url(#shadow)">
+    <rect x="60" y="374" width="330" height="278" rx="20" fill="#ffffff" stroke="#0ea5e9" stroke-width="3"/>
+    <rect x="555" y="374" width="330" height="278" rx="20" fill="#ffffff" stroke="#8b5cf6" stroke-width="3"/>
+    <rect x="1050" y="374" width="330" height="278" rx="20" fill="#ffffff" stroke="#f59e0b" stroke-width="3"/>
+  </g>
+
+  <!-- Card 1: key_task -->
+  <rect x="84" y="392" width="282" height="34" rx="10" fill="#e0f2fe"/>
+  <text x="225" y="415" text-anchor="middle" font-family="monospace" font-size="19" font-weight="700" fill="#0369a1">key_task（生产者）</text>
+
+  <rect x="84" y="440" width="282" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="225" y="462" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#0f172a">key_scan()</text>
+  <text x="225" y="481" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">轮询消抖，确认按下即返回</text>
+
+  <line x1="225" y1="488" x2="225" y2="508" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-mini)"/>
+
+  <rect x="84" y="512" width="282" height="48" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="225" y="534" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#1d4ed8">xQueueSend()</text>
+  <text x="225" y="553" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">有按键事件才入队（按值复制）</text>
+
+  <line x1="225" y1="560" x2="225" y2="580" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-mini)"/>
+
+  <rect x="84" y="584" width="282" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="225" y="606" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#0f172a">vTaskDelay()</text>
+  <text x="225" y="625" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">阻塞 10ms 让出 CPU，继续循环</text>
+
+  <!-- Connector 1: Queue -->
+  <line x1="390" y1="516" x2="549" y2="516" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrow-dashed)"/>
+  <rect x="406" y="446" width="134" height="48" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="473" y="468" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1d4ed8">队列传数据</text>
+  <text x="473" y="487" text-anchor="middle" font-family="monospace" font-size="13" fill="#1e40af">app_event_t</text>
+  <text x="473" y="542" text-anchor="middle" font-family="monospace" font-size="14" fill="#334155">s_event_queue</text>
+  <text x="473" y="564" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#64748b">带事件类型 + tick</text>
+
+  <!-- Card 2: led_task -->
+  <rect x="579" y="392" width="282" height="34" rx="10" fill="#ede9fe"/>
+  <text x="720" y="415" text-anchor="middle" font-family="monospace" font-size="19" font-weight="700" fill="#6d28d9">led_task（消费者）</text>
+
+  <rect x="579" y="440" width="282" height="48" rx="10" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="1.5"/>
+  <text x="720" y="462" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#5b21b6">xQueueReceive()</text>
+  <text x="720" y="481" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">队列空时阻塞挂起，不占 CPU</text>
+
+  <line x1="720" y1="488" x2="720" y2="508" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-mini)"/>
+
+  <rect x="579" y="512" width="282" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="720" y="534" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#0f172a">led_set()</text>
+  <text x="720" y="553" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">独占修改 led_on 并翻转 GPIO1</text>
+
+  <line x1="720" y1="560" x2="720" y2="580" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-mini)"/>
+
+  <rect x="579" y="584" width="282" height="48" rx="10" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+  <text x="720" y="606" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#1d4ed8">xTaskNotifyGive()</text>
+  <text x="720" y="625" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">向状态任务通知计数 +1，继续循环</text>
+
+  <!-- Connector 2: Notify -->
+  <line x1="885" y1="516" x2="1044" y2="516" stroke="#2563eb" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arrow-dashed)"/>
+  <rect x="900" y="446" width="136" height="48" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+  <text x="968" y="468" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#1d4ed8">任务通知</text>
+  <text x="968" y="487" text-anchor="middle" font-family="monospace" font-size="13" fill="#1e40af">notify +1</text>
+  <text x="968" y="542" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#334155">直接写 TCB 计数</text>
+  <text x="968" y="564" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#64748b">无数据、一对一</text>
+
+  <!-- Card 3: status_task -->
+  <rect x="1074" y="392" width="282" height="34" rx="10" fill="#fef3c7"/>
+  <text x="1215" y="415" text-anchor="middle" font-family="monospace" font-size="19" font-weight="700" fill="#b45309">status_task（统计端）</text>
+
+  <rect x="1074" y="440" width="282" height="48" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="1215" y="462" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#92400e">ulTaskNotifyTake()</text>
+  <text x="1215" y="481" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">阻塞等首条通知，读取后清零</text>
+
+  <line x1="1215" y1="488" x2="1215" y2="508" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-mini)"/>
+
+  <rect x="1074" y="512" width="282" height="48" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="1215" y="534" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#0f172a">vTaskDelay()</text>
+  <text x="1215" y="553" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">300ms 合批窗口（期间照常收通知）</text>
+
+  <line x1="1215" y1="560" x2="1215" y2="580" stroke="#64748b" stroke-width="2" marker-end="url(#arrow-mini)"/>
+
+  <rect x="1074" y="584" width="282" height="48" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.5"/>
+  <text x="1215" y="606" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#92400e">ulTaskNotifyTake()</text>
+  <text x="1215" y="625" text-anchor="middle" font-family="sans-serif" font-size="14" fill="#475569">非阻塞取走窗口内余下通知并累加</text>
+
+  <!-- Footer Note -->
+  <rect x="60" y="672" width="1320" height="52" rx="14" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="720" y="704" text-anchor="middle" font-family="sans-serif" font-size="17" font-weight="700" fill="#155e75">完整参数与宏定义见下方「代码框架」：每个任务独占自己的内部状态，不共享可变全局变量</text>
+</svg>

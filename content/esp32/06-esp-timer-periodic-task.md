@@ -24,21 +24,7 @@ tags: ["ESP32-S3", "ESP-IDF", "FreeRTOS", "esp_timer", "定时器", "LED", "BSP"
 
 ## 一图看懂关键调用
 
-实线表示同一执行路径上的顺序，虚线表示任务调度、回调派发或通知唤醒（不表示跨任务的直接函数调用）：
-
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 10, "subGraphTitleMargin": {"top": 8, "bottom": 16}}}}%%
-flowchart TB
-    A["app_main()：led_init()<br/>xTaskCreate(led_task, &quot;led_task&quot;,<br/>3072, NULL, 5, &amp;led_task_handle)"]
-    A --> B["esp_timer_create(&amp;timer_args, &amp;s_periodic_timer)<br/>callback = periodic_timer_callback<br/>arg = led_task_handle；ESP_TIMER_TASK<br/>esp_timer_start_periodic(..., 1000000ULL)"]
-    A -. "调度器运行 LED 任务" .-> R
-    B -. "每 1 秒，由公共定时器任务派发" .-> C
-    C["periodic_timer_callback(arg)<br/>xTaskNotifyGive((TaskHandle_t)arg)"]
-    C -. "累计通知次数" .-> R
-    R["led_task：阻塞等通知<br/>expirations = ulTaskNotifyTake(pdTRUE, portMAX_DELAY)"]
-    R --> L["按 expirations 次数翻转 led_on → led_set(led_on)<br/>esp_timer_get_time() 计算处理间隔"]
-    L --> R
-```
+![esp_timer 周期调度关键调用](./assets/06-esp-timer/call-flow.svg)
 
 | 执行体 | 所在上下文 | 独占状态 | 核心职责 |
 | --- | --- | --- | --- |

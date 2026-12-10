@@ -1,5 +1,5 @@
 ---
-title: "I²C OLED：显示文本与实时数据"
+title: "I²C OLED：从 HELLO 到会动的桌面时钟"
 date: 2026-10-24
 draft: true
 toc: true
@@ -7,242 +7,223 @@ weight: 16
 tags: ["ESP32-S3", "ESP-IDF", "外设", "阶段3"]
 ---
 
-本课对应《DNESP32S3 使用指南（IDF 版）》第 21 章。配套完整工程：[examples/16-i2c-oled](https://github.com/Rainboylvx/esp32-learning-code/tree/main/examples/16-i2c-oled)。
+给 DNESP32S3 接上一块 **0.96 寸、128×64 的 I²C OLED**。先让它说 `HELLO`，再给它画一张脸，让它眨眼。最后做一个带小球的桌面时钟，按 BOOT 时画面停住，时钟照常走。
 
-**环境与验收边界：** DNESP32S3 V1.2，ESP-IDF v5.5.5；本机 macOS 构建通过。Ubuntu 26、外设接线、屏幕效果和实际测量仍待实板验收。下文输出均为预期格式，不能当作已采集的硬件日志。
+配套工程是 [`examples/16-i2c-oled/`](https://github.com/Rainboylvx/esp32-learning-code/tree/main/examples/16-i2c-oled/)。六步共用同一个工程。下面的屏幕图由示例的帧缓存生成，供对照画面。
 
-## 本课完成后能做什么
+## 准备：接四根线，选择第 1 步
 
-- 上电出现 DNESP32S3 OLED，COUNT 每 500 ms 增加。
-- UPTIME 随运行时间增加，观察更新时无主动清屏造成的黑闪。
-- 改 column/page 能预测字符位置；断开显示屏后日志报错而非伪成功。
+本课使用 **SSD1306 四针模块**，I²C 地址为 `0x3C`。按 DNESP32S3 V1.2 正面丝印接线，先断电，再逐根确认引脚名称：
 
-## 硬件连接与资源
+- OLED `SCL` → `P1` 的 `IO4`（第 1 脚）。
+- OLED `SDA` → `P1` 的 `IO5`（第 2 脚）。
+- OLED `VCC` → `VOUT1` 标有 `3.3V` 的一排。
+- OLED `GND` → `VOUT1` 标有 `GND` 的一排。
 
-| 信号或资源 | 对应关系 |
-| --- | --- |
-| OLED 控制器 | SSD1306，128×64，地址 0x3c |
-| I²C1 SDA / SCL | GPIO5 / GPIO4 |
-| 教材 16 针模块 D/C / RESET | GPIO38 拉低 / XL9555 IO0_5 |
-| 模块模式 | BS2 接地，D1 与 D2 按教材桥接；GPIO6 仅输入 |
+在《开发板原理图》第 1 页右下的 `EX IO` 区块可以找到 `P1`；第 4 页的 PCB 正面图可以同时找到顶部的 `P1` 和右侧的 `VOUT1`。四针模块通常自带上拉电阻。若没有，在 `SCL` 和 `SDA` 上各接一只 `4.7 kΩ` 电阻到 `3.3V`。第 4 步直接用板载 BOOT（`GPIO0`），按下时读到低电平。
 
-以下为正点原子 DNESP32S3 V1.2 原理图的相关页，保留原厂标识；表格用于快速定位，遇到板卡版本差异以实际原理图为准。点击图片可查看引脚与网络名。
+{{% details title="左下角 P2 的接法" %}}
+第 2 页左上的 `CAMERA` 区块是 `P2`。`D0/D1` 对应 `GPIO4/5`，和上面 `P1` 接法共用同一对 GPIO。`P2` 上直接标着 `SCL/SDA` 的孔对应摄像头的 `OV_SCL/OV_SDA`（`GPIO38/39`），板载 `R2/R3` 提供 `4.7 kΩ` 上拉。
+
+四针模块若接过 `P2` 的 `SCL/SDA` 孔，改接本课的 `P1` 后，要在 `DNESP32S3 V1.2 pin map` 中把 `OLED I2C SCL GPIO` 改回 `4`，`OLED I2C SDA GPIO` 改回 `5`。
+{{% /details %}}
+
+{{% details title="使用教材的 16 针多接口模块" %}}
+在 `Lesson hardware` 关闭 `Use four-pin SSD1306 OLED`，按教材设为 I²C 模式，再连接到 DNESP32S3 V1.2 的 `P2`。保留 `SCL=GPIO4`、`SDA=GPIO5`。BS2 接地，D1 与 D2 按教材桥接。D/C（GPIO38）拉低选择 `0x3C`，XL9555 的 IO0_5 控制复位，GPIO6 保持输入。
 
 ![DNESP32S3 原理图第 1 页](./assets/16-i2c-oled/schematic-1.png)
 
 ![DNESP32S3 原理图第 2 页](./assets/16-i2c-oled/schematic-2.png)
+{{% /details %}}
 
-![本课信号与数据处理流程](./assets/16-i2c-oled/flow.svg)
-
-## 先确认模块接口，不能只看“0.96 寸 OLED”
-
-本例默认教材的 **16 针多接口 SSD1306** 模块，按教材将模块配置为 I²C，连接到板上 P2。D1、D2 桥接之后，GPIO6 不得输出；D/C 拉低选择 0x3c，复位由 XL9555 IO0_5 控制。SPI 模式的同款模块即使插上排针，也不会回应 I²C 扫描。
-
-如果用四针 SSD1306 模块，接 3.3V、GND、SDA→GPIO5、SCL→GPIO4，并在 `idf.py menuconfig` 的 `Lesson hardware` 中开启 `Use four-pin SSD1306 OLED`。这会跳过额外复位与 D/C 控制。四针模块仍需上拉；不要默认兼容 SH1106 或 0x3d 地址模块。
-
-## 显示坐标如何变成字节
-
-128×64 单色像素只需要 128×64÷8=1024 字节。SSD1306 的一页包含连续的 8 行像素，一个字节表示同一列的 8 个点。我们分配 `s_frame[1024]`，页号 page 的起点是 `page*128`。
-
-为避免依赖大字库，工程自带小型 3×5 字模，支持数字、大写字母和少量标点，每个字符占 4 列。接口 `oled_text(column, page, text)` 的 column 是字符格，不是像素坐标；例如 `oled_text(2, 3, "COUNT")` 从 x=8、y=24 开始绘制。中文和小写字母留到后续字库课程。
-
-## 为什么先清缓冲区再刷新不会明显闪屏
-
-`oled_clear()` 只修改内存，`oled_text()` 继续在同一块内存里绘图，最后 `oled_refresh()` 才把完整结果发到屏幕。应避免“清屏并立即传输 → 画字再传输”的顺序，否则会人为显示一帧空白。
-
-每页先发送页号及列地址，再发送控制字节 0x40 和 128 字节数据。100 kHz 总线上整帧传输约百毫秒，适合本课每 500 ms 更新的文字界面；这不属于高速视频刷新方案，也不表示整屏在物理上同时更新。
-
-## 工程如何组织
-
-驱动放在 `components/BSP/`，应用放在 `main/main.c`。本工程包含 `BUS`、`EXIO`、`OLED` 模块。ESP-IDF 会自动发现项目根目录下的 `components/BSP`。`main` 通过 `PRIV_REQUIRES BSP` 声明组件依赖，`INCLUDE_DIRS` 则导出编译时使用的头文件搜索路径，不涉及运行时文件查找。
-
-固定引脚通过 `CONFIG_LESSON_*` 常量定义在本工程的 `Kconfig.projbuild` 中，构建后可在 `sdkconfig` 中核对。这些默认值对应本板连线，仅修改配置数字并不能改变硬件连接。
-
-### 应用代码：入口与处理流程
-
-下面代码直接取自配套工程的 `main/main.c`，头文件和 BSP 实现在仓库中一并提供。初学时先看 `app_main()`，再追踪它调用的模块。
-
-```c
-#include "sdkconfig.h"
-#include <stdio.h>
-#include <stdint.h>
-#include <stdbool.h>
-#include <string.h>
-#include <stdlib.h>
-#include <assert.h>
-#include "esp_err.h"
-#include "esp_log.h"
-#include "esp_timer.h"
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "oled.h"
-#include "exio.h"
-void app_main(void)
-{
-    i2c_master_bus_handle_t onboard, display;
-    ESP_ERROR_CHECK(bus_init(0,CONFIG_LESSON_I2C_SDA,CONFIG_LESSON_I2C_SCL,&onboard));
-    ESP_ERROR_CHECK(exio_init(onboard));
-    ESP_ERROR_CHECK(bus_init(1,CONFIG_LESSON_OLED_SDA,CONFIG_LESSON_OLED_SCL,&display));
-    ESP_ERROR_CHECK(oled_open(display));
-    ESP_ERROR_CHECK(oled_reset());
-    uint32_t count=0;
-    while(1) {
-        char text[32];
-        oled_clear(); // 只清 RAM，不会立即让屏幕黑掉。
-        oled_text(0,0,"DNESP32S3 OLED");
-        snprintf(text,sizeof(text),"COUNT %lu",(unsigned long)count++);
-        oled_text(0,2,text);
-        snprintf(text,sizeof(text),"UPTIME %lld S",esp_timer_get_time()/1000000);
-        oled_text(0,4,text);
-        esp_err_t err=oled_refresh();
-        if(err!=ESP_OK) ESP_LOGW("oled","refresh: %s",esp_err_to_name(err));
-        vTaskDelay(pdMS_TO_TICKS(500));
-    }
-}
-```
-
-### BSP 关键实现：OLED
-
-以下是本课对应驱动的完整源文件。对外声明见 [oled.h](https://github.com/Rainboylvx/esp32-learning-code/tree/main/examples/16-i2c-oled/components/BSP/OLED/oled.h)。公共 BUS 模块统一使用新 I²C master API，将单次事务等待限制在 50 ms；设备 API 使用 7 位地址。
-
-```c
-#include "oled.h"
-#include <string.h>
-#include "driver/gpio.h"
-#include "exio.h"
-#include "sdkconfig.h"
-#include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-static i2c_master_dev_handle_t s_dev;
-static uint8_t s_frame[1024];
-// 自制 3x5 字模，每行 3 位，从最高行到最低行。放大为 6x10 不适合 8 像素页，故用原尺寸。
-static const uint16_t digits[] = {0x7b6f,0x2492,0x73e7,0x73cf,0x5bc9,0x79cf,0x79ef,0x7249,0x7bef,0x7bcf};
-static const uint16_t letters[] = {
- 0x2bed,0x6bae,0x7927,0x6b6e,0x79a7,0x79a4,0x796f,0x5bed,0x7497,
- 0x124e,0x5bad,0x4927,0x5fed,0x5ffd,0x7b6f,0x7be4,0x7b7b,0x7bad,
- 0x79cf,0x7492,0x5b6f,0x5b6a,0x5bfd,0x5aad,0x5a92,0x72a7};
-static uint16_t glyph(char c)
-{
-    if(c>='0' && c<='9') return digits[c-'0'];
-    if(c>='A' && c<='Z') return letters[c-'A'];
-    if(c=='.') return 2;
-    if(c=='-') return 0x1c0;
-    if(c==':') return 0x410;
-    if(c=='/') return 0x12a4;
-    return 0; // 本课仅提供数字、大写英文字母和少量符号。
-}
-static esp_err_t command(uint8_t value)
-{
-    uint8_t packet[] = {0x00, value}; // Co=0, D/C#=0：后面是命令。
-    return i2c_master_transmit(s_dev, packet, 2, 50);
-}
-esp_err_t oled_open(i2c_master_bus_handle_t bus) { return bus_device(bus, 0x3c, &s_dev); }
-esp_err_t oled_reset(void)
-{
-#ifndef CONFIG_LESSON_OLED_SIMPLE
-    // 教材 16 针 OLED：D/C 拉低选地址 0x3c；D2 与 D1 相连时不得驱动 GPIO6。
-    gpio_config_t c = {.pin_bit_mask=1ULL<<CONFIG_LESSON_OLED_DC, .mode=GPIO_MODE_OUTPUT};
-    ESP_RETURN_ON_ERROR(gpio_config(&c), "oled", "DC");
-    gpio_set_level(CONFIG_LESSON_OLED_DC, 0);
-    gpio_set_direction(CONFIG_LESSON_OLED_D2, GPIO_MODE_INPUT);
-    ESP_RETURN_ON_ERROR(exio_output(0x20, 0), "oled", "reset low");
-    vTaskDelay(pdMS_TO_TICKS(10));
-    ESP_RETURN_ON_ERROR(exio_output(0x20, 0x20), "oled", "reset high");
-#endif
-    vTaskDelay(pdMS_TO_TICKS(100));
-    const uint8_t init[] = {0xae,0xd5,0x80,0xa8,0x3f,0xd3,0,0x40,
-        0x8d,0x14,0x20,0x02,0xa1,0xc8,0xda,0x12,0x81,0x7f,
-        0xd9,0xf1,0xdb,0x40,0xa4,0xa6,0xaf};
-    for(size_t i=0;i<sizeof(init);++i)
-        ESP_RETURN_ON_ERROR(command(init[i]), "oled", "init");
-    return ESP_OK;
-}
-void oled_clear(void) { memset(s_frame,0,sizeof(s_frame)); }
-void oled_text(int column, int page, const char *text)
-{
-    if(page<0 || page>=8 || column<0) return;
-    // column 是字符格，每格 4 像素，page 对应屏幕 8 行像素。
-    while(*text && column<32) {
-        uint16_t bits=glyph(*text++);
-        for(int x=0;x<3;x++) {
-            uint8_t v=0;
-            for(int y=0;y<5;y++) if(bits & (1U<<(14-y*3-x))) v |= 1U<<y;
-            s_frame[page*128+column*4+x]=v;
-        }
-        s_frame[page*128+column*4+3]=0;
-        column++;
-    }
-}
-esp_err_t oled_refresh(void)
-{
-    // RAM 中完成绘图后才传屏；不会先把清空画面显示出来。
-    for(int page=0;page<8;page++) {
-        ESP_RETURN_ON_ERROR(command(0xb0+page), "oled", "page");
-        ESP_RETURN_ON_ERROR(command(0), "oled", "column low");
-        ESP_RETURN_ON_ERROR(command(0x10), "oled", "column high");
-        uint8_t packet[129]={0x40}; // D/C#=1：显示数据。
-        memcpy(packet+1,s_frame+page*128,128);
-        ESP_RETURN_ON_ERROR(i2c_master_transmit(s_dev,packet,sizeof(packet),50), "oled", "data");
-    }
-    return ESP_OK;
-}
-```
-
-### CMake 与中文注释
-
-```cmake
-# 私有依赖只供本组件源码使用。
-idf_component_register(SRCS "main.c" INCLUDE_DIRS "."
-    PRIV_REQUIRES esp_timer BSP )
-```
-
-每个工程有自己的 `project()` 名称和 `sdkconfig.defaults`。VS Code 已关闭普通 CMake 自动配置，C/C++ 语言服务从 `build/compile_commands.json` 读取编译信息。首次构建前，这个文件还不存在，需要先激活 IDF 并完成构建，无需手工拼接头文件路径。
-
-## 编译、烧录与观察
+在配套仓库根目录打开终端，把 `/dev/ttyACM0` 换成你插板后出现的串口：
 
 ```bash
-# 激活 EIM 安装的 IDF；每个新终端都需要激活。
-source ~/.espressif/tools/activate_idf_v5.5.5.sh
-# 进入单个示例根目录，不是在 examples 总目录运行。
-cd ~/mycode/esp32-blog/examples/16-i2c-oled
-# 首次配置目标；已有正确配置时不用每次重复 set-target。
-idf.py set-target esp32s3
-# 编译会生成 build/compile_commands.json，供 VS Code 使用。
+source "$HOME/.espressif/tools/activate_idf_v5.5.4.sh"
+export PATH="$IDF_PATH/tools:$PATH"
+cd examples/16-i2c-oled
+
+idf.py menuconfig
 idf.py build
-# 把这个值换成实际连接开发板的端口；macOS 通常为 /dev/cu.*。
-PORT=/dev/ttyUSB0
-idf.py -p "$PORT" flash monitor
-# 串口监视退出：Ctrl+]。
+idf.py -p /dev/ttyACM0 flash monitor
 ```
 
-预期输出或屏幕内容（示意；数值、日志前缀和启动时间依现场而变）：
+在 `OLED tutorial → Tutorial step (1-6)` 选步骤，新工程默认是 `1`。`Lesson hardware` 选择四针模块，并核对 `SDA=5`、`SCL=4`。想直接看动画就选 `6`。每做完一步，按 `Ctrl+]` 退出 Monitor，再改步骤、构建和烧录。
+
+## 第 1 步：让屏幕说 HELLO
+
+![第 1 步预期画面：黑底上显示 HELLO](./assets/16-i2c-oled/step-01-hello.svg)
+
+配套工程的 `display_init()` 建立 I²C1 总线，把 SSD1306 加到 `0x3C`，再设置它的显示模式。初始化成功后，只要三句就能显示文字：
+
+```c
+oled_clear();
+oled_text(13, 3, "HELLO");
+oled_refresh();
+```
+
+`oled_text()` 使用字符格和页。每个字符格宽 4 像素，每页高 8 像素，所以 `(13, 3)` 对应 `x=52, y=24`。字模自带大写字母、数字和少量标点。
+
+**验收**：屏幕出现一行 `HELLO`，串口提示 `first frame sent to SSD1306`。把第一个参数改成 `0`，看文字会移到哪里。
+
+## 第 2 步：画出一张笑脸
+
+![第 2 步预期画面：屏幕中央是一张 16×16 点阵笑脸](./assets/16-i2c-oled/step-02-face.svg)
+
+一张 `16×16` 的表情可以用 16 个 `uint16_t` 表示，正好 32 字节。每个数对应一行，左边是最高位。比如 `0b1000110000110001` 这一行，中间两组 `11` 就是两只眼睛。
+
+在 `main.c` 找到 `s_faces` 和 `draw_face()`。循环从左到右读每一位，并在目标坐标画一个像素：
+
+```c
+for (int row = 0; row < FACE_SIZE; ++row) {
+    for (int column = 0; column < FACE_SIZE; ++column) {
+        bool on = (rows[row] & (0x8000U >> column)) != 0;
+        oled_pixel(left + column, top + row, on);
+    }
+}
+```
+
+表情按行保存，SSD1306 的帧缓存按页保存。比如 `y=10` 在第 1 页，页内的第 2 位。`oled_pixel()` 负责这一次转换，画表情时只管 `(x, y)`。
+
+**验收**：笑脸出现在屏幕中央。挑嘴巴的一行，把一个 `0` 改成 `1`，重新烧录后找到亮起的点。
+
+## 第 3 步：让表情轮播
+
+![第 3 步预期画面：笑脸、眨眼、闭眼依次出现](./assets/16-i2c-oled/step-03-slideshow.svg)
+
+把笑脸、眨眼和闭眼存进同一个数组。到达下次换帧时间时，索引加一，走到末尾就从头开始：
+
+```c
+if (!demo.paused && now_us >= next_face_us) {
+    demo.face = (demo.face + 1) % (sizeof(s_faces) / sizeof(s_faces[0]));
+    next_face_us = now_us + SECOND_US;
+    report = true;
+}
+```
+
+此时 `paused` 初始为 `false`，下一步才会改变。每次先在内存中清空并完成整个画面，最后调用一次 `oled_refresh()`。刷屏时会比较新旧帧缓存，只把有变化的页送到 OLED。
+
+**验收**：三张表情大约每秒换一张，串口的 `face` 在 `0 → 1 → 2 → 0` 循环。
+
+## 第 4 步：按 BOOT 暂停和继续
+
+![第 4 步预期画面：暂停在眨眼时，表情下方显示 PAUSED](./assets/16-i2c-oled/step-04-pause.svg)
+
+加入一个 `paused` 状态。每轮循环查看 BOOT，电平保持约 25 ms 后才接受变化，并且只在确认按下时返回一次事件。这里复用[第 03 课的消抖思路](./03-dnesp32s3-boot-key-control-led.md)。
+
+```c
+if (step >= STEP_BUTTON && boot_pressed(&button, now_us)) {
+    demo.paused = !demo.paused;
+    next_face_us = now_us + SECOND_US;
+    next_ball_us = now_us + BALL_INTERVAL_US;
+    report = true;
+}
+```
+
+重新设换帧期限，继续播放后会先把当前表情保留一个正常周期。最后一步的小球也用同一个暂停状态。
+
+**验收**：短按一次，当前表情停住并显示 `PAUSED`。再按一次，显示 `RUNNING` 并继续。长按一次只切换一次。
+
+## 第 5 步：做桌面时钟
+
+![第 5 步预期画面：上方时钟显示 08:00:42，下方表情仍暂停](./assets/16-i2c-oled/step-05-clock.svg)
+
+在 `CLOCK_START_SECONDS` 手动给一个起点，默认从 `08:00:00` 开始。每轮用实际经过的微秒数计算当前时间。即使一次 I²C 刷新多花了几十毫秒，下次还是按真实经过的时间算。
+
+```c
+unsigned clock_seconds = (CLOCK_START_SECONDS + (now_us - started_us) / SECOND_US)
+                         % DAY_SECONDS;
+```
+
+`clock_text()` 把秒数拆成时、分、秒，再用 `oled_text_scaled(32, 8, 2, text)` 把原来的数字字模放大两倍。时钟每次上电都从手设值开始，自动校时可以留到联网课程。
+
+**验收**：观察 `08:00:00 → 08:00:01`。按 BOOT 暂停表情，时钟仍然继续走。
+
+## 第 6 步：让小球碰壁反弹
+
+![第 6 步预期画面：时钟下方的小球先后到达左右边缘](./assets/16-i2c-oled/step-06-ball.svg)
+
+画一个 `5×5` 的小球，固定在屏幕底部。每隔约 `200 ms`，把它的横坐标加上速度。小球左上角最多只能到 `128 - 5 = 123`，到达边缘时夹回这个位置，并把速度反号：
+
+```c
+const int right_edge = OLED_WIDTH - BALL_SIZE;
+demo->ball_x += demo->ball_dx;
+if (demo->ball_x >= right_edge) {
+    demo->ball_x = right_edge;
+    demo->ball_dx = -demo->ball_dx;
+} else if (demo->ball_x <= 0) {
+    demo->ball_x = 0;
+    demo->ball_dx = -demo->ball_dx;
+}
+```
+
+轮播每秒换一幅图，小球每约 200 ms 移动一次，时钟按经过的时间换算。三个更新条件在同一次循环里分别检查，发生变化时合成一张画面再刷新。
+
+**验收**：小球到左右边缘都能掉头，屏幕上没有留下一串旧位置的亮点。按 BOOT 后，小球和表情同时停住，数字时钟还在走。串口每秒打印的 `ball_x` 可辅助判断是否在移动。
+
+**小练习**：新增 `ball_y` 和 `ball_dy`，把竖直活动范围限制在屏幕下方的空白区域，让小球在这片区域斜着反弹。
+
+## 完整工程与排查
+
+- [`main/main.c`](https://github.com/Rainboylvx/esp32-learning-code/blob/main/examples/16-i2c-oled/main/main.c) 放六步的画面、消抖和计时。
+- [`components/BSP/OLED/oled.c`](https://github.com/Rainboylvx/esp32-learning-code/blob/main/examples/16-i2c-oled/components/BSP/OLED/oled.c) 放 SSD1306 初始化、字模和按页刷新。首帧发送 8 页，后续只发送变化页。
+- 串口出现 `initialize SSD1306 at 0x3c` 和后续错误时，先核对供电、SDA/SCL、上拉、地址与模块类型。本例按 `0x3C` 的 SSD1306 配置。
+
+### 屏幕全黑：先扫总线，别猜
+
+`initialize SSD1306 at 0x3c` 报错时，先看串口开头是否打印了 `SDA=5 SCL=4`，再核对接线。若仍有疑问，可以用 `i2c_master_probe()` 扫描，确认设备在哪对引脚和哪个地址应答：
+
+```c
+static void scan_pair(int scl, int sda)
+{
+    i2c_master_bus_handle_t bus = NULL;
+    i2c_master_bus_config_t c = {
+        .i2c_port = 1, .sda_io_num = sda, .scl_io_num = scl,
+        .clk_source = I2C_CLK_SRC_DEFAULT, .glitch_ignore_cnt = 7,
+        .flags.enable_internal_pullup = true,
+    };
+    if (i2c_new_master_bus(&c, &bus) != ESP_OK) return;
+    for (uint8_t a = 0x08; a < 0x78; ++a) {
+        if (i2c_master_probe(bus, a, 20) == ESP_OK) {
+            ESP_LOGW("scan", "SCL=%d SDA=%d -> 0x%02x", scl, sda, a);
+        }
+    }
+    i2c_del_master_bus(bus);
+}
+```
+
+改接 `P1` 之前的实板排查记录，当时四针模块接在 `P2` 的 `SCL/SDA` 孔：
 
 ```text
-DNESP32S3 OLED
-COUNT 12
-UPTIME 6 S
+SCL=4  SDA=5  -> 无应答        ← 当时线没接到这对 GPIO
+SCL=38 SDA=39 -> 0x3c          ← 实际插在座子的 SCL/SDA 孔（摄像头 SCCB）
+SCL=42 SDA=41 -> 0x10 0x12 0x1e 0x20 0x50   ← 板载 I²C0：AP3216C、QMA6100P、XL9555、24C02
 ```
 
-## 故障定位与逐项验收
+测空闲电平也能辅助定位。若模块已通电且上拉正常，SDA 和 SCL 通常为高电平；量到低电平时检查供电、上拉、接错脚或总线被拉低的情况。板载上拉也可能让没有接模块的引脚读到高电平，最终以 I²C 地址应答为准。
 
-先确认目标为 `esp32s3`，再检查实际端口、供电，并按本文引脚表核对跳线。编译成功只能说明源码与工具链兼容，模块型号、物理线路和时序仍需实板确认。
+当时用 `P2` 的 `GPIO38/39` 烧录第 1 步后的日志：
 
-- [ ] 上电出现 DNESP32S3 OLED，COUNT 每 500 ms 增加。
-- [ ] UPTIME 随运行时间增加，观察更新时无主动清屏造成的黑闪。
-- [ ] 改 column/page 能预测字符位置；断开显示屏后日志报错而非伪成功。
+```text
+I (260) oled_demo: step=1 module=four-pin I2C1 SDA=39 SCL=38 address=0x3c
+I (468) oled_demo: first frame sent to SSD1306
+```
+- 屏幕一直只有 `HELLO` 时，查看串口的 `step=...`。如果还是 `1`，保存 `menuconfig` 后重新烧录。
+- 短按 BOOT 没变化时，确认已经到第 4 步或以后，并让按压跨过消抖窗口。启动时按住 BOOT 会影响 ESP32-S3 的启动模式。
 
-遇到通信错误，先检查错误码和对应模块，不要用“错误时返回 0”掩盖异常。文中的预期日志只供阅读程序时参考；实板验收时，应记录实际现象，保存日志和接线照片。
+## 验证记录
 
-## 与教材和官方实现对照
+- 用 ESP-IDF v5.5.4 构建 ESP32-S3 固件。用主机模拟检查六步的像素、按键暂停与恢复、时钟、小球边界和 I²C 页刷新。
+- 2026-12-10，用 `P1` 的 `GPIO4/5` 和 `VOUT1` 的 `3.3V/GND` 接四针 SSD1306，将第 6 步烧入 DNESP32S3。串口确认首帧写入成功，时钟继续走，表情编号循环，小球横坐标到右侧后开始减小。
+- 本文屏幕图是帧缓存预览。屏上画面和按 BOOT 的效果由读者实板核对。
 
-对照教材第 21 章正文（无配套独立工程）：使用硬件 I²C1 和小型自制字模，保留教材模块的模式选择与复位接线；四针模式明确作为可选接法。
+```text
+I (260) oled_demo: step=6 module=four-pin I2C1 SDA=5 SCL=4 address=0x3c
+I (469) oled_demo: first frame sent to SSD1306
+I (6388) oled_demo: step=6 clock=08:00:06 face=2 paused=0 ball_x=116
+I (7397) oled_demo: step=6 clock=08:00:07 face=0 paused=0 ball_x=111
+```
 
-## 本地验证记录与参考
+参考资料：[ESP-IDF I²C 文档](https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-reference/peripherals/i2c.html)、《DNESP32S3 使用指南（IDF 版）》第 21 章。
 
-- 2026-10-24：ESP-IDF v5.5.5、目标 ESP32-S3，本机 macOS `idf.py build` 通过。
-- Hugo 草稿页面、文内本地图片和课程入口已检查；`draft: true` 保留，实板验收后再考虑发布。
-- 未执行本课硬件烧录、波形测量或外设现象验收，以上待办不提前勾选。
-- [ESP-IDF v5.5.5 官方接口文档](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32s3/api-reference/peripherals/i2c.html)。
-- 教材第 21 章；DNESP32S3 V1.2 原理图第 1、2、3、4 页。
-
-[返回课程目录](./_index.md)
+[返回课程目录](./_index.md)。

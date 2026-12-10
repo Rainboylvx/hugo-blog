@@ -24,26 +24,7 @@ tags: ["ESP32-S3", "ESP-IDF", "FreeRTOS", "任务", "队列", "任务通知", "B
 
 ## 一图看懂关键调用
 
-实线表示同一任务内的顺序执行，虚线表示跨任务的数据传递或唤醒（不是直接函数调用）：
-
-```mermaid
-%%{init: {"flowchart": {"nodeSpacing": 20, "rankSpacing": 24, "padding": 10, "subGraphTitleMargin": {"top": 8, "bottom": 16}}}}%%
-flowchart TB
-    A["app_main()<br/>led_init()、key_init()<br/>s_event_queue = xQueueCreate(8, sizeof(app_event_t))"]
-    A --> B["按被依赖顺序 xTaskCreate()<br/>status_task（拿句柄）→ led_task → key_task"]
-    B -. "调度器分别运行三个任务" .-> K
-    K["key_task：key_scan()<br/>确认按下才 xQueueSend(s_event_queue, &amp;event, portMAX_DELAY)<br/>vTaskDelay(pdMS_TO_TICKS(10))"]
-    K --> K
-    K -. "队列按值复制 app_event_t" .-> L
-    L["led_task<br/>xQueueReceive(s_event_queue, &amp;event, portMAX_DELAY)<br/>无消息就阻塞让出 CPU"]
-    L --> G["led_on 取反 → led_set(led_on)<br/>xTaskNotifyGive(s_status_task_handle)"]
-    G --> L
-    G -. "任务通知计数 +1" .-> S
-    S["status_task<br/>ulTaskNotifyTake + 300ms 合批窗口<br/>total_events += received"]
-    S --> S
-```
-
-![按键任务、LED 任务和状态任务的通信关系](./assets/05-freertos/task-communication.svg)
+![FreeRTOS 任务、队列与任务通知关键调用](./assets/05-freertos/call-flow.svg)
 
 | 任务 | 独占的状态 | 使用的通信机制 | 核心职责 |
 | --- | --- | --- | --- |

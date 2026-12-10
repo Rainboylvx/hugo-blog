@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="216" viewBox="0 0 136 72" role="img" aria-labelledby="title">
+<title id="title">屏幕显示 HELLO</title>
+<rect x="0" width="136" height="72" rx="4" fill="#14212b"/>
+<rect x="4" y="4" width="128" height="64" fill="#070c11"/>
+<path transform="translate(4 4)" fill="#a5eaff" shape-rendering="crispEdges" d="M52 24h1v1h-1zM54 24h1v1h-1zM56 24h3v1h-3zM60 24h1v1h-1zM64 24h1v1h-1zM68 24h3v1h-3zM52 25h1v1h-1zM54 25h1v1h-1zM56 25h1v1h-1zM60 25h1v1h-1zM64 25h1v1h-1zM68 25h1v1h-1zM70 25h1v1h-1zM52 26h3v1h-3zM56 26h2v1h-2zM60 26h1v1h-1zM64 26h1v1h-1zM68 26h1v1h-1zM70 26h1v1h-1zM52 27h1v1h-1zM54 27h1v1h-1zM56 27h1v1h-1zM60 27h1v1h-1zM64 27h1v1h-1zM68 27h1v1h-1zM70 27h1v1h-1zM52 28h1v1h-1zM54 28h1v1h-1zM56 28h3v1h-3zM60 28h3v1h-3zM64 28h3v1h-3zM68 28h3v1h-3z"/>
+</svg>

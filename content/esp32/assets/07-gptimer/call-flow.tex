@@ -1,0 +1,64 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf]
+
+\newcommand{\call}[1]{\texttt{#1}}
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  heading/.style={font=\sffamily\bfseries, inner sep=0pt},
+  callbox/.style={
+    draw=black!65, fill=black!4, line width=.55pt, rounded corners=2pt,
+    text width=5.5cm, minimum height=14mm, align=center, inner xsep=4pt
+  },
+  sequence/.style={-{Stealth[length=4pt]}, line width=.65pt, shorten >=2pt, shorten <=2pt},
+  event/.style={sequence, densely dashed},
+  edge label/.style={font=\sffamily\small, inner sep=2pt}
+]
+\node[heading] at (0,1.14) {任务上下文 · \call{app\_main()}};
+\node[callbox] (setup) at (0,0) {
+  \call{led\_init()}\\
+  \call{xTaskGetCurrentTaskHandle()}\\
+  \detail{取得接收任务句柄 \call{receiver}}
+};
+\node[callbox] (start) at (0,-2.05) {
+  \call{tick\_start(receiver)}\\
+  \detail{创建定时器、注册回调、设置报警}\\
+  {\footnotesize\call{gptimer\_enable()} → \call{gptimer\_start()}}
+};
+\node[callbox] (receive) at (0,-4.1) {
+  \call{ulTaskNotifyTake()}\\
+  \detail{阻塞等待，取出累计通知并清零}
+};
+\node[callbox] (update) at (0,-6.15) {
+  \call{led\_set()} + \call{ESP\_LOGI()}\\
+  \detail{奇数次通知才翻转，记录处理间隔}
+};
+
+\node[heading] at (8.3,-.91) {硬件与中断上下文};
+\node[callbox] (alarm) at (8.3,-2.05) {
+  \detail{GPTimer 以 1 MHz 向上计数}\\
+  \detail{到 1\,000\,000 报警并重载为 0}
+};
+\node[callbox] (isr) at (8.3,-4.1) {
+  \call{on\_alarm()}（ISR）\\
+  \call{vTaskNotifyGiveFromISR()}
+};
+
+\draw[sequence] (setup) -- (start);
+\draw[sequence] (start) -- (receive);
+\draw[sequence] (receive) -- (update);
+\coordinate (loop) at ([xshift=-6mm]update.west);
+\draw[sequence] (update.west) -- (loop) |- (receive.west);
+\draw[sequence] (start) -- node[edge label, above] {启动计数} (alarm);
+\draw[event] (alarm) -- node[edge label, right=1pt] {每秒报警} (isr);
+\draw[event] (isr) -- node[edge label, above] {通知计数 +1} (receive);
+\end{tikzpicture}
+\end{document}
