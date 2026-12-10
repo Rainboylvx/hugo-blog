@@ -200,7 +200,7 @@ static bool key_poll(int64_t now_us)
 - `xTaskGetTickCount()` 无参数，返回当前 FreeRTOS tick 计数，类型是 `TickType_t`。在循环前调用一次，初始化 `wake`。
 - `pdMS_TO_TICKS(10)` 是毫秒到 tick 的换算宏。本工程默认 `CONFIG_FREERTOS_HZ=1000`，所以 10 ms 换算为 10 tick。
 - `vTaskDelayUntil(&wake, interval)` 根据上一次计划唤醒时刻和间隔 `interval`（单位为 tick）算出下一次唤醒时刻，并更新 `wake`。如果已经过了计划时刻，本轮直接继续。循环里的 `wake` 由这个接口更新。 [FreeRTOS 文档](https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-reference/system/freertos_idf.html)
-- `ESP_LOGI(“state”, ...)` 用标签 `state` 输出信息日志。本例只在模式切换时调用，串口里一条模式日志对应一次按下事件。
+- `ESP_LOGI("state", ...)` 用标签 `state` 输出信息日志。本例只在模式切换时调用，串口里一条模式日志对应一次按下事件。
 
 ## 上手实验：构建、烧录与验收
 
@@ -242,6 +242,6 @@ idf.py -p /dev/ttyACM0 flash monitor
 
 ### 主循环用 `vTaskDelayUntil()` 而不是 `vTaskDelay()`？
 
-`vTaskDelay(10)` 是“从此刻起再等 10 ms”，本轮执行花掉的时间会被加到周期上，节拍会漂。`vTaskDelayUntil(&wake, 10)` 是“等到上一次**计划**唤醒时刻 + 10 ms”，按绝对时刻排期，执行时长不影响节拍。前提是每轮绝对耗时小于 10 ms——本课每轮只有几次 GPIO 读和一次除法，远远够用。
+`vTaskDelay(10)` 是"从此刻起再等 10 ms"，本轮执行花掉的时间会被加到周期上，节拍会漂。`vTaskDelayUntil(&wake, 10)` 是“等到上一次**计划**唤醒时刻 + 10 ms”，按绝对时刻排期，执行时长不影响节拍。前提是每轮绝对耗时小于 10 ms——本课每轮只有几次 GPIO 读和一次除法，远远够用。
 
 下一课：[软件 PWM：用定时节拍调节 LED 亮度](./10-software-pwm.md)。

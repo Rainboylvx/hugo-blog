@@ -9,6 +9,8 @@ tags: ["ESP32-S3", "ESP-IDF", "LEDC", "PWM", "呼吸灯", "BSP"]
 
 这一课跟学教材第 18 章，用 LEDC 产生 PWM，并由硬件渐变单元自动改变占空比。红色 LED 约 1 秒渐亮、1 秒渐暗；BOOT 可以暂停，再按一次从暗端重新开始。
 
+还没接过外接 LED？先看番外 [11-01 · 面包板上的呼吸灯](./11-01-breadboard-breathing-led.md)：一个 GPIO、一颗电阻、单文件代码。
+
 配套工程：[`examples/11-ledc-hardware-fade`](https://github.com/Rainboylvx/esp32-learning-code/tree/main/examples/11-ledc-hardware-fade)。当前代码已在默认配置的隔离副本中通过 ESP-IDF v5.5.5 编译，本次未烧录；本课的实板渐变、按键和波形尚未验收。
 
 ## 一图看懂关键调用
