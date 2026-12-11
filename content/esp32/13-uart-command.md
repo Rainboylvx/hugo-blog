@@ -7,9 +7,9 @@ weight: 13
 tags: ["ESP32-S3", "ESP-IDF", "外设", "阶段3"]
 ---
 
-本课对应《DNESP32S3 使用指南（IDF 版）》第 13 章。配套完整工程：[examples/13-uart-command](https://github.com/Rainboylvx/esp32-learning-code/tree/main/examples/13-uart-command)。
+本课对应《DNESP32S3 使用指南（IDF 版）》第 13 章。本文用单文件写法，构建时可以沿用配套工程的配置。[examples/13-uart-command](https://github.com/Rainboylvx/esp32-learning-code/tree/main/examples/13-uart-command)
 
-**环境与验收边界：** DNESP32S3 V1.2，ESP-IDF v5.5.5；本机 macOS 构建通过。Ubuntu 26、外设接线、屏幕效果和实际测量仍待实板验收。下文输出均为预期格式，不能当作已采集的硬件日志。
+**环境与验收边界：** DNESP32S3 V1.2，ESP-IDF v5.5.5；原分层版已在 macOS 构建通过。Ubuntu 26、外设接线、屏幕效果和实际测量仍待实板验收。下文输出均为预期格式，不能当作已采集的硬件日志。
 
 ## 本课完成后能做什么
 
@@ -52,60 +52,117 @@ UART 没有“这一行已经发完”的概念。115200、8N1 表示每秒 1152
 
 ## 工程如何组织
 
-`components/BSP/UART/serial.c` 负责 UART 和板载 LED 初始化、收发；`main/main.c` 负责行缓冲、超时和命令分派。BSP 不认识 on/off 命令，应用也不用重复配置波特率。完整驱动见配套仓库。
+单文件版把 UART 初始化、字节收发、LED 控制和命令解析都放在 `main/main.c`。练习时，可以新建 `~/mycode/13-uart-command-single-main`，从配套工程复制根目录的 `CMakeLists.txt`、`sdkconfig.defaults` 和 `main/Kconfig.projbuild` 到相同位置。再把下面两段代码分别保存为 `main/main.c` 和 `main/CMakeLists.txt`。
 
 固定引脚通过 `CONFIG_LESSON_*` 常量定义在本工程的 `Kconfig.projbuild` 中，构建后可在 `sdkconfig` 中核对。这些默认值对应本板连线，仅修改配置数字并不能改变硬件连接。
 
-### 应用代码：入口与处理流程
+### 单文件代码框架
 
-下面代码直接取自配套工程的 `main/main.c`，头文件和 BSP 实现在仓库中一并提供。初学时先看 `app_main()`，再追踪它调用的模块。
+第一遍可以从 `app_main()` 读起。它先初始化串口和 LED，然后反复读取字节，把收到的一行交给命令处理代码。
 
 ```c
-#include "sdkconfig.h"
-#include <stdio.h>
-#include <stdint.h>
 #include <stdbool.h>
+#include <stdint.h>
+#include <stdio.h>
 #include <string.h>
-#include <stdlib.h>
-#include <assert.h>
+
+#include "driver/gpio.h"
+#include "driver/uart.h"
 #include "esp_err.h"
-#include "esp_log.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
-#include "freertos/task.h"
-#include "serial.h"
-// UART 是字节流：一个 read 可能只含半条命令，也可能含多条命令。
+#include "sdkconfig.h"
+
+/* ① 配置 UART0 和板载 LED */
+static void serial_init(void)
+{
+    const uart_config_t config = {
+        .baud_rate = 115200,
+        .data_bits = UART_DATA_8_BITS,
+        .parity = UART_PARITY_DISABLE,
+        .stop_bits = UART_STOP_BITS_1,
+        .flow_ctrl = UART_HW_FLOWCTRL_DISABLE,
+        .source_clk = UART_SCLK_DEFAULT,
+    };
+    ESP_ERROR_CHECK(uart_param_config(UART_NUM_0, &config));
+    ESP_ERROR_CHECK(uart_set_pin(UART_NUM_0, CONFIG_LESSON_UART_TX,
+                                 CONFIG_LESSON_UART_RX, UART_PIN_NO_CHANGE,
+                                 UART_PIN_NO_CHANGE));
+    ESP_ERROR_CHECK(uart_driver_install(UART_NUM_0, 1024, 0, 0, NULL, 0));
+
+    ESP_ERROR_CHECK(gpio_set_direction(CONFIG_LESSON_LED, GPIO_MODE_OUTPUT));
+    ESP_ERROR_CHECK(gpio_set_level(CONFIG_LESSON_LED, 1)); /* 高电平熄灭 */
+}
+
+/* ② 读串口、回显、控制板载灯 */
+static int serial_read(void *data, unsigned capacity)
+{
+    return uart_read_bytes(UART_NUM_0, data, capacity, pdMS_TO_TICKS(20));
+}
+
+static void serial_echo(unsigned char value)
+{
+    uart_write_bytes(UART_NUM_0, &value, 1);
+}
+
+static void serial_led(bool on)
+{
+    gpio_set_level(CONFIG_LESSON_LED, on ? 0 : 1);
+}
+
+/* ③ 从字节流里收齐一行，再执行命令 */
 void app_main(void)
 {
-    ESP_ERROR_CHECK(serial_init());
-    char line[64]; size_t used=0; bool dropping=false;
-    int64_t last=esp_timer_get_time();
+    serial_init();
+    char line[64];
+    size_t used = 0;
+    bool dropping = false;
+    int64_t last = esp_timer_get_time();
+
     puts("Commands: on / off / help (press Enter)");
-    while(1) {
+    while (1) {
         uint8_t bytes[64];
-        int n=serial_read(bytes,sizeof(bytes));
-        if((used || dropping) && esp_timer_get_time()-last>2000000) {
-            used=0; dropping=false;
+        int n = serial_read(bytes, sizeof(bytes));
+        if ((used || dropping) && esp_timer_get_time() - last > 2000000) {
+            used = 0;
+            dropping = false;
             puts("\r\nERR incomplete line timed out");
         }
-        for(int i=0;i<n;i++) {
-            unsigned char c=bytes[i]; last=esp_timer_get_time();
+
+        for (int i = 0; i < n; i++) {
+            unsigned char c = bytes[i];
+            last = esp_timer_get_time();
             serial_echo(c); // 终端关闭本地回显，避免显示两遍。
-            if(c=='\r' || c=='\n') {
-                if(dropping) puts("\r\nERR line too long");
-                else if(used) {
-                    line[used]=0;
-                    if(!strcmp(line,"on")) { serial_led(true); puts("\r\nLED ON"); }
-                    else if(!strcmp(line,"off")) { serial_led(false); puts("\r\nLED OFF"); }
-                    else if(!strcmp(line,"help")) puts("\r\non / off / help");
-                    else puts("\r\nERR unknown command");
+            if (c == '\r' || c == '\n') {
+                if (dropping) {
+                    puts("\r\nERR line too long");
+                } else if (used) {
+                    line[used] = 0;
+                    if (strcmp(line, "on") == 0) {
+                        serial_led(true);
+                        puts("\r\nLED ON");
+                    } else if (strcmp(line, "off") == 0) {
+                        serial_led(false);
+                        puts("\r\nLED OFF");
+                    } else if (strcmp(line, "help") == 0) {
+                        puts("\r\non / off / help");
+                    } else {
+                        puts("\r\nERR unknown command");
+                    }
                 }
-                used=0; dropping=false;
-            } else if(!dropping) {
-                if(c==8 || c==127) { if(used) used--; }
-                else if(c>=32 && c<127) {
-                    if(used<sizeof(line)-1) line[used++]=c;
-                    else dropping=true; // 整行丢弃，不能执行被截断的前缀。
+                used = 0;
+                dropping = false;
+            } else if (!dropping) {
+                if (c == 8 || c == 127) {
+                    if (used) {
+                        used--;
+                    }
+                } else if (c >= 32 && c < 127) {
+                    if (used < sizeof(line) - 1) {
+                        line[used++] = c;
+                    } else {
+                        dropping = true; // 整行丢弃，避免执行截断后的前缀。
+                    }
                 }
             }
         }
@@ -115,10 +172,12 @@ void app_main(void)
 
 ### CMake 与中文注释
 
+单文件版的 `main/CMakeLists.txt` 直接声明 UART、GPIO 和计时依赖。
+
 ```cmake
 # 私有依赖只供本组件源码使用。
 idf_component_register(SRCS "main.c" INCLUDE_DIRS "."
-    PRIV_REQUIRES BSP esp_timer)
+    PRIV_REQUIRES esp_driver_uart esp_driver_gpio esp_timer)
 ```
 
 每个工程有自己的 `project()` 名称和 `sdkconfig.defaults`。VS Code 已关闭普通 CMake 自动配置，C/C++ 语言服务从 `build/compile_commands.json` 读取编译信息。首次构建前，这个文件还不存在，需要先激活 IDF 并完成构建，无需手工拼接头文件路径。
@@ -128,8 +187,8 @@ idf_component_register(SRCS "main.c" INCLUDE_DIRS "."
 ```bash
 # 激活 EIM 安装的 IDF；每个新终端都需要激活。
 source ~/.espressif/tools/activate_idf_v5.5.5.sh
-# 进入单个示例根目录，不是在 examples 总目录运行。
-cd ~/mycode/esp32-blog/examples/13-uart-command
+# 进入刚建好的单文件工程目录。
+cd ~/mycode/13-uart-command-single-main
 # 首次配置目标；已有正确配置时不用每次重复 set-target。
 idf.py set-target esp32s3
 # 编译会生成 build/compile_commands.json，供 VS Code 使用。
@@ -167,7 +226,7 @@ LED OFF
 
 ## 本地验证记录与参考
 
-- 2026-10-24：ESP-IDF v5.5.5、目标 ESP32-S3，本机 macOS `idf.py build` 通过。
+- 2026-10-24：原分层版使用 ESP-IDF v5.5.5、目标 ESP32-S3，本机 macOS `idf.py build` 通过。
 - Hugo 草稿页面、文内本地图片和课程入口已检查；`draft: true` 保留，实板验收后再考虑发布。
 - 未执行本课硬件烧录、波形测量或外设现象验收，以上待办不提前勾选。
 - [ESP-IDF v5.5.5 官方接口文档](https://docs.espressif.com/projects/esp-idf/en/v5.5.5/esp32s3/api-reference/peripherals/uart.html)。
