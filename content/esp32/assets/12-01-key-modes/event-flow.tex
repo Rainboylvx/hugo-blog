@@ -1,0 +1,57 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,positioning}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf]
+
+\newcommand{\call}[1]{\texttt{#1}}
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  callbox/.style={
+    draw=black!65, fill=white, line width=.55pt, rounded corners=2pt,
+    text width=4.4cm, minimum height=18mm, align=center, inner xsep=4pt
+  },
+  qbox/.style={
+    draw=black!80, fill=black!5, line width=.8pt, rounded corners=2pt,
+    text width=6.5cm, minimum height=12mm, align=center
+  },
+  sequence/.style={-{Stealth[length=4pt]}, line width=.7pt, shorten >=1pt, shorten <=1pt},
+  edge label/.style={font=\sffamily\scriptsize, inner sep=1.5pt, text=black!75}
+]
+
+\node[font=\sffamily\large\bfseries] at (0,1.58) {两种事件，共用一个队列};
+
+% 两个生产者
+\node[callbox] (key) at (-2.55,0) {
+  \detail{按键任务（10 ms 扫描）}\\
+  \call{xQueueSend(..., portMAX\_DELAY)}\\
+  \detail{队列满就等空位}
+};
+\node[callbox] (tick) at (2.55,0) {
+  \detail{\call{esp\_timer} 回调（20 ms）}\\
+  \call{xQueueSend(..., 0)}\\
+  \detail{队列满就跳过这次刷新}
+};
+
+% 队列
+\node[qbox] (q) at (0,-2.35) {事件队列\enspace\detail{16 × \call{event\_t}}};
+
+% 消费者
+\node[callbox, text width=7.2cm] (main) at (0,-4.48) {
+  \call{xQueueReceive(..., portMAX\_DELAY)}\\
+  \detail{按键事件才切换模式}\\
+  \detail{亮度变了才写 PWM}
+};
+
+\draw[sequence] (key.south) -- node[edge label, right] {\call{EVENT\_KEY}} (q.north -| key.south);
+\draw[sequence] (tick.south) -- node[edge label, right] {\call{EVENT\_TICK}} (q.north -| tick.south);
+\draw[sequence] (q.south) -- node[edge label, right] {出队} (main.north);
+
+\end{tikzpicture}
+\end{document}

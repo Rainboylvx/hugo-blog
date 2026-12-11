@@ -1,0 +1,49 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,backgrounds}
+\pgfplotsset{compat=1.18}
+\setsansfont{Noto Sans CJK SC}
+\setmainfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\begin{document}
+\begin{tikzpicture}[
+  show background rectangle,
+  background rectangle/.style={fill=white}
+]
+\begin{axis}[
+  font=\sffamily,
+  width=12.4cm, height=6.8cm,
+  axis lines=left,
+  xlabel={时间（秒）}, ylabel={数值（0--1023）},
+  xmin=0, xmax=5.12, ymin=0, ymax=1120,
+  xtick={0,1.28,2.56,3.84,5.12},
+  ytick={0,255,511,767,1023},
+  yticklabel style={/pgf/number format/1000 sep={}, font=\sffamily\small},
+  tick label style={font=\sffamily\small},
+  label style={font=\sffamily\small},
+  legend style={font=\sffamily\small, draw=black!25, at={(0.5,-0.30)}, anchor=north, legend columns=2},
+  legend cell align=left,
+  every axis plot/.append style={line width=.85pt},
+  grid=major, grid style={black!8}
+]
+
+% 第 1 个周期：同时给出图例
+\addplot[black, domain=0:1.28, samples=64] {1023*x/1.28};
+\addlegendentry{占空比设定值}
+\addplot[black, forget plot, domain=1.28:2.56, samples=64] {1023*(2.56-x)/1.28};
+\addplot[black!55, dashed, domain=0:1.28, samples=64] {1023*sqrt(x/1.28)};
+\addlegendentry{人眼感知（近似开方）}
+\addplot[black!55, dashed, forget plot, domain=1.28:2.56, samples=64] {1023*sqrt((2.56-x)/1.28)};
+
+% 第 2 个周期：同一形状，重复一遍显示循环
+\addplot[black, forget plot, domain=2.56:3.84, samples=64] {1023*(x-2.56)/1.28};
+\addplot[black, forget plot, domain=3.84:5.12, samples=64] {1023*(5.12-x)/1.28};
+\addplot[black!55, dashed, forget plot, domain=2.56:3.84, samples=64] {1023*sqrt((x-2.56)/1.28)};
+\addplot[black!55, dashed, forget plot, domain=3.84:5.12, samples=64] {1023*sqrt((5.12-x)/1.28)};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

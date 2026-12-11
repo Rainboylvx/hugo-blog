@@ -1,0 +1,45 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,positioning}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf]
+
+\newcommand{\call}[1]{\texttt{#1}}
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  state/.style={
+    draw=black!65, fill=white, line width=.6pt, rounded corners=3pt,
+    minimum width=3.2cm, minimum height=15mm, align=center, inner sep=4pt
+  },
+  flow/.style={-{Stealth[length=4pt]}, line width=.7pt, shorten >=2pt, shorten <=2pt},
+  edge label/.style={font=\sffamily\small, inner sep=2pt},
+  caption/.style={font=\sffamily\scriptsize, text=black!70, inner sep=1pt}
+]
+
+\node[state] (off) at (0,0) {\call{APP\_OFF}\\ \detail{亮度 0}};
+\node[state] (on) at (5.2,0) {\call{APP\_ON}\\ \detail{亮度 1023}};
+\node[state] (breath) at (10.4,0) {\call{APP\_BREATH}\\ \detail{按时间算亮度}};
+
+\draw[flow] (off) -- node[edge label, above] {按下} (on);
+\draw[flow] (on) -- node[edge label, above] {按下} (breath);
+
+\coordinate (back) at (10.4,-2.4);
+\draw[flow] (breath.south) -- (back)
+  -- node[edge label, below] {按下} (0,-2.4) -- (off.south);
+
+% 进入任一模式时都记下 entered_at
+\node[caption, anchor=west] at (0,-3.05)
+  {每次切换都记 \call{entered\_at\_us} = 当前时刻，呼吸相位从这里算};
+
+% 呼吸模式的输出说明
+\node[caption, anchor=north] at (10.4,1.55)
+  {亮度 = $f$(进入时刻, 现在)};
+
+\end{tikzpicture}
+\end{document}

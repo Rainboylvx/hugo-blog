@@ -1,0 +1,35 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{circuitikz}
+\usetikzlibrary{backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  wire/.style={draw=black!75, line width=.75pt}
+]
+\draw[draw=black!65, fill=black!3, rounded corners=3pt]
+  (0,0) rectangle (3.1,3.1);
+\node[font=\sffamily\small\bfseries] at (1.55,2.64) {开发板的 P2};
+
+\coordinate (d0) at (3.1,1.9);
+\coordinate (gnd) at (3.1,.45);
+\node[anchor=east] at (2.92,1.9) {\texttt{D0}（\texttt{GPIO4}）};
+\node[anchor=east] at (2.92,.45) {\texttt{GND}};
+\fill (d0) circle (2pt);
+\fill (gnd) circle (2pt);
+
+\draw[wire]
+  (d0) -- (3.7,1.9)
+  to[R, l=$330\,\Omega$] (5.7,1.9)
+  -- (6.0,1.9)
+  to[led] (8.1,1.9)
+  -- (8.6,1.9) |- (gnd);
+\node[font=\sffamily\small] at (6.35,1.37) {阳极};
+\node[font=\sffamily\small] at (7.85,1.37) {阴极};
+\end{tikzpicture}
+\end{document}

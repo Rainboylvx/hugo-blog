@@ -1,0 +1,36 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  state/.style={
+    draw, line width=.6pt, rounded corners=2pt, minimum width=2.7cm,
+    minimum height=11mm, align=center, inner sep=3pt
+  },
+  measure/.style={Stealth-Stealth, line width=.55pt},
+  timeline/.style={-{Stealth[length=4pt]}, line width=.65pt},
+  guide/.style={line width=.5pt},
+  label text/.style={inner sep=2pt}
+]
+  \node[label text, anchor=west] at (-1.4,2.08) {进入呼吸模式后};
+  \draw[timeline] (-1.4,0) -- (8.65,0);
+
+  \node[state] (first) at (0,.91) {已刷新\\\texttt{duty = 235}};
+  \node[state, densely dashed] (missed) at (3.6,.91) {队列满\\跳过这次刷新};
+  \node[state] (last) at (7.2,.91) {按当前时间重算\\\texttt{duty = 276}};
+
+  \foreach \position/\timestamp/\status in {0/480/first,3.6/500/missed,7.2/520/last} {
+    \draw[guide] (\status.south) -- (\position,0);
+    \fill (\position,0) circle (1.5pt);
+    \node[label text, below] at (\position,-.05) {\timestamp\,ms};
+  }
+  \draw[measure] (0,-.95) -- node[label text, below] {这 40\,ms 内保持上次写入的占空比} (7.2,-.95);
+\end{tikzpicture}
+\end{document}

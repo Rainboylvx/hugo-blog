@@ -1,0 +1,67 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf]
+
+\newcommand{\call}[1]{\texttt{#1}}
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  heading/.style={font=\sffamily\bfseries, inner sep=0pt},
+  callbox/.style={
+    draw=black!65, fill=black!4, line width=.55pt, rounded corners=2pt,
+    text width=5.6cm, minimum height=13mm, align=center, inner xsep=4pt
+  },
+  sequence/.style={-{Stealth[length=4pt]}, line width=.65pt, shorten >=2pt, shorten <=2pt},
+  event/.style={sequence, densely dashed},
+  edge label/.style={font=\sffamily\small, inner sep=2pt}
+]
+\node[heading] at (0,1.2) {任务上下文 · \call{app\_main()}};
+\node[callbox] (init) at (0,0) {
+  \call{fade\_init(xTaskGetCurrentTaskHandle())}\\
+  \detail{装渐变服务 + 注册完成回调，把“我”当收件人}
+};
+\node[callbox] (first) at (0,-2.15) {
+  \call{fade\_to(1023, 1000)}\\
+  \detail{\call{NO\_WAIT}：发起后立刻返回，不阻塞}
+};
+\node[callbox] (poll) at (0,-4.25) {
+  每 10 ms 一轮：\call{key\_poll()}\\
+  \detail{按键时 \call{fade\_stop()} + 清掉排队的完成通知}
+};
+\node[callbox] (wait) at (0,-6.35) {
+  \call{ulTaskNotifyTake(pdTRUE, 0)}\\
+  \detail{没有通知就立即返回，继续下一轮扫描}
+};
+\node[callbox] (next) at (0,-8.45) {
+  反向再 \call{fade\_to(0, 1000)} 或 \call{fade\_to(1023, 1000)}\\
+  \detail{任务只决定“下一段往哪儿渐”}
+};
+
+\node[heading] at (8.6,-.95) {硬件与中断上下文};
+\node[callbox] (hw) at (8.6,-2.15) {
+  \detail{LEDC 以 5 kHz 输出，占空比按硬件节拍自动递增/递减}
+};
+\node[callbox] (isr) at (8.6,-4.25) {
+  \call{fade\_done()}（ISR）\\
+  \call{vTaskNotifyGiveFromISR()}
+};
+
+\draw[sequence] (init) -- (first);
+\draw[sequence] (first) -- node[edge label, left=3pt] {启动渐变} (poll);
+\draw[sequence] (poll) -- (wait);
+\draw[sequence] (wait) -- (next);
+\coordinate (loop) at ([xshift=-7mm]next.west);
+\draw[sequence] (next.west) -- (loop) |- (poll.west);
+
+\draw[sequence] (first.east) -- node[edge label, above] {占空比改写} (hw.west);
+\draw[event] (hw.south) -- node[edge label, right=1pt] {走到目标} (isr.north);
+\draw[event] (isr.west) -- node[edge label, above] {通知 +1} (wait.east);
+\end{tikzpicture}
+\end{document}

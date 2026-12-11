@@ -7,80 +7,28 @@ weight: 11
 tags: ["ESP32-S3", "ESP-IDF", "LEDC", "PWM", "呼吸灯", "面包板", "单文件"]
 ---
 
-前面几课的灯都在板子上：GPIO1 那盏红色 LED 是焊死的，我们只学会了让它亮、灭、闪。这篇第一次把 LED 拿出来，插在面包板上，用**一根杜邦线加一个电阻**从 GPIO 引出去，然后让它一呼一吸地渐亮渐暗。
+把一颗红色 LED 插在面包板上。先让它一直亮，确认线接对了，再让它慢慢变亮、慢慢变暗。整套实验只用一个 GPIO、一个电阻和两根杜邦线。
 
-代码只有一个 `main/main.c`，五段，不用 BSP、不用按键、不用中断，也不碰 LEDC 的硬件渐变单元。适合刚点完灯、想动手接第一颗外接元件的时候。
+## 先把灯接上
 
-单文件工程：[`examples/11-01-breadboard-breathing-single-main`](https://github.com/Rainboylvx/esp32-learning-code/tree/main/examples/11-01-breadboard-breathing-single-main/)。本篇的实板数据（编译、烧录、串口耗时）都在文末。
+准备一颗红色 LED、一只 330 Ω 电阻、一块面包板和两根公对公杜邦线。断电后，在 DNESP32S3 V1.2 右下角找到 2×9 的摄像头座 `P2`，按板上的 `D0` 和 `GND` 丝印找孔。
 
-## 为什么要接一颗外接 LED
+<p class="imgp">
+  <img loading="lazy" src="./assets/11-01-breadboard/wiring.svg"
+       alt="P2 的 D0（GPIO4）通过 330 欧姆电阻接 LED 阳极，LED 阴极回 P2 的 GND"
+       width="678" height="287" style="height: auto; max-height: none;">
+</p>
 
-板载 LED 只有一颗、位置固定、还串在别人设计好的限流电路里。真正的项目里，灯要装到外壳正面、要拉一米线、要几颗一起亮，这时候就得自己从引脚引出去。第一颗外接 LED 的价值不在"亮"，而在于你会碰到三个之前没碰到的问题：
+- `P2 D0` 就是 `GPIO4`。从这里接到 330 Ω 电阻，再接 LED 的长脚（阳极）。
+- LED 的短脚（阴极）接 `P2 GND`。如果脚剪过，通常可以用灯壳边缘的平边来认阴极。
 
-- **极性**：LED 有长短脚，插反了不亮，而且不亮的样子和"GPIO 没输出"一模一样。
-- **限流**：GPIO 不能直接接 LED，必须串电阻。
-- **电平语义**：板载灯是低电平点亮，外接灯是高电平点亮。同一套代码换个灯，`1` 和 `0` 的意思就反了。
+这颗灯由 GPIO4 供电，输出高电平时就亮。按红灯压降约 1.9 V 算，串 330 Ω 后的电流约为 `(3.3 - 1.9) / 330 ≈ 4.2 mA`。只接图上的两根线，`3V3` 和 `5V` 都留空。
 
-## 物料与接线
+如果 P2 插了摄像头，先断电拔掉。P1 上如果还接着第 16 课的 OLED，也先拔掉，因为它的接线同样用了 GPIO4。[摄像头的 DVP 引脚](./31-camera-first-frame.md) · [OLED 接线](./16-i2c-oled.md)
 
-| 物料 | 数量 | 说明 |
-| --- | --- | --- |
-| DNESP32S3 V1.2 开发板 | 1 | 本篇用右下角 2×9 座子上的 `3V3`、`GND`、`D0` |
-| 面包板 | 1 | 半尺寸即可 |
-| 红色 LED | 1 | 直径 5 mm，正向压降约 1.9 V |
-| 电阻 | 1 | 330Ω（220Ω～1kΩ 都可用） |
-| 杜邦线 | 3 | 公对公，插座子和面包板 |
+## 代码框架
 
-```text
-DNESP32S3 右下角 2×9 座子              面包板
-
-  丝印 3V3  ────────────────────────► 正极轨 (+)
-  丝印 GND  ────────────────────────► 负极轨 (−)
-  丝印 D0   ──[ 330Ω ]──► LED 长脚(阳极)
-                          LED 短脚(阴极) ──► 负极轨 (−)
-```
-
-对应座子的孔位：
-
-| 座子丝印 | 网络名 | GPIO | 本课用途 |
-| --- | --- | --- | --- |
-| `3V3` | VCC3.3 | — | 面包板正极轨 |
-| `GND` | GND | — | 面包板负极轨 |
-| `D0` | `OV_D0` | **GPIO4** | 经电阻接 LED 阳极 |
-
-> [!WARNING] 三个接线上的坑
-> 1. **只用 3.3V。** 这块板子左边缘还有 `5V` 排针，接上去会烧 LED 和 GPIO。
-> 2. **`GND` 和 `3V3` 在座子最右侧上下相邻两孔。** 别用连在一起的 2 位母头同时插这两孔，那等于把 3V3 和 GND 短路。要用两根独立的杜邦线。
-> 3. **按丝印找孔，不要按位置数。** 这个座子的上排从左到右是 `PWD CLK D6 D4 D2 D0 SDA SCL GND`，下排是 `NC D7 D5 D3 D1 RST HR VS 3V3`。上下两排的“第几个孔”对应的功能完全不同。
-
-电阻怎么算：GPIO 输出 3.3 V，红色 LED 正向压降约 1.9 V，串 330Ω 时电流 `(3.3 − 1.9) / 330 ≈ 4.2 mA`。ESP32-S3 单脚推荐不超过 12 mA、绝对上限 40 mA，4 mA 很安全，也足够点亮普通指示灯。想更亮就换 220Ω，想更暗换 1kΩ。
-
-LED 极性：**长脚是阳极**（接电阻、接 GPIO），**短脚是阴极**（接 GND）。手里这颗如果剪过脚，看灯体内部：两个金属电极一大一小，**小的是阳极**。插上不亮时，先把它拔出来转 180° 再插一次，这一步能排掉一半的“不亮”。
-
-## 第一步：先让它常亮，验证接线
-
-不要一上来就写渐变。先把亮度固定住，确认“线接对了、电阻位置对、极性没反”，再去写呼吸循环。
-
-工程里已经写好完整代码，验证时只需要改 `app_main()` 里的循环：
-
-```c
-void app_main(void)
-{
-    led_init();
-
-    /* 验证接线：恒定半亮。看到了再换回 while (1) { breathe_once(); } */
-    led_set_duty(512);
-    while (1) {
-        vTaskDelay(pdMS_TO_TICKS(1000));
-    }
-}
-```
-
-看到了稳定的半亮，说明接线和 LEDC 初始化都没问题。看不到就按这个顺序查：LED 极性 → 电阻是否真的串在回路里 → `D0` 是不是丝印 `D0` 那个孔 → 是否误接 `5V`。
-
-## 第二步：完整代码
-
-这就是 [`examples/11-01-breadboard-breathing-single-main/main/main.c`](https://github.com/Rainboylvx/esp32-learning-code/blob/main/examples/11-01-breadboard-breathing-single-main/main/main.c) 的全文，按五段组织。
+下面是配套工程的完整 `main/main.c`。第一遍可以从最下面的 `app_main()` 读起。它先用 `led_init()` 配好 PWM，然后反复调用 `breathe_once()`。
 
 ```c
 #include <stdint.h>
@@ -95,33 +43,33 @@ void app_main(void)
 /* ① 硬件与参数配置 */
 #define LED_GPIO GPIO_NUM_4 /* 丝印 D0：外接 LED 用，高电平点亮 */
 
-#define LEDC_FREQ_HZ 1000           /* PWM 频率 1 kHz：远高于人眼，看不到闪烁 */
+#define LEDC_FREQ_HZ 1000           /* PWM 频率 1 kHz */
 #define LEDC_DUTY_MAX 1023          /* 10 bit 分辨率：占空比范围 0..1023 */
 #define LEDC_TIMER LEDC_TIMER_0
 #define LEDC_CHANNEL LEDC_CHANNEL_0
 #define LEDC_MODE LEDC_LOW_SPEED_MODE
 
-#define DUTY_STEP 4     /* 每次改多少占空比：4 / 1024 ≈ 0.4%，肉眼无台阶 */
+#define DUTY_STEP 4     /* 每次改变 4 档占空比 */
 #define STEP_DELAY_MS 5 /* 每步等 5 ms：256 步 ≈ 1.3 s，半个呼吸 */
 
 static const char *TAG = "breathe";
 
-/* ② 写亮度：全局唯一的“设成多少亮”出口 */
+/* ② 设置并提交占空比 */
 static void led_set_duty(uint32_t duty)
 {
     ledc_set_duty(LEDC_MODE, LEDC_CHANNEL, duty);
     ledc_update_duty(LEDC_MODE, LEDC_CHANNEL);
 }
 
-/* ③ 初始化：LEDC 固定三步 —— 定时器、通道、占空比 */
+/* ③ 先配定时器，再把通道接到 GPIO4 */
 static void led_init(void)
 {
     const ledc_timer_config_t timer = {
-        .speed_mode = LEDC_MODE,
-        .duty_resolution = LEDC_TIMER_10_BIT, /* 10 bit -> 0..1023 */
-        .timer_num = LEDC_TIMER,
-        .freq_hz = LEDC_FREQ_HZ,
-        .clk_cfg = LEDC_AUTO_CLK,
+        .speed_mode = LEDC_MODE,              /* ESP32-S3 使用 LEDC 低速模式 */
+        .duty_resolution = LEDC_TIMER_10_BIT, /* 每周期分成 1024 份，本例的 duty 取 0～1023 */
+        .timer_num = LEDC_TIMER,              /* 配置定时器 0，下面的通道通过 timer_sel 选中它 */
+        .freq_hz = LEDC_FREQ_HZ,              /* 1000 Hz，每 1 ms 输出一个 PWM 周期 */
+        .clk_cfg = LEDC_AUTO_CLK,             /* 让驱动自动选择定时器的时钟源 */
     };
     ledc_timer_config(&timer);
 
@@ -131,7 +79,7 @@ static void led_init(void)
         .channel = LEDC_CHANNEL,
         .intr_type = LEDC_INTR_DISABLE,
         .timer_sel = LEDC_TIMER,
-        .duty = 0,   /* 上电先灭 */
+        .duty = 0,   /* 通道初始化后，灯先保持熄灭 */
         .hpoint = 0, /* 相位偏移 0：每个周期从头点亮 */
     };
     ledc_channel_config(&channel);
@@ -168,95 +116,101 @@ void app_main(void)
 }
 ```
 
-三个容易看漏的地方：
+### 从 `app_main()` 顺着读一遍
 
-- **`led_set_duty()` 里是两个函数。** `ledc_set_duty()` 只把新值写进影子寄存器，`ledc_update_duty()` 才让它生效。分成两步是给多通道留的余地：几条通道可以一起 update，避免波形错位。
-- **`duty = 0` 时并不是“没输出”。** LEDC 照样输出 1 kHz 方波，只是每周期高电平时间为 0，等效于恒低。所以示波器上也能看到它一直在跑。
-- **两个循环的类型不同。** 渐亮用 `uint32_t`（不会减到负数），渐暗用 `int32_t`，因为 `duty -= DUTY_STEP` 从 `uint32_t` 的 0 再减会回绕成 42 亿，循环停不下来。
+先看 `led_init()` 里的两份配置。第一份给 LEDC 定时器 0 定下 **1 kHz、10 位**。第二份把通道 0 接到 GPIO4，其中的 `.timer_sel = LEDC_TIMER` 就是告诉这个通道用定时器 0。通道刚配好时，`.duty = 0`，灯是灭的。
 
-## LEDC 的三步：定时器、通道、占空比
+接着看 `breathe_once()`。渐亮时，`duty` 从 0 开始每次加 4，加到 1020 后再补写 1023。渐暗时从 1023 开始每次减 4。这里用 `int32_t`，计数减到负数就能退出循环，最后把占空比设回 0。两边都通过 `led_set_duty()` 改亮度。
 
-LEDC 是硬件外设，配起来永远是这三件事，顺序不能乱：
+这里有两个时间。LEDC **每 1 ms 输出一个 PWM 周期**，任务**每隔约 5 ms 改一次占空比**。任务在等下一步时，LEDC 会用当前的占空比接着输出。渐亮共等了 256 次，算下来是 `256 × 5 ms = 1280 ms`。
 
-| 步骤 | 函数 | 决定什么 | 本课的取值 |
-| --- | --- | --- | --- |
-| 1 | `ledc_timer_config()` | **多久一个周期**（频率）和**一个周期分几档**（分辨率）。不管引脚 | 1 kHz、10 bit |
-| 2 | `ledc_channel_config()` | 把某个定时器和某个引脚绑起来，给出初始占空比 | 定时器 0 → GPIO4，初始 0 |
-| 3 | `ledc_set_duty()` + `ledc_update_duty()` | 运行中改亮度，可以反复调用 | 手动逐步改，0→1023→0 |
+<p class="imgp">
+  <img loading="lazy" src="./assets/11-01-breadboard/breathing-curve.svg"
+       alt="占空比约每 1.28 秒升到最大或降到零，灰线用开方举例说明人眼感知与占空比的差异"
+       width="975" height="597" style="height: auto; max-height: none;">
+</p>
 
-为什么是 1 kHz：PWM 频率低于约 100 Hz 时，眼睛能看到闪烁或滚动条纹；1 kHz 已经远超感知范围。同时 1 kHz 配 10 bit 分辨率只需要 `80 MHz / 1000 / 1024 ≈ 78.1` 的分频，硬件轻松做到，所以不用为了省资源降分辨率。
+看实物时可以留意暗下去的那几步。同样加 4 档，暗处的变化往往更容易看出来。图里的灰线只是个近似，用来说明为什么占空比匀速增加，肉眼看到的亮度变化却有快有慢。
 
-为什么是 10 bit：分辨率决定亮度档数。8 bit 只有 256 档，缓慢渐亮时能看出台阶；10 bit 有 1024 档，配 `DUTY_STEP = 4` 即 256 步，既够平滑又不拖时间。
+## ESP 函数
 
-## 为什么看着像“呼吸”
+### LEDC
 
-亮度不是线性的。人眼对光的感觉大致接近对数：占空比从 10% 到 20%，感觉变化很大；从 80% 到 90%，几乎看不出。所以线性的 duty 爬坡，看起来是**两头快、中间慢**——暗端一抬就明显变亮，亮端最后几十级几乎无感。这恰好就是呼吸的感觉：在暗处慢慢“憋”，中间一段明显升起来，到顶附近又缓下去。
+这四个函数都在 `driver/ledc.h` 里。前两个通常在初始化时各调一次，后两个每次改占空比时成对调用。它们返回 `esp_err_t`，成功时是 `ESP_OK`。
 
-第一次做呼吸灯常有两个抱怨，都和这一点有关：
+1. **`ledc_timer_config(&timer)`** 接收 `ledc_timer_config_t` 的地址。`.timer_num` 选定时器 0，`.freq_hz` 填 1000，`.duty_resolution` 选 10 位。`.speed_mode` 用 ESP32-S3 的 `LEDC_LOW_SPEED_MODE`，`.clk_cfg = LEDC_AUTO_CLK` 让驱动选择时钟源。
+2. **`ledc_channel_config(&channel)`** 接收 `ledc_channel_config_t` 的地址。`.channel` 选通道 0，`.timer_sel` 填上刚配好的定时器 0，`.gpio_num` 填 GPIO4。`.speed_mode` 要和定时器一致。`.duty` 是初始占空比，`.hpoint = 0` 让高电平从周期的起点开始。
+3. **`ledc_set_duty(LEDC_MODE, LEDC_CHANNEL, 512)`** 给指定通道设一个新值。前两个参数选模式和通道，最后一个参数是在这个通道上要用的占空比设定值。10 位时，一个周期分成 1024 份，`512 / 1024` 就是 50%。
+4. **`ledc_update_duty(LEDC_MODE, LEDC_CHANNEL)`** 把第 3 步设好的值提交给同一个通道。以 `512` 为例，更新后 GPIO4 在每个约 1 ms 的周期里，高电平和低电平各约 0.5 ms。
 
-- **“顶部看不出变化”**：正常，人眼对高亮区不敏感。想让顶部也明显，得改伽马曲线（把 duty 按指数映射），那是下一步的事。
-- **“某些档位在跳”**：把 `DUTY_STEP` 调小（如 2）并把 `STEP_DELAY_MS` 相应调小，保证半程时间不变。
+[ESP32-S3 LEDC 驱动文档](https://docs.espressif.com/projects/esp-idf/en/v5.5.4/esp32s3/api-reference/peripherals/ledc.html)
 
-## 构建、烧录与验收
+### 等待和计时
+
+- `vTaskDelay(pdMS_TO_TICKS(STEP_DELAY_MS))` 让当前任务等到下一档。本工程配置为每 tick 1 ms，所以 `pdMS_TO_TICKS(5)` 得到 5 个 tick。
+- `esp_timer_get_time()` 返回启动以来的微秒数。渐亮或渐暗前后各读一次，相减再除以 1000，就能打印半程的毫秒数。
+
+## 上手实验
+
+### 第一次：让灯稳稳亮着
+
+先把 `main/main.c` 里的 `app_main()` 临时换成下面这一段。它只设一次占空比，之后 LEDC 会在 GPIO4 上持续输出 PWM。
+
+```c
+void app_main(void)
+{
+    led_init();
+    led_set_duty(512);
+}
+```
+
+从工程目录编译、烧录并打开串口监视器。
 
 ```bash
 cd ~/mycode/esp32-learning-code/examples/11-01-breadboard-breathing-single-main
 source "$HOME/.espressif/tools/activate_idf_v5.5.4.sh"
 export PATH="$IDF_PATH/tools:$PATH"
-idf.py set-target esp32s3   # 首次构建才需要
 idf.py build
 idf.py -p /dev/ttyACM0 flash monitor
 ```
 
-退出监视器按 `Ctrl+]`。
+固定亮度版暂时用不到 `breathe_once()`，编译器会提示这个函数未使用，固件照样能生成。烧录后灯应该一直保持同一档亮度。如果灯没亮，先断电，再查 LED 极性、电阻是否串在回路里、两根线有没有插到 `D0` 和 `GND`。
 
-实测数据（DNESP32S3 V1.2 + ESP-IDF v5.5.4，面包板 330Ω + 红色 LED）：
+### 第二次：看灯慢慢亮起来
+
+按 `Ctrl+]` 退出监视器，把 `app_main()` 换回代码框架里的版本，再运行 `idf.py build` 和 `idf.py -p /dev/ttyACM0 flash monitor`。这次看灯能不能渐亮、渐暗，约 2.56 秒一轮。已有的烧录记录里，串口测到的半程是 1279～1280 ms。
 
 ```text
-I (251) main_task: Calling app_main()
 I (1535) breathe: fade up: 1280 ms
 I (2815) breathe: fade down: 1279 ms
-I (4095) breathe: fade up: 1279 ms
-I (5375) breathe: fade down: 1279 ms
 ```
-
-`idf.py build` 零警告，镜像 `0x30560` 字节，分区剩 81%。每个半程稳定在 1279～1280 ms，一次完整呼吸约 **2.56 s**，与 `256 步 × 5 ms = 1280 ms` 的计算一致。
-
-验收清单：
-
-1. 上电后 LED 从灭开始慢慢变亮，约 1.3 s 到最亮，再约 1.3 s 回到灭，循环不停；
-2. 串口每半程打印一行 `fade up` / `fade down`，数值在 1280 ms 附近；
-3. 盯着 LED 快速晃动视线，看不到 1 kHz 的闪烁条纹（看到条纹说明频率被改低了）；
-4. 把 `DUTY_STEP` 改成 `1`、`STEP_DELAY_MS` 改成 `1`，半程仍是约 1 s，但亮度过渡更细腻。
 
 ## FAQ
 
-### GPIO 能直接带一颗 LED 吗？
+### ESP-IDF 里的 LEDC 是什么，有什么用？
 
-不能。ESP32-S3 单个引脚推荐电流不超过 12 mA，LED 直接接上时电流由引脚的输出内阻限制，可能瞬间超过额定值，也可能把引脚或整片芯片拖到复位。串一个 330Ω 电阻把电流压到 4 mA，既安全又够亮。多颗 LED 时更要注意“所有引脚电流总和”也有上限，那种情况应该用三极管或专用驱动芯片。
+LEDC 是 ESP32 芯片里用来生成 PWM 波形的硬件外设，名字来自 *LED PWM Controller*。ESP-IDF 提供 `driver/ledc.h` 来配置它。拿本篇的外接 LED 来说，GPIO4 输出高电平时灯亮，LEDC 通过改变每个周期里高电平所占的比例来调亮度。这个比例就是占空比。
 
-### 电阻真的必须吗，我看网上有人直接接
+本例用的是 1 kHz、10 位 PWM，每个周期约 1 ms。
 
-直接接能不能亮是运气问题：有些芯片的 GPIO 驱动能力弱，看起来“没烧”；有些就烧了。而且 ESP32-S3 在深睡唤醒、复位瞬间的引脚状态不完全可控。电阻只要几分钱，没有必要省。
+- `duty = 0` 时，GPIO4 一直是低电平，灯灭。
+- `duty = 512` 时，占空比是 50%，每个周期约 0.5 ms 亮、0.5 ms 灭。切换得很快，肉眼看到的是一档稳定的亮度。
+- `duty = 1023` 时，灯在一个周期里几乎一直亮。
 
-### 为什么用 LEDC，而不是像第 10 课那样用定时器中断自己翻 GPIO？
+配置时记住两个分工。**定时器管频率和分辨率，通道管用哪个定时器、从哪个 GPIO 输出，以及占空比是多少。** 做呼吸灯时，程序每隔约 5 ms 改一次占空比。在 `vTaskDelay()` 等待期间，LEDC 仍会每 1 ms 重复输出当前的波形。
 
-因为频率不同。第 10 课的软件 PWM 是 100 Hz、20 槽，中断每秒 2000 次，还能接受；要让肉眼看不出闪烁至少要 1 kHz，软件 PWM 就要每秒上万次中断，占空比还会随中断延迟抖动。LEDC 的波形由外设自己产生，CPU 只在改亮度时写一次寄存器，代价几乎为零。
+### 1000 Hz 是什么意思？一个 PWM 周期在做什么？
 
-### 为什么 `duty` 上电是 0 而不是 512？
+**1000 Hz 就是一秒重复 1000 次。** 1 秒有 1000 ms，分成 1000 次，每次正好 1 ms。这 1 ms 就是一个 PWM 周期。
 
-`ledc_channel_config()` 里的 `.duty = 0` 决定复位后第一次输出的亮度。设 0 是为了“上电先熄”，让呼吸总是从暗端开始。如果设 512，程序还没跑到 `app_main()` 时灯就会半亮，容易误判成“上一版的固件还在跑”。
+<p class="imgp">
+  <img loading="lazy" src="./assets/11-01-breadboard/pwm-period.svg"
+       alt="GPIO4 在 0 到 0.5 ms 输出高电平，LED 亮。0.5 到 1 ms 输出低电平，LED 灭。到 1 ms 再拉高，开始下一周期。"
+       width="640" height="260" style="height: auto; max-height: none;">
+</p>
 
-### 呼吸速度怎么调？会不会影响频率？
+拿 `duty = 512` 来看。周期一开始，GPIO4 拉高，LED 亮。过了 0.5 ms，GPIO4 拉低，LED 灭。到 1 ms 时，GPIO4 又拉高，下一周期从这里开始。
 
-不会。呼吸速度由 `DUTY_STEP` 和 `STEP_DELAY_MS` 决定（半程时间 ≈ `1024 / DUTY_STEP × STEP_DELAY_MS`），PWM 频率由 `LEDC_FREQ_HZ` 决定，两者独立。想更快就把 `STEP_DELAY_MS` 调小，想更平滑就把 `DUTY_STEP` 调小、同时按比例调小延时。
+把占空比改成 25%，一个周期仍是 1 ms，灯会亮 0.25 ms、灭 0.75 ms。亮的时间短了，肉眼看起来就更暗。
 
-### 能不能用一个定时器带两颗灯，让它们反相呼吸？
-
-可以。一个 LEDC 定时器可以被多个通道共用，每颗 LED 占一个通道，各自 `ledc_set_duty()`。让第二颗的 duty 设成 `LEDC_DUTY_MAX - duty`，两颗就是反相呼吸。注意两个通道要 `timer_sel` 同一个定时器，频率才一致。
-
-## 下一步
-
-这篇故意把“呼吸”写成阻塞的 `for` + `vTaskDelay`：只有一个任务、没有别的事要处理，直白最好读。等到需要**一边呼吸一边响应按键**时，阻塞循环就不够了——[第 11 课 · LEDC 硬件 PWM：制作平滑呼吸灯](./11-ledc-hardware-fade.md) 会用 LEDC 的硬件渐变单元加完成回调，让任务在渐变期间还能干别的事。
-
-如果想先看“不用硬件外设、纯软件怎么造 PWM”，回看 [第 10 课 · 软件 PWM](./10-software-pwm.md)。
+这次用任务一点点改占空比。下一篇把这项工作交给 LEDC 的渐变功能，再试试渐变到一半时按 BOOT 会怎样。[第 11 篇 · LEDC 硬件渐变](./11-ledc-hardware-fade.md)

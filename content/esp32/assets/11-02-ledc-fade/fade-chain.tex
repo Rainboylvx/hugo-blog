@@ -1,0 +1,35 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf]
+
+\newcommand{\detail}[1]{{\small #1}}
+
+\begin{document}
+\begin{tikzpicture}[
+  font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  chainstep/.style={
+    draw=black!65, fill=black!4, line width=.55pt, rounded corners=2pt,
+    minimum width=3.5cm, minimum height=12mm, align=center, inner sep=4pt
+  },
+  flow/.style={-{Stealth[length=4pt]}, line width=.7pt, shorten >=2pt, shorten <=2pt}
+]
+
+\node[chainstep] (a) at (0,0) {\detail{5 kHz} 硬件 PWM};
+\node[chainstep] (b) at (4.5,0) {\detail{约 0.8 s} 硬件渐变};
+\node[chainstep] (c) at (9.0,0) {完成 \detail{ISR 通知}};
+\node[chainstep] (d) at (13.5,0) {任务发起反向渐变};
+
+\draw[flow] (a) -- (b);
+\draw[flow] (b) -- (c);
+\draw[flow] (c) -- (d);
+
+\node[font=\sffamily\small, text=black!70, anchor=west] at (-1.75,-1.35)
+  {渐变期间任务仍每 10 ms 扫一次 BOOT};
+
+\end{tikzpicture}
+\end{document}

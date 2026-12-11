@@ -1,0 +1,52 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usepackage{pgfplots}
+\usetikzlibrary{arrows.meta,backgrounds}
+\pgfplotsset{compat=1.18}
+\setsansfont{Noto Sans CJK SC}
+\setmainfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\begin{document}
+\begin{tikzpicture}[
+  show background rectangle,
+  background rectangle/.style={fill=white}
+]
+\begin{axis}[
+  font=\sffamily,
+  width=11.6cm, height=6.4cm,
+  axis lines=left,
+  xlabel={进入本轮后的时间（秒）}, ylabel={占空比设定值},
+  xmin=0, xmax=2, ymin=0, ymax=1120,
+  xtick={0,0.5,1,1.5,2},
+  ytick={0,255,511,767,1023},
+  yticklabel style={/pgf/number format/1000 sep={}, font=\sffamily\small},
+  tick label style={font=\sffamily\small},
+  label style={font=\sffamily\small},
+  legend style={font=\sffamily\small, draw=black!25, at={(0.5,-0.32)}, anchor=north, legend columns=2},
+  legend cell align=left,
+  every axis plot/.append style={line width=.9pt},
+  grid=major, grid style={black!8}
+]
+
+% 平方曲线：本课用的映射
+\addplot[black, domain=0:1, samples=80] {1023*x*x};
+\addlegendentry{平方映射（本课）}
+\addplot[black, forget plot, domain=1:2, samples=80] {1023*(2-x)*(2-x)};
+
+% 线性斜坡：对照组
+\addplot[black!55, dashed, domain=0:1, samples=40] {1023*x};
+\addlegendentry{线性斜坡（对照）}
+\addplot[black!55, dashed, forget plot, domain=1:2, samples=40] {1023*(2-x)};
+
+% 暗部：平方曲线在相位前 40% 还没走到一半亮度
+\draw[black!40, line width=.5pt, dashed] (axis cs:0.4,0) -- (axis cs:0.4,163);
+\node[font=\sffamily\scriptsize, anchor=west, text=black!65] at (axis cs:0.44,120) {暗部停留更久};
+
+% 只有一个最高点
+\node[font=\sffamily\scriptsize, anchor=south west, text=black!65] at (axis cs:1.02,1030) {最亮};
+
+\end{axis}
+\end{tikzpicture}
+\end{document}

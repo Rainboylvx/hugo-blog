@@ -1,0 +1,37 @@
+\documentclass[border=9pt]{standalone}
+\usepackage{fontspec}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{lmmono10-regular.otf}
+
+\begin{document}
+\begin{tikzpicture}[
+  x=6cm, y=1cm, font=\sffamily,
+  show background rectangle,
+  background rectangle/.style={fill=white},
+  label text/.style={inner sep=2pt},
+  measure/.style={Stealth-Stealth, line width=.55pt},
+  wave/.style={line width=1pt},
+  guide/.style={densely dashed, line width=.4pt}
+]
+  \coordinate (start) at (0,0);
+  \coordinate (half) at (.5,0);
+  \coordinate (next) at (1,0);
+
+  \node[label text, anchor=east, font=\ttfamily] at (0,1.52) {GPIO4};
+  \node[label text, above] at (.25,1.05) {高电平，LED 亮};
+  \node[label text, above] at (.75,.05) {低电平，LED 灭};
+  \node[label text, above] at (1.21,1.05) {下一周期};
+
+  \draw[measure] (0,2.03) -- node[label text, above] {一个 PWM 周期（1 ms）} (1,2.03);
+  \draw[wave] (start) -- (0,1) -- (.5,1) -- (half) -- (next) -- (1,1) -- (1.42,1);
+
+  \foreach \position/\timestamp in {0/0,.5/0.5,1/1} {
+    \draw[guide] (\position,-.08) -- (\position,-.82);
+    \node[label text, below] at (\position,-.84) {\timestamp\,ms};
+  }
+  \draw[-{Stealth[length=4pt]}, line width=.55pt] (-.04,-.82) -- (1.45,-.82)
+    node[label text, right] {时间};
+\end{tikzpicture}
+\end{document}
