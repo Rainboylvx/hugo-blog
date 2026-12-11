@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="296" viewBox="0 0 320 296" role="img" aria-labelledby="title desc">
+  <title id="title">6 格表盘，每跳 5 格</title>
+  <desc id="desc">落点依次为 0、5、4、3、2、1，再回到 0。双圈标记目标刻度 3。</desc>
+  <rect width="320" height="296" fill="#F2F2F2"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#222222"/>
+    </marker>
+  </defs>
+  <circle cx="160" cy="140" r="87" fill="none" stroke="#888888" stroke-width="1.2"/>
+  <!-- Each arrow connects successive landings. -->
+  <g stroke="#222222" stroke-width="1.6" marker-end="url(#arrow)">
+    <line x1="153.94" y1="56.50" x2="91.58" y2="92.50"/>
+    <line x1="84.66" y1="103.50" x2="84.66" y2="175.50"/>
+    <line x1="90.72" y1="187.00" x2="149.61" y2="221.00"/>
+    <line x1="169.53" y1="221.50" x2="228.42" y2="187.50"/>
+    <line x1="235.34" y1="176.50" x2="235.34" y2="104.50"/>
+    <line x1="229.28" y1="93.00" x2="166.93" y2="57.00"/>
+  </g>
+  <g fill="#222222">
+    <circle cx="160.00" cy="53.00" r="4.9"/>
+    <circle cx="84.66" cy="96.50" r="4.9"/>
+    <circle cx="84.66" cy="183.50" r="4.9"/>
+    <circle cx="160.00" cy="227.00" r="4.9"/>
+    <circle cx="235.34" cy="183.50" r="4.9"/>
+    <circle cx="235.34" cy="96.50" r="4.9"/>
+  </g>
+  <circle cx="160.00" cy="227.00" r="8.6" fill="none" stroke="#396168" stroke-width="1.7"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="17" text-anchor="middle" dominant-baseline="central">
+    <text x="160.00" y="28.00" fill="#222222" font-weight="bold">0</text>
+    <text x="256.99" y="84.00" fill="#222222">1</text>
+    <text x="256.99" y="196.00" fill="#222222">2</text>
+    <text x="160.00" y="252.00" fill="#396168" font-weight="bold">3</text>
+    <text x="63.01" y="196.00" fill="#222222">4</text>
+    <text x="63.01" y="84.00" fill="#222222">5</text>
+  </g>
+  <text x="160" y="273" fill="#222222" font-family="Noto Sans CJK SC, sans-serif" font-size="16" text-anchor="middle" dominant-baseline="central">每跳 5 格</text>
+</svg>

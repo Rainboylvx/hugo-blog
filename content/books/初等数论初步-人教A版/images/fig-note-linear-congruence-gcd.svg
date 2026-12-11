@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="296" viewBox="0 0 320 296" role="img" aria-labelledby="title desc">
+  <title id="title">15 格表盘，每跳 9 格</title>
+  <desc id="desc">实心点按 0、9、3、12、6、0 的顺序连接。双圈标记目标刻度 6，其余空心刻度无法到达。</desc>
+  <rect width="320" height="296" fill="#F2F2F2"/>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="8" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#222222"/>
+    </marker>
+  </defs>
+  <circle cx="160" cy="140" r="87" fill="none" stroke="#888888" stroke-width="1.2"/>
+  <!-- Each arrow connects successive landings. -->
+  <g stroke="#222222" stroke-width="1.6" marker-end="url(#arrow)">
+    <line x1="157.84" y1="59.66" x2="111.33" y2="202.78"/>
+    <line x1="114.53" y1="206.27" x2="236.27" y2="117.82"/>
+    <line x1="235.74" y1="113.12" x2="85.26" y2="113.12"/>
+    <line x1="82.92" y1="117.23" x2="201.43" y2="203.33"/>
+    <line x1="207.74" y1="199.92" x2="162.47" y2="60.61"/>
+  </g>
+  <g fill="#F2F2F2" stroke="#777777" stroke-width="1.3">
+    <circle cx="195.39" cy="60.52" r="3.3"/>
+    <circle cx="224.65" cy="81.79" r="3.3"/>
+    <circle cx="246.52" cy="149.09" r="3.3"/>
+    <circle cx="235.34" cy="183.50" r="3.3"/>
+    <circle cx="178.09" cy="225.10" r="3.3"/>
+    <circle cx="141.91" cy="225.10" r="3.3"/>
+    <circle cx="84.66" cy="183.50" r="3.3"/>
+    <circle cx="73.48" cy="149.09" r="3.3"/>
+    <circle cx="95.35" cy="81.79" r="3.3"/>
+    <circle cx="124.61" cy="60.52" r="3.3"/>
+  </g>
+  <g fill="#222222">
+    <circle cx="160.00" cy="53.00" r="4.9"/>
+    <circle cx="108.86" cy="210.38" r="4.9"/>
+    <circle cx="242.74" cy="113.12" r="4.9"/>
+    <circle cx="77.26" cy="113.12" r="4.9"/>
+    <circle cx="211.14" cy="210.38" r="4.9"/>
+  </g>
+  <circle cx="211.14" cy="210.38" r="8.6" fill="none" stroke="#396168" stroke-width="1.7"/>
+  <g font-family="Noto Sans CJK SC, sans-serif" font-size="17" text-anchor="middle" dominant-baseline="central">
+    <text x="160.00" y="28.00" fill="#222222" font-weight="bold">0</text>
+    <text x="205.55" y="37.68" fill="#595959">1</text>
+    <text x="243.23" y="65.06" fill="#595959">2</text>
+    <text x="266.52" y="105.39" fill="#222222">3</text>
+    <text x="271.39" y="151.71" fill="#595959">4</text>
+    <text x="256.99" y="196.00" fill="#595959">5</text>
+    <text x="225.83" y="230.61" fill="#396168" font-weight="bold">6</text>
+    <text x="183.29" y="249.55" fill="#595959">7</text>
+    <text x="136.71" y="249.55" fill="#595959">8</text>
+    <text x="94.17" y="230.61" fill="#222222">9</text>
+    <text x="63.01" y="196.00" fill="#595959">10</text>
+    <text x="48.61" y="151.71" fill="#595959">11</text>
+    <text x="53.48" y="105.39" fill="#222222">12</text>
+    <text x="76.77" y="65.06" fill="#595959">13</text>
+    <text x="114.45" y="37.68" fill="#595959">14</text>
+  </g>
+  <circle cx="88" cy="273" r="4.9" fill="#222222"/>
+  <circle cx="175" cy="273" r="3.3" fill="#F2F2F2" stroke="#777777" stroke-width="1.3"/>
+  <g fill="#222222" font-family="Noto Sans CJK SC, sans-serif" font-size="16" dominant-baseline="central">
+    <text x="100" y="273">能踩到</text>
+    <text x="187" y="273">踩不到</text>
+  </g>
+</svg>
